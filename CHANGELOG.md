@@ -22,10 +22,13 @@ The project uses this file for player-visible and architecture-visible changes. 
 - `tools/murim_dev.py` for project/content validation, GDScript style and Godot parse checks, Python and Godot tests, and deterministic harness synchronization with check-only drift detection.
 - Canonical project instructions, two focused agents, and three skills published for GitHub Copilot, OpenCode, Cursor, Freebuff, Kilo Code, and Cline.
 - `docs/NEXT_HARNESS.md` updated to reflect the verified Milestone 1 state and next milestone.
+- Authored "Clear the Road" dialogue and quest: Instructor Seo offers the job, and the bandit can be fought or paid, with a different reward and a different change to Seo's standing per outcome.
+- Dialogue definitions with conditional start nodes, option conditions, and effects; quest rules that apply authored rewards exactly once; and a validated `TimelineState` save domain for quest states and NPC relationships.
+- Dialogue panel scene and wiring, plus unit and scene integration tests for conditions, both outcomes, and save/load persistence.
 
 ### Not yet implemented
 
-- Quests, regression gameplay, authored pixel-art assets, and the wider Qinghe vertical-slice content remain future work.
+- Time-sensitive quest conditions, calendar and time simulation, regression gameplay, authored pixel-art assets, and the wider Qinghe vertical-slice content remain future work.
 
 ## 0.0.0
 

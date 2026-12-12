@@ -46,9 +46,20 @@ Milestone 2's broad mechanics are specified in `GAME_DESIGN.md` section 3.2 and 
 
 Regression, calendar/time simulation, quests, and faction systems remain out of scope for this milestone. The detailed feature choices are recorded in the approved Milestone 3 session plan.
 
+### Milestone 4 — Dialogue and quests
+
+**Status:** Complete except the deferred time-sensitive conditions.
+
+1. Add authored dialogue with conditions and branches. **Complete:** Seo's dialogue changes with quest state and outcome, hides the toll option below ten silver, and hides a trust line until the relationship rises.
+2. Add quest states, objectives, and rewards. **Complete:** `qinghe_road_toll` moves from not started to active to completed, and its authored outcome reward is applied once.
+3. Add NPC relationships. **Complete:** outcomes change Seo's relationship, and a dialogue option requires it.
+4. Persist quest and relationship state in the save slot. **Complete:** `TimelineState` schema v1 fills `current_timeline`, `SaveSlot` validates it, and the HUD Save/Load buttons round-trip it.
+5. Add time-sensitive quest conditions. **Deferred:** needs the Milestone 5 calendar; do not add a partial clock here.
+
+**Exit check:** A short quest has more than one outcome and persists correctly in a save. **Verified** by unit tests for dialogue and quest rules, a timeline contract test, and a scene integration test that accepts the quest, pays the toll, saves, loads, and confirms the outcome, relationship, and rewards. The forced outcome is covered by the battle integration test.
+
 ## Later milestones
 
-4. **Dialogue and quests:** Branching dialogue, quest outcomes, NPC relationships, and persistence.
 5. **Time and regression:** Calendar, authored events, separated state, historical knowledge, and new timeline initialization.
 6. **First vertical slice:** Expand Qinghe content to include the first-life/second-life variation and core loop.
 7–8. **Release and polish:** Broader professions, factions, regions, story, balance, art, and compatibility testing.

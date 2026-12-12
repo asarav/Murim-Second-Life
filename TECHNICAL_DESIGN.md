@@ -4,7 +4,7 @@ This document records implementation choices. [`GAME_DESIGN.md`](GAME_DESIGN.md)
 
 ## Current baseline
 
-Milestones 1–3 are implemented and verified. Do not infer later features from the design roadmap; Milestone 4 has not started.
+Milestones 1–4 are implemented and verified. Do not infer later features from the design roadmap; Milestone 5 has not started.
 
 ## Locked decisions
 
@@ -49,6 +49,18 @@ The roadside battle now awards silver and training insight directly into current
 The first authored breakthrough is `third_to_second_rate`: the character must meet the authored Internal Energy and Martial Insight minimums, study Straight Palm, unlock its execution, reach 20 mastery, and spend 5 training insight. A successful attempt changes the realm to Second-rate and consumes the insight; failed attempts leave character state unchanged. The rule, data, and player-facing interaction are covered by deterministic and scene integration tests.
 
 The minimum equipment/inventory loop equips the authored Training Staff in the weapon slot (+1 attack) and gives the Young Disciple one Healing Pill. Battle preparation applies the equipped weapon to the character's combat stats and takes item quantity from character inventory; item use is returned by combat and consumed from that inventory. Encounter content no longer grants a separate per-battle item quantity. Save/load round-trips current-character state and preserves the other named slot domains; the save/load buttons are covered by scene integration tests. Timeline, legacy, settings, and metadata domains are explicitly separated but remain empty until their systems are implemented.
+
+## Milestone 4 dialogue, quests, and timeline state
+
+Dialogue and quest content live in `data/dialogue/<id>.json` and `data/quests/<id>.json` with schema version 1 and stable IDs. `DialogueContent` and `QuestContent` load and validate records; `DialogueRules` and `QuestRules` hold the rules, so scenes only present choices and forward them.
+
+A dialogue definition names a speaker, ordered start entries, and a node graph. Each start entry may carry conditions; the first matching entry wins, and a default entry must exist. Conditions test quest state (`not_started`, `active`, `completed`, or `unsettled` for not completed), quest outcome, minimum silver, and minimum NPC relationship. Options may carry conditions, a target node, and effects: start a quest, settle a quest with an outcome, pay silver, begin a battle, open training, or close the dialogue. Effects are validated before state changes, so a rejected option does not spend silver.
+
+Quest states are `not_started`, `active`, and `completed`; the state lives in current-timeline state, not in the character. Each authored outcome carries its reward (silver and training insight) and one NPC relationship change. Completion applies the reward and relationship exactly once. An objective met before the quest is accepted settles the quest directly, so a player who fights or pays first is not left with a dead end.
+
+`current_timeline` is `TimelineState` schema version 1 with `quests` (stable ID to `state` and `outcome`) and `relationships` (stable NPC ID to integer). An empty object stays valid, so existing saves and the character-only migration keep working. `SaveSlot` validates this domain, and the HUD Save/Load buttons round-trip it.
+
+NPC standing lives in current-timeline state, not current-character state, because it belongs to one life and a new timeline should reset it. This is an implementation placement; `GAME_DESIGN.md` section 10.2 still owns the three-store split. Time-sensitive quest conditions are deferred: they need the Milestone 5 calendar, and adding a date to the timeline requires a schema version bump with an explicit migration.
 
 ## Project shape
 

@@ -13,6 +13,6 @@ Keep authored content small, stable, and easy to validate. Do not introduce data
 
 ## Current content scope
 
-The verified slice contains Qinghe village and inn interactions, the Young Disciple and roadside bandit, Straight Palm, Healing Pill, Training Staff, the roadside encounter/rewards, and the Third-rate-to-Second-rate breakthrough. Authored records live under `data/` and use stable IDs; save records live in the separate `SaveSlot` envelope.
+The verified slice contains Qinghe village and inn interactions, the Young Disciple and roadside bandit, Straight Palm, Healing Pill, Training Staff, the roadside encounter/rewards, the Third-rate-to-Second-rate breakthrough, and the "Clear the Road" quest with Seo and bandit dialogue. Authored records live under `data/` and use stable IDs; save records live in the separate `SaveSlot` envelope.
 
-Add content only when the active feature consumes it. The market, additional martial arts/equipment, quests, calendar events, and timeline variation remain out of scope until their milestones. Keep the current timeline, persistent legacy, settings, and metadata save domains explicit without inventing gameplay for them.
+Add content only when the active feature consumes it. The market, additional martial arts/equipment, further quests, calendar events, and timeline variation remain out of scope until their milestones. `current_timeline` now stores quest states and NPC relationships; persistent legacy, settings, and metadata stay explicit but empty.
