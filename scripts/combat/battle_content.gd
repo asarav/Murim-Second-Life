@@ -2,6 +2,7 @@ class_name BattleContent
 extends RefCounted
 
 const SUPPORTED_SCHEMA_VERSION: int = 1
+const CharacterStateModel = preload("res://scripts/character/character_state.gd")
 
 static func load_encounter(encounter_id: StringName) -> Dictionary:
 	var encounter := _load_record("battles", encounter_id)
@@ -33,14 +34,10 @@ static func load_encounter(encounter_id: StringName) -> Dictionary:
 	if not _has_positive_integer(item, "healing"):
 		push_error("Item '%s' has invalid healing." % item_id)
 		return {}
-	if not _has_positive_integer(encounter, "item_quantity"):
-		push_error("Battle '%s' has invalid item quantity." % encounter_id)
-		return {}
-
 	var reward: Variant = encounter.get("reward")
 	if not reward is Dictionary \
 	or not _has_nonnegative_integer(reward, "silver") \
-	or not _has_nonnegative_integer(reward, "experience"):
+	or not _has_nonnegative_integer(reward, "training_insight"):
 		push_error("Battle '%s' has an invalid reward record." % encounter_id)
 		return {}
 
@@ -48,17 +45,61 @@ static func load_encounter(encounter_id: StringName) -> Dictionary:
 	_normalize_integers(enemy, ["max_hp", "attack", "defense", "speed"])
 	_normalize_integers(technique, ["energy_cost", "power"])
 	_normalize_integers(item, ["healing"])
-	_normalize_integers(encounter, ["item_quantity"])
-	_normalize_integers(reward, ["silver", "experience"])
+	_normalize_integers(reward, ["silver", "training_insight"])
 	return {
 		"id": encounter_id,
 		"player": player,
 		"enemy": enemy,
 		"technique": technique,
 		"item": item,
-		"item_quantity": encounter["item_quantity"],
+		"item_quantity": 0,
 		"reward": reward.duplicate(true),
 	}
+
+static func load_character_definition(character_id: StringName) -> Dictionary:
+	return _load_record("characters", character_id)
+
+static func prepare_encounter(
+	encounter: Dictionary,
+	character: CharacterState
+) -> Dictionary:
+	if encounter.is_empty():
+		push_error("Cannot prepare an empty battle encounter.")
+		return {}
+	if character == null:
+		push_error("Cannot prepare a battle without current-character state.")
+		return {}
+	var character_error := CharacterState.validate_save_record(character.to_save_record())
+	if not character_error.is_empty():
+		push_error("Cannot prepare battle from invalid character state: %s" % character_error)
+		return {}
+
+	var prepared := encounter.duplicate(true)
+	var player: Dictionary = prepared["player"]
+	for stat_id in CharacterStateModel.COMBAT_STAT_IDS:
+		player[stat_id] = character.combat_stats[stat_id]
+	player["current_hp"] = character.current_hp
+	player["current_energy"] = character.current_energy
+	var weapon_id := StringName(character.equipment["weapon_id"])
+	if not weapon_id.is_empty():
+		var weapon := _load_record("equipment", weapon_id)
+		if weapon.is_empty():
+			return {}
+		if weapon.get("kind") != "weapon" or not _has_nonnegative_integer(weapon, "attack_bonus"):
+			push_error("Equipment '%s' has an invalid weapon definition." % weapon_id)
+			return {}
+		player["attack"] += int(weapon["attack_bonus"])
+
+	prepared["item_quantity"] = character.inventory.get(
+		String(prepared["item"]["id"]),
+		0
+	)
+	var technique_progress: Dictionary = character.known_techniques.get(
+		String(prepared["technique"]["id"]),
+		{}
+	)
+	prepared["technique_available"] = technique_progress.get("execution_unlocked", false)
+	return prepared
 
 static func _load_record(folder: String, record_id: StringName) -> Dictionary:
 	var path := "res://data/%s/%s.json" % [folder, record_id]

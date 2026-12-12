@@ -12,15 +12,15 @@ Requires [Godot 4.7](https://godotengine.org/) or newer on the `PATH` as `godot`
 godot --path .
 ```
 
-The playable slice includes Qinghe village, the inn interior, and the first roadside encounter.
+The playable slice includes Qinghe village, the inn interior, the first roadside encounter, and a small martial-progression loop with manual saving.
 
 | Input | Action |
 | --- | --- |
 | Arrow keys or WASD | Move |
-| E or Enter | Talk, or enter a door you are facing |
+| E or Enter | Talk to a character, or enter a door you are facing |
 | Mouse | Choose battle commands |
 
-The player can explore the village, talk to Instructor Seo and the innkeeper, enter the inn, and challenge the roadside bandit. The battle supports attack, defend, Straight Palm, and one Healing Pill; victory awards session-only silver and experience, while defeat allows a retry. Save/load, quests, and in-world regression are later milestones.
+Talk to Instructor Seo to study and practice Straight Palm, unlock its battle command, build mastery in combat, and attempt the first Third-rate-to-Second-rate breakthrough. The Young Disciple starts with a Training Staff and one Healing Pill; battle rewards and item use update character state. Use the HUD Save and Load buttons to store one versioned slot under Godot's `user://` directory. The save format already separates character, timeline, legacy, settings, and metadata domains.
 
 ## Checks
 
@@ -69,4 +69,4 @@ Do not hand-edit files marked as generated. `sync --check` fails when a publishe
 
 ## Current limit
 
-The game is a foundation, not a vertical slice of the full loop. Exploration and one complete battle work. Training progression, quests, saving, timeline changes, and regression remain future milestones.
+This is still a foundation rather than the full vertical slice. Save/load currently supports one manual slot and is not automatic. Current HP and energy persist after victory; defeat restores them for a no-penalty retry. Attributes are authored, but attribute-to-combat-stat formulas and broader stat training are not implemented. Timeline and legacy save domains are separate but empty; quests, regression, expanded content, and authored pixel art remain future milestones.

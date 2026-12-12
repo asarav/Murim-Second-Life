@@ -2,6 +2,22 @@
   "schema_version": 1,
   "id": "young_disciple",
   "name": "Young Disciple",
+  "starting_realm_id": "third_rate",
+  "attributes": {
+    "strength": 5,
+    "agility": 5,
+    "constitution": 5,
+    "internal_energy": 4,
+    "comprehension": 4,
+    "martial_insight": 4,
+    "mental_fortitude": 4
+  },
+  "starting_equipment": {
+    "weapon_id": "training_staff"
+  },
+  "starting_inventory": {
+    "healing_pill": 1
+  },
   "max_hp": 42,
   "attack": 8,
   "defense": 2,

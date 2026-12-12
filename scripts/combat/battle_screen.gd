@@ -71,9 +71,9 @@ func _refresh() -> void:
 	if not state.outcome.is_empty():
 		var result: Dictionary = state.result()
 		if state.outcome == &"victory":
-			_result_label.text = "Victory! +%d silver, +%d experience" % [
+			_result_label.text = "Victory! +%d silver, +%d training insight" % [
 				result["silver"],
-				result["experience"],
+				result["training_insight"],
 			]
 		else:
 			_result_label.text = "Defeat. You can try again."

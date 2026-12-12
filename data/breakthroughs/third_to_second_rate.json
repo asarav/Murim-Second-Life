@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "third_to_second_rate",
+  "from_realm_id": "third_rate",
+  "to_realm_id": "second_rate",
+  "prerequisites": {
+    "minimum_attributes": {
+      "internal_energy": 4,
+      "martial_insight": 4
+    },
+    "technique_id": "straight_palm",
+    "minimum_technique_mastery": 20,
+    "training_insight_cost": 5
+  }
+}

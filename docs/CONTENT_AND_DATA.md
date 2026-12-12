@@ -11,6 +11,8 @@ Keep authored content small, stable, and easy to validate. Do not introduce data
 - Fail with a useful message when authored data is invalid; do not silently substitute success-shaped defaults.
 - Keep source and generated outputs distinct. Generated content must have a reproducible source and a check-only drift test.
 
-## Initial content scope
+## Current content scope
 
-Milestone 1 only needs the Qinghe village, an inn interior, one local instructor, and enough interaction text to exercise movement and transitions. Add the market, school, forest, quests, combatants, and timeline variation only in their planned milestones.
+The verified slice contains Qinghe village and inn interactions, the Young Disciple and roadside bandit, Straight Palm, Healing Pill, Training Staff, the roadside encounter/rewards, and the Third-rate-to-Second-rate breakthrough. Authored records live under `data/` and use stable IDs; save records live in the separate `SaveSlot` envelope.
+
+Add content only when the active feature consumes it. The market, additional martial arts/equipment, quests, calendar events, and timeline variation remain out of scope until their milestones. Keep the current timeline, persistent legacy, settings, and metadata save domains explicit without inventing gameplay for them.

@@ -10,6 +10,9 @@ var reward: Dictionary
 var active_actor: StringName = &""
 var outcome: StringName = &""
 var round_number: int = 0
+var technique_available: bool = true
+var technique_uses: int = 0
+var item_uses: int = 0
 var log: Array[String] = []
 
 var _turn_order: Array[StringName] = []
@@ -22,9 +25,10 @@ func _init(encounter: Dictionary) -> void:
 	technique = encounter["technique"].duplicate(true)
 	item = encounter["item"].duplicate(true)
 	item_quantity = encounter["item_quantity"]
+	technique_available = encounter.get("technique_available", true)
 	reward = encounter["reward"].duplicate(true)
-	player["hp"] = player["max_hp"]
-	player["energy"] = player["max_energy"]
+	player["hp"] = player.get("current_hp", player["max_hp"])
+	player["energy"] = player.get("current_energy", player["max_energy"])
 	enemy["hp"] = enemy["max_hp"]
 
 func begin() -> void:
@@ -35,7 +39,7 @@ func begin() -> void:
 	_resolve_automatic_enemy_turns()
 
 func can_use_technique() -> bool:
-	return outcome.is_empty() and active_actor == &"player" \
+	return technique_available and outcome.is_empty() and active_actor == &"player" \
 		and player["energy"] >= technique["energy_cost"]
 
 func can_use_item() -> bool:
@@ -58,6 +62,7 @@ func take_player_action(action: StringName) -> bool:
 				return false
 			player["energy"] -= technique["energy_cost"]
 			_deal_damage(player, enemy, technique["power"], false)
+			technique_uses += 1
 			log.append("%s uses %s." % [player["name"], technique["name"]])
 		&"item":
 			if not can_use_item():
@@ -65,6 +70,7 @@ func take_player_action(action: StringName) -> bool:
 			var restored: int = mini(item["healing"], player["max_hp"] - player["hp"])
 			player["hp"] += restored
 			item_quantity -= 1
+			item_uses += 1
 			log.append("%s uses %s and restores %d HP." % [player["name"], item["name"], restored])
 		_:
 			return false
@@ -76,11 +82,17 @@ func take_player_action(action: StringName) -> bool:
 
 func result() -> Dictionary:
 	var silver: int = reward["silver"] if outcome == &"victory" else 0
-	var experience: int = reward["experience"] if outcome == &"victory" else 0
+	var training_insight: int = reward["training_insight"] if outcome == &"victory" else 0
 	return {
 		"outcome": outcome,
 		"silver": silver,
-		"experience": experience,
+		"training_insight": training_insight,
+		"technique_id": technique["id"],
+		"technique_uses": technique_uses,
+		"item_id": item["id"],
+		"item_uses": item_uses,
+		"current_hp": player["hp"],
+		"current_energy": player["energy"],
 	}
 
 func _start_round() -> void:

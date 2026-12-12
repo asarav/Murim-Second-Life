@@ -1,0 +1,106 @@
+class_name SaveSlot
+extends RefCounted
+
+const SCHEMA_VERSION: int = 1
+const SLOT_KEYS: Array[String] = [
+	"schema_version",
+	"current_character",
+	"current_timeline",
+	"persistent_legacy",
+	"settings",
+	"metadata",
+]
+const CharacterStateModel = preload("res://scripts/character/character_state.gd")
+
+var current_character: Dictionary = {}
+var current_timeline: Dictionary = {}
+var persistent_legacy: Dictionary = {}
+var settings: Dictionary = {}
+var metadata: Dictionary = {}
+
+static func from_character_state(character: CharacterState) -> SaveSlot:
+	if character == null:
+		push_error("Cannot create a save slot without current-character state.")
+		return null
+	var slot := SaveSlot.new()
+	slot.current_character = character.to_save_record()
+	return slot
+
+static func from_record(record: Dictionary) -> SaveSlot:
+	var error_message := validate_record(record)
+	if not error_message.is_empty():
+		push_error("Invalid save slot: %s" % error_message)
+		return null
+
+	var slot_record := _migrate_character_only_record(record)
+	var slot := SaveSlot.new()
+	slot.current_character = slot_record["current_character"].duplicate(true)
+	slot.current_timeline = slot_record["current_timeline"].duplicate(true)
+	slot.persistent_legacy = slot_record["persistent_legacy"].duplicate(true)
+	slot.settings = slot_record["settings"].duplicate(true)
+	slot.metadata = slot_record["metadata"].duplicate(true)
+	return slot
+
+static func validate_record(record: Dictionary) -> String:
+	var candidate: Dictionary = record
+	if _is_character_only_record(record):
+		var character_error := CharacterStateModel.validate_save_record(record)
+		if not character_error.is_empty():
+			return "legacy character record cannot be migrated: %s" % character_error
+		candidate = _migrate_character_only_record(record)
+	return _validate_slot_record(candidate)
+
+func to_save_record() -> Dictionary:
+	return {
+		"schema_version": SCHEMA_VERSION,
+		"current_character": current_character.duplicate(true),
+		"current_timeline": current_timeline.duplicate(true),
+		"persistent_legacy": persistent_legacy.duplicate(true),
+		"settings": settings.duplicate(true),
+		"metadata": metadata.duplicate(true),
+	}
+
+static func _validate_slot_record(record: Dictionary) -> String:
+	if not _has_exact_keys(record, SLOT_KEYS):
+		return "save slot has missing or unsupported fields"
+	if not _is_integral_number(record["schema_version"]) \
+	or int(record["schema_version"]) != SCHEMA_VERSION:
+		return "unsupported save-slot schema version"
+	if not record["current_character"] is Dictionary:
+		return "current_character must be an object"
+	var character_error := CharacterStateModel.validate_save_record(record["current_character"])
+	if not character_error.is_empty():
+		return "current_character is invalid: %s" % character_error
+	for domain_id in ["current_timeline", "persistent_legacy", "settings", "metadata"]:
+		if not record[domain_id] is Dictionary:
+			return "%s must be an object" % domain_id
+	return ""
+
+static func _is_character_only_record(record: Dictionary) -> bool:
+	return record.has("id") and record.has("attributes") and not record.has("current_character")
+
+static func _migrate_character_only_record(record: Dictionary) -> Dictionary:
+	if not _is_character_only_record(record):
+		return record.duplicate(true)
+	return {
+		"schema_version": SCHEMA_VERSION,
+		"current_character": record.duplicate(true),
+		"current_timeline": {},
+		"persistent_legacy": {},
+		"settings": {},
+		"metadata": {},
+	}
+
+static func _has_exact_keys(record: Dictionary, expected_keys: Array) -> bool:
+	if record.size() != expected_keys.size():
+		return false
+	for key in expected_keys:
+		if not record.has(key):
+			return false
+	return true
+
+static func _is_integral_number(value: Variant) -> bool:
+	if typeof(value) != TYPE_INT and typeof(value) != TYPE_FLOAT:
+		return false
+	var numeric_value: float = float(value)
+	return numeric_value == floorf(numeric_value)

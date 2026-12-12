@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/training_panel.gd" id="1_training"]
+
+[node name="TrainingPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_training")
+
+[node name="Window" type="Panel" parent="."]
+offset_left = 120.0
+offset_top = 62.0
+offset_right = 520.0
+offset_bottom = 298.0
+
+[node name="Title" type="Label" parent="Window"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 388.0
+offset_bottom = 30.0
+text = "Training with Instructor Seo"
+
+[node name="CharacterSummary" type="Label" parent="Window"]
+offset_left = 12.0
+offset_top = 34.0
+offset_right = 388.0
+offset_bottom = 98.0
+text = "Character status"
+
+[node name="Study" type="Button" parent="Window"]
+offset_left = 12.0
+offset_top = 106.0
+offset_right = 104.0
+offset_bottom = 136.0
+text = "Study"
+
+[node name="Practice" type="Button" parent="Window"]
+offset_left = 108.0
+offset_top = 106.0
+offset_right = 200.0
+offset_bottom = 136.0
+text = "Practice"
+
+[node name="FocusedPractice" type="Button" parent="Window"]
+offset_left = 204.0
+offset_top = 106.0
+offset_right = 388.0
+offset_bottom = 136.0
+text = "Insight Practice"
+
+[node name="Breakthrough" type="Button" parent="Window"]
+offset_left = 12.0
+offset_top = 144.0
+offset_right = 200.0
+offset_bottom = 174.0
+text = "Breakthrough"
+
+[node name="Close" type="Button" parent="Window"]
+offset_left = 300.0
+offset_top = 188.0
+offset_right = 388.0
+offset_bottom = 218.0
+text = "Close"
+
+[node name="Message" type="Label" parent="Window"]
+offset_left = 12.0
+offset_top = 180.0
+offset_right = 288.0
+offset_bottom = 224.0
+text = "Instructor Seo offers a lesson in Straight Palm."
+autowrap_mode = 2

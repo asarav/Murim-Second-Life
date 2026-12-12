@@ -5,7 +5,8 @@ signal interaction_requested(
 	message: String,
 	destination_map: StringName,
 	destination_spawn: StringName,
-	encounter_id: StringName
+	encounter_id: StringName,
+	interaction_id: StringName
 )
 
 @export var map_id: StringName = &"village"
@@ -49,7 +50,9 @@ func _configure_map() -> void:
 			Vector2(218.0, 218.0),
 			"Instructor Seo: Practice the basics before you venture beyond Qinghe.",
 			&"",
-			&""
+			&"",
+			&"",
+			&"instructor_seo"
 		)
 		_add_interactable(
 			&"InnDoor",
@@ -94,7 +97,8 @@ func _add_interactable(
 	response: String,
 	next_map: StringName,
 	next_spawn: StringName,
-	next_encounter: StringName = &""
+	next_encounter: StringName = &"",
+	interaction_id: StringName = &""
 ) -> void:
 	var target := MurimInteractable.new()
 	target.name = node_name
@@ -103,6 +107,7 @@ func _add_interactable(
 	target.destination_map = next_map
 	target.destination_spawn = next_spawn
 	target.encounter_id = next_encounter
+	target.interaction_id = interaction_id
 	target.activated.connect(_on_interactable_activated)
 	add_child(target)
 
@@ -110,9 +115,16 @@ func _on_interactable_activated(
 	message: String,
 	destination_map: StringName,
 	destination_spawn: StringName,
-	encounter_id: StringName
+	encounter_id: StringName,
+	interaction_id: StringName
 ) -> void:
-	interaction_requested.emit(message, destination_map, destination_spawn, encounter_id)
+	interaction_requested.emit(
+		message,
+		destination_map,
+		destination_spawn,
+		encounter_id,
+		interaction_id
+	)
 
 func _build_boundaries() -> void:
 	if map_id == &"village":

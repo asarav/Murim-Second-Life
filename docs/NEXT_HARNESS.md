@@ -14,7 +14,7 @@ You are continuing **Murim: Second Life**, a Godot 4 JRPG. The human authorized 
 
 ## What is already true
 
-Milestone 1's village-to-inn path is implemented and its automated exit check passes. The inn is the second area. Start a session by running:
+Milestones 1–3 are implemented. Start a session by running:
 
 ```text
 python tools/murim_dev.py check
@@ -25,14 +25,24 @@ Trust the command output over this paragraph if they disagree. Then update this 
 
 ## Session note
 
-Milestones 1 and 2 are verified: the player can explore Qinghe village, talk to Instructor Seo and the innkeeper, enter the inn, and initiate a roadside bandit battle. The encounter supports attack, defend, an energy-cost technique, a healing item, speed-based turns, victory/defeat, session rewards, and retry after defeat. `python tools/murim_dev.py check` passes on the current checkout. No save/load, quests, regression gameplay, or authored pixel-art assets exist yet. The next milestone is Milestone 3, martial progression and saved rewards.
+**Verified play path:** Explore Qinghe village, interact with Instructor Seo, study Straight Palm (25 comprehension per study), practice to unlock execution, fight the roadside bandit, gain technique mastery and victory rewards, and attempt the Third-rate-to-Second-rate breakthrough. The battle command is unavailable until execution is unlocked. The protagonist begins with a Training Staff (+1 attack) and one Healing Pill; combat consumes the character's item, not an encounter-provided quantity. Current HP and energy persist after victory; defeat restores them to their authored maxima so retry carries no penalty.
+
+**Progression defaults:** Technique comprehension and mastery are distinct, both capped at 100. Practice requires 25 comprehension and unlocks execution. Optional focused practice spends 1 training insight for 5 mastery; each successful battle use adds 10 mastery. The authored breakthrough requires Internal Energy 4, Martial Insight 4, Straight Palm execution unlocked, mastery 20, and 5 training insight. A victory awards the encounter's authored silver and training insight; there is no conventional character-level treadmill.
+
+**Save format:** `CharacterState` schema v1 is wrapped by `SaveSlot` schema v1 with separate `current_character`, `current_timeline`, `persistent_legacy`, `settings`, and `metadata` objects. One manual slot is stored at `user://murim_save_slot_1.json`; the HUD Save/Load buttons operate it. There is no auto-load or multi-slot selection. Timeline, legacy, settings, and metadata domains are currently empty. A standalone character record can migrate into a slot; unsupported/malformed data is rejected.
+
+**Important entry points:** [`CharacterState`](../scripts/character/character_state.gd), [`SaveSlot`](../scripts/save/save_slot.gd), [`SaveSlotStorage`](../scripts/save/save_slot_storage.gd), [`ProgressionRules`](../scripts/progression/progression_rules.gd), [`TrainingPanel`](../scripts/progression/training_panel.gd), [`BattleState`](../scripts/combat/battle_state.gd), [`game.gd`](../scripts/world/game.gd), and [`run_tests.gd`](../tests/run_tests.gd). The authored breakthrough lives in [`third_to_second_rate.json`](../data/breakthroughs/third_to_second_rate.json).
+
+**Known limits:** Attributes are authored, but attribute-to-combat-stat formulas and general stat training are not implemented. There is one protagonist, one manual save slot, one training technique, one weapon, and one consumable. Quests, calendar/time simulation, timeline/legacy gameplay, regression, companions, and authored pixel art are not implemented.
+
+Milestones 1–3 passed `python tools/murim_dev.py check` on the current checkout (Python tooling tests, project/content validation, GDScript style/parse, harness drift check, and Godot unit/integration tests). Milestone 4 is Dialogue and Quests but has not started. Do not begin it until the user directs you; when authorized, re-read `GAME_DESIGN.md`, this handoff, and `docs/IMPLEMENTATION_PLAN.md`, then take only the first unblocked task.
 
 ## Working rules that are easy to miss
 
 - Build the smallest playable step that satisfies the design. The design's later chapters are not a backlog you should implement in one session.
 - A feature is not complete because a class or a menu exists. It is complete when its behavior works in-game and its relevant state survives save/load when applicable.
 - Persistent legacy, current timeline, and current character are three stores. A new life is a new timeline, not an undo stack.
-- Combat rewards are session-only until Milestone 3 implements character progression and saving.
+- Combat rewards update current-character state; they persist between runs only after a manual save.
 - Content belongs in `data/`. Damage, time, reputation, and regression rules do not belong in Control scripts.
 - Use original project art; do not copy commercial game or manhwa art. Keep the camera top-down, not isometric.
 - Agents and skills are edited under `dev/agent_sources/` and published with `python tools/murim_dev.py sync`. Check drift with `python tools/murim_dev.py sync --check`. Outputs target GitHub Copilot, Freebuff, OpenCode, Cursor, Kilo Code, and Cline.

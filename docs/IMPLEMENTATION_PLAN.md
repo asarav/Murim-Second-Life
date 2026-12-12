@@ -30,9 +30,24 @@
 
 Milestone 2's broad mechanics are specified in `GAME_DESIGN.md` section 3.2 and its roadmap. It contains no detailed combat formula, tie-breaking, or first encounter roster. The first-battle defaults above are recorded in `TECHNICAL_DESIGN.md`; they do not replace the broader game design.
 
+### Milestone 3 — Martial progression
+
+**Status:** Complete.
+
+1. Define the current-character state contract. **Complete:** versioned character records cover attributes, realm, combat resources, technique knowledge/mastery/execution, equipment, inventory, and rewards.
+2. Add the versioned save-slot envelope, domain separation, migrations, and invalid-save handling. **Complete:** schema-v1 JSON-compatible domains, a character-record migration, and validation are covered by tests.
+3. Implement progression rules, teacher/manual access, practice, technique-use mastery, and insight-supported training. **Complete:** reusable rules distinguish comprehension, execution, and mastery; combat rewards now enter current-character state.
+4. Add and test one Third-rate-to-Second-rate breakthrough. **Complete:** authored attributes, technique, and insight prerequisites gate the realm change.
+5. Integrate the minimum equipment, inventory, and reward loop. **Complete:** the equipped Training Staff affects combat, Healing Pill use consumes character inventory, and battle rewards update current-character state.
+6. Add the training/status and save/load interaction, then test the full learn/grow/unlock/persist loop. **Complete:** Instructor Seo's training panel, technique-use combat gate, manual save/load, reward/inventory persistence, and one breakthrough are covered by integration tests.
+7. Run the project quality gate and update docs to match verified behavior. **Complete:** `python tools/murim_dev.py check` passes.
+
+**Exit check:** The player can learn and practice Straight Palm with Instructor Seo, unlock its battle command, gain mastery and rewards in combat, complete the first realm breakthrough, and preserve character progress (including current resources) through save/load. **Verified** by Godot scene integration tests and the project quality gate.
+
+Regression, calendar/time simulation, quests, and faction systems remain out of scope for this milestone. The detailed feature choices are recorded in the approved Milestone 3 session plan.
+
 ## Later milestones
 
-3. **Martial progression:** Attributes, internal energy, realms, technique learning, inventory, and saved rewards.
 4. **Dialogue and quests:** Branching dialogue, quest outcomes, NPC relationships, and persistence.
 5. **Time and regression:** Calendar, authored events, separated state, historical knowledge, and new timeline initialization.
 6. **First vertical slice:** Expand Qinghe content to include the first-life/second-life variation and core loop.

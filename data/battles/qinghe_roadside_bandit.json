@@ -5,9 +5,8 @@
   "enemy_id": "qinghe_roadside_bandit",
   "technique_id": "straight_palm",
   "item_id": "healing_pill",
-  "item_quantity": 1,
   "reward": {
     "silver": 15,
-    "experience": 20
+    "training_insight": 20
   }
 }
