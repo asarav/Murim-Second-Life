@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "roadside_bandit",
+  "speaker": "Roadside Bandit",
+  "start": [
+    {
+      "requires": {
+        "quest_id": "qinghe_road_toll",
+        "quest_state": "completed"
+      },
+      "node": "departed"
+    },
+    {
+      "node": "demand"
+    }
+  ],
+  "nodes": {
+    "demand": {
+      "text": "This road belongs to me. Ten silver to pass, or turn back.",
+      "options": [
+        {
+          "id": "fight",
+          "text": "Refuse and draw your staff.",
+          "requires": {
+            "quest_id": "qinghe_road_toll",
+            "quest_state": "unsettled"
+          },
+          "effects": {
+            "begin_battle": "qinghe_roadside_bandit"
+          }
+        },
+        {
+          "id": "pay",
+          "text": "Pay ten silver.",
+          "requires": {
+            "quest_id": "qinghe_road_toll",
+            "quest_state": "unsettled",
+            "min_silver": 10
+          },
+          "effects": {
+            "pay_silver": 10,
+            "settle_quest": {
+              "quest_id": "qinghe_road_toll",
+              "outcome": "paid_bandit"
+            }
+          },
+          "next": "paid"
+        },
+        {
+          "id": "leave",
+          "text": "Turn back."
+        }
+      ]
+    },
+    "paid": {
+      "text": "The bandit counts the silver and steps aside. \"Wise choice.\"",
+      "options": [
+        {
+          "id": "leave",
+          "text": "Leave."
+        }
+      ]
+    },
+    "departed": {
+      "text": "The road is quiet. The bandit is gone.",
+      "options": [
+        {
+          "id": "leave",
+          "text": "Leave."
+        }
+      ]
+    }
+  }
+}

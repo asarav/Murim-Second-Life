@@ -10,6 +10,13 @@ const ProgressionRules = preload("res://scripts/progression/progression_rules.gd
 const ProgressionContentLoader = preload("res://scripts/progression/progression_content.gd")
 const SaveSlotModel = preload("res://scripts/save/save_slot.gd")
 const SaveSlotStorage = preload("res://scripts/save/save_slot_storage.gd")
+const DialogueContentLoader = preload("res://scripts/dialogue/dialogue_content.gd")
+const DialogueRules = preload("res://scripts/dialogue/dialogue_rules.gd")
+const QuestContentLoader = preload("res://scripts/quests/quest_content.gd")
+const QuestRules = preload("res://scripts/quests/quest_rules.gd")
+const TimelineStateModel = preload("res://scripts/timeline/timeline_state.gd")
+const QUEST_ID: StringName = &"qinghe_road_toll"
+const BANDIT_QUEST_OUTCOME: StringName = &"defeated_bandit"
 
 @onready var _map_container: Node2D = $MapContainer
 @onready var _status_label: Label = $CanvasLayer/HUD/Panel/Status
@@ -17,19 +24,26 @@ const SaveSlotStorage = preload("res://scripts/save/save_slot_storage.gd")
 @onready var _save_button: Button = $CanvasLayer/HUD/Panel/Save
 @onready var _load_button: Button = $CanvasLayer/HUD/Panel/Load
 @onready var _training_panel: TrainingPanel = $CanvasLayer/TrainingPanel
+@onready var _dialogue_panel: DialoguePanel = $CanvasLayer/DialoguePanel
 
 var current_map: WorldMap
 var player: MurimPlayer
 var character_state: CharacterState
 var current_save_slot: SaveSlot
+var timeline_state: TimelineState
 var save_slot_path: String = SaveSlotStorage.DEFAULT_PATH
 var _battle_screen
 var _breakthrough_definition: Dictionary = {}
+var _quest_definition: Dictionary = {}
+var _dialogue_definition: Dictionary = {}
+var _dialogue_node: StringName = &""
 var _defeated_encounters: Dictionary = {}
 
 func _ready() -> void:
 	_save_button.pressed.connect(_on_save_pressed)
 	_load_button.pressed.connect(_on_load_pressed)
+	_dialogue_panel.option_chosen.connect(_on_dialogue_option_chosen)
+	_dialogue_panel.closed.connect(_on_dialogue_closed)
 	var definition := BattleContentLoader.load_character_definition(&"young_disciple")
 	if definition.is_empty():
 		return
@@ -42,10 +56,15 @@ func _ready() -> void:
 	)
 	if _breakthrough_definition.is_empty():
 		return
+	_quest_definition = QuestContentLoader.load_quest(QUEST_ID)
+	if _quest_definition.is_empty():
+		return
+	timeline_state = TimelineStateModel.empty()
 	change_map(&"village", &"entry")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _battle_screen == null and event.is_action_pressed("interact"):
+	if _battle_screen == null and not _dialogue_panel.visible \
+	and event.is_action_pressed("interact"):
 		try_interact()
 
 func change_map(map_id: StringName, spawn_id: StringName) -> bool:
@@ -117,15 +136,92 @@ func _on_interaction_requested(
 	destination_map: StringName,
 	destination_spawn: StringName,
 	encounter_id: StringName,
-	interaction_id: StringName
+	dialogue_id: StringName
 ) -> void:
 	_message_label.text = message
-	if not encounter_id.is_empty():
+	if not dialogue_id.is_empty():
+		open_dialogue(dialogue_id)
+	elif not encounter_id.is_empty():
 		begin_battle(encounter_id)
 	elif not destination_map.is_empty():
 		change_map(destination_map, destination_spawn)
-	elif interaction_id == &"instructor_seo":
+
+func open_dialogue(dialogue_id: StringName) -> bool:
+	if _battle_screen != null or _dialogue_panel.visible:
+		return false
+	var definition: Dictionary = DialogueContentLoader.load_definition(dialogue_id)
+	if definition.is_empty():
+		return false
+	var start_node := DialogueRules.start_node(definition, _dialogue_context())
+	if start_node.is_empty():
+		push_error("Dialogue '%s' has no available start node." % dialogue_id)
+		return false
+	_dialogue_definition = definition
+	_dialogue_node = start_node
+	if player != null:
+		player.set_physics_process(false)
+	_present_dialogue_node()
+	return true
+
+func _present_dialogue_node() -> void:
+	var nodes: Dictionary = _dialogue_definition["nodes"]
+	var node: Variant = nodes.get(String(_dialogue_node))
+	if not node is Dictionary:
+		push_error("Dialogue node '%s' is missing." % _dialogue_node)
+		_close_dialogue()
+		return
+	var options := DialogueRules.available_options(
+		_dialogue_definition,
+		_dialogue_node,
+		_dialogue_context()
+	)
+	_dialogue_panel.present(_dialogue_definition["speaker"], node["text"], options)
+
+func _on_dialogue_option_chosen(option_id: StringName) -> void:
+	var option := DialogueRules.find_option(_dialogue_definition, _dialogue_node, option_id)
+	if option.is_empty():
+		push_error("Dialogue option '%s' is missing." % option_id)
+		return
+	var result := DialogueRules.apply_option(option, _dialogue_context())
+	if not result["success"]:
+		_message_label.text = result["message"]
+		return
+	if not String(result["message"]).is_empty():
+		_message_label.text = result["message"]
+	var encounter_id: StringName = result["encounter_id"]
+	if not encounter_id.is_empty():
+		_close_dialogue()
+		begin_battle(encounter_id)
+		return
+	if result["open_training"]:
+		_close_dialogue()
 		_training_panel.open(character_state, _breakthrough_definition)
+		return
+	if result["close_dialogue"] or not option.has("next"):
+		_close_dialogue()
+		return
+	_dialogue_node = StringName(option["next"])
+	_present_dialogue_node()
+
+func _dialogue_context() -> Dictionary:
+	return {
+		"timeline": timeline_state,
+		"character": character_state,
+		"quest_definitions": {String(QUEST_ID): _quest_definition},
+	}
+
+func _close_dialogue() -> void:
+	_dialogue_definition = {}
+	_dialogue_node = &""
+	_dialogue_panel.close()
+	if player != null and _battle_screen == null:
+		player.set_physics_process(true)
+
+func _on_dialogue_closed() -> void:
+	_dialogue_definition = {}
+	_dialogue_node = &""
+	if player != null and _battle_screen == null:
+		player.set_physics_process(true)
 
 func _on_battle_completed(result: Dictionary) -> void:
 	_consume_battle_items(result)
@@ -160,6 +256,14 @@ func _on_battle_completed(result: Dictionary) -> void:
 			result["silver"],
 			result["training_insight"],
 		]
+		var quest_result: Dictionary = QuestRules.record_objective(
+			timeline_state,
+			_quest_definition,
+			BANDIT_QUEST_OUTCOME,
+			character_state
+		)
+		if quest_result["success"]:
+			_message_label.text += " " + quest_result["message"]
 
 func _consume_battle_items(result: Dictionary) -> void:
 	var item_id: String = result["item_id"]
@@ -190,6 +294,7 @@ func _on_save_pressed() -> void:
 		_message_label.text = "There is no current character to save."
 		return
 	current_save_slot.current_character = character_state.to_save_record()
+	current_save_slot.current_timeline = timeline_state.to_save_record()
 	var result: Dictionary = SaveSlotStorage.save_slot(current_save_slot, save_slot_path)
 	_message_label.text = result["message"]
 
@@ -203,7 +308,12 @@ func _on_load_pressed() -> void:
 	if loaded_character == null:
 		_message_label.text = "The saved character could not be restored."
 		return
+	var loaded_timeline := TimelineStateModel.from_record(loaded_slot.current_timeline)
+	if loaded_timeline == null:
+		_message_label.text = "The saved timeline could not be restored."
+		return
 	character_state = loaded_character
+	timeline_state = loaded_timeline
 	current_save_slot = loaded_slot
 	_training_panel.update_character(character_state)
 	_message_label.text = result["message"]

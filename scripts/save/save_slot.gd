@@ -11,6 +11,7 @@ const SLOT_KEYS: Array[String] = [
 	"metadata",
 ]
 const CharacterStateModel = preload("res://scripts/character/character_state.gd")
+const TimelineStateModel = preload("res://scripts/timeline/timeline_state.gd")
 
 var current_character: Dictionary = {}
 var current_timeline: Dictionary = {}
@@ -74,6 +75,9 @@ static func _validate_slot_record(record: Dictionary) -> String:
 	for domain_id in ["current_timeline", "persistent_legacy", "settings", "metadata"]:
 		if not record[domain_id] is Dictionary:
 			return "%s must be an object" % domain_id
+	var timeline_error := TimelineStateModel.validate_record(record["current_timeline"])
+	if not timeline_error.is_empty():
+		return "current_timeline is invalid: %s" % timeline_error
 	return ""
 
 static func _is_character_only_record(record: Dictionary) -> bool:

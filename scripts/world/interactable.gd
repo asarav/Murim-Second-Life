@@ -6,14 +6,14 @@ signal activated(
 	destination_map: StringName,
 	destination_spawn: StringName,
 	encounter_id: StringName,
-	interaction_id: StringName
+	dialogue_id: StringName
 )
 
 @export var message: String = ""
 @export var destination_map: StringName = &""
 @export var destination_spawn: StringName = &""
 @export var encounter_id: StringName = &""
-@export var interaction_id: StringName = &""
+@export var dialogue_id: StringName = &""
 var available: bool = true
 
 func can_activate(player: MurimPlayer) -> bool:
@@ -24,4 +24,4 @@ func can_activate(player: MurimPlayer) -> bool:
 	)
 
 func activate() -> void:
-	activated.emit(message, destination_map, destination_spawn, encounter_id, interaction_id)
+	activated.emit(message, destination_map, destination_spawn, encounter_id, dialogue_id)

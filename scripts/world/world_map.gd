@@ -6,7 +6,7 @@ signal interaction_requested(
 	destination_map: StringName,
 	destination_spawn: StringName,
 	encounter_id: StringName,
-	interaction_id: StringName
+	dialogue_id: StringName
 )
 
 @export var map_id: StringName = &"village"
@@ -67,7 +67,8 @@ func _configure_map() -> void:
 			"A roadside bandit blocks your path!",
 			&"",
 			&"",
-			&"qinghe_roadside_bandit"
+			&"qinghe_roadside_bandit",
+			&"roadside_bandit"
 		)
 	elif map_id == &"inn":
 		_spawn_points = {
@@ -98,7 +99,7 @@ func _add_interactable(
 	next_map: StringName,
 	next_spawn: StringName,
 	next_encounter: StringName = &"",
-	interaction_id: StringName = &""
+	dialogue_id: StringName = &""
 ) -> void:
 	var target := MurimInteractable.new()
 	target.name = node_name
@@ -107,7 +108,7 @@ func _add_interactable(
 	target.destination_map = next_map
 	target.destination_spawn = next_spawn
 	target.encounter_id = next_encounter
-	target.interaction_id = interaction_id
+	target.dialogue_id = dialogue_id
 	target.activated.connect(_on_interactable_activated)
 	add_child(target)
 
@@ -116,14 +117,14 @@ func _on_interactable_activated(
 	destination_map: StringName,
 	destination_spawn: StringName,
 	encounter_id: StringName,
-	interaction_id: StringName
+	dialogue_id: StringName
 ) -> void:
 	interaction_requested.emit(
 		message,
 		destination_map,
 		destination_spawn,
 		encounter_id,
-		interaction_id
+		dialogue_id
 	)
 
 func _build_boundaries() -> void:

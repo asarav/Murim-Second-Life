@@ -7,6 +7,11 @@ const CharacterStateModel = preload("res://scripts/character/character_state.gd"
 const SaveSlotModel = preload("res://scripts/save/save_slot.gd")
 const SaveSlotStorage = preload("res://scripts/save/save_slot_storage.gd")
 const ProgressionRules = preload("res://scripts/progression/progression_rules.gd")
+const DialogueContentLoader = preload("res://scripts/dialogue/dialogue_content.gd")
+const DialogueRules = preload("res://scripts/dialogue/dialogue_rules.gd")
+const QuestContentLoader = preload("res://scripts/quests/quest_content.gd")
+const QuestRules = preload("res://scripts/quests/quest_rules.gd")
+const TimelineStateModel = preload("res://scripts/timeline/timeline_state.gd")
 const MainScene = preload("res://scenes/main.tscn")
 
 var _failures: int = 0
@@ -21,9 +26,12 @@ func _run_tests() -> void:
 	_test_save_slot_contract()
 	_test_progression_rules()
 	_test_first_breakthrough()
+	_test_dialogue_rules()
+	_test_timeline_contract()
 	await _test_village_to_inn_flow()
 	await _test_complete_battle_flow()
 	await _test_defeat_allows_retry()
+	await _test_quest_outcome_persistence()
 	if _failures == 0:
 		print("Godot tests passed.")
 	else:
@@ -60,8 +68,12 @@ func _test_village_to_inn_flow() -> void:
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "facing Instructor Seo should activate the NPC")
 	_expect(message_label.text.begins_with("Instructor Seo:"), "NPC interaction should show dialogue")
+	var dialogue_panel: Control = game.get_node("CanvasLayer/DialoguePanel")
+	_expect(dialogue_panel.visible, "Instructor Seo interaction should open dialogue")
+	_expect(not game.player.is_physics_processing(), "exploration input should pause during dialogue")
+	dialogue_panel.get_node("Window/Options/Option_train").pressed.emit()
 	var training_panel: Control = game.get_node("CanvasLayer/TrainingPanel")
-	_expect(training_panel.visible, "Instructor Seo interaction should open training")
+	_expect(training_panel.visible, "the dialogue should open training")
 	training_panel.get_node("Window/Close").pressed.emit()
 
 	game.player.position = Vector2(465.0, 248.0)
@@ -218,7 +230,10 @@ func _test_save_slot_contract() -> void:
 	if character == null:
 		return
 	var slot = SaveSlotModel.from_character_state(character)
-	slot.current_timeline["day"] = 1
+	var timeline := TimelineStateModel.empty()
+	timeline.quests["qinghe_road_toll"] = {"state": "completed", "outcome": "paid_bandit"}
+	timeline.add_relationship(&"instructor_seo", -1)
+	slot.current_timeline = timeline.to_save_record()
 	slot.persistent_legacy["known_manuals"] = ["straight_palm_manual"]
 	slot.settings["text_speed"] = "normal"
 	slot.metadata["slot_name"] = "Test slot"
@@ -236,7 +251,14 @@ func _test_save_slot_contract() -> void:
 		restored.current_character["id"] == "young_disciple",
 		"save slot should retain current-character data"
 	)
-	_expect(restored.current_timeline["day"] == 1, "save slot should retain timeline data")
+	_expect(
+		restored.current_timeline["quests"]["qinghe_road_toll"]["outcome"] == "paid_bandit",
+		"save slot should retain timeline quest data"
+	)
+	_expect(
+		restored.current_timeline["relationships"]["instructor_seo"] == -1,
+		"save slot should retain timeline relationships"
+	)
 	_expect(
 		restored.persistent_legacy["known_manuals"][0] == "straight_palm_manual",
 		"save slot should retain legacy data separately"
@@ -265,6 +287,12 @@ func _test_save_slot_contract() -> void:
 	_expect(
 		not SaveSlotModel.validate_record(invalid_record).is_empty(),
 		"save-slot validation should reject malformed domain containers"
+	)
+	invalid_record = saved_record.duplicate(true)
+	invalid_record["current_timeline"]["quests"]["qinghe_road_toll"]["state"] = "abandoned"
+	_expect(
+		not SaveSlotModel.validate_record(invalid_record).is_empty(),
+		"save-slot validation should reject invalid timeline state"
 	)
 
 func _test_progression_rules() -> void:
@@ -365,6 +393,8 @@ func _test_complete_battle_flow() -> void:
 	game.player.position = Vector2(218.0, 248.0)
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "Instructor Seo should open the progression interface")
+	var dialogue_panel: Control = game.get_node("CanvasLayer/DialoguePanel")
+	dialogue_panel.get_node("Window/Options/Option_train").pressed.emit()
 	var training_panel: Control = game.get_node("CanvasLayer/TrainingPanel")
 	training_panel.get_node("Window/Study").pressed.emit()
 	_expect(
@@ -383,7 +413,10 @@ func _test_complete_battle_flow() -> void:
 	interact_event.action = &"interact"
 	interact_event.pressed = true
 	game._unhandled_input(interact_event)
+	_expect(dialogue_panel.visible, "the bandit should open dialogue")
+	dialogue_panel.get_node("Window/Options/Option_fight").pressed.emit()
 	_expect(game._battle_screen != null, "battle initiation should show the battle interface")
+	_expect(not dialogue_panel.visible, "starting a battle should close the dialogue")
 	_expect(not game.player.is_physics_processing(), "exploration input should pause during battle")
 
 	var battle: Node = game._battle_screen
@@ -401,8 +434,16 @@ func _test_complete_battle_flow() -> void:
 	var post_battle_hp: int = battle.state.player["hp"]
 	var post_battle_energy: int = battle.state.player["energy"]
 	_expect(
-		game.character_state.silver == 15 and game.character_state.training_insight == 20,
-		"victory rewards should reach the current character"
+		game.character_state.silver == 25 and game.character_state.training_insight == 30,
+		"battle and quest rewards should reach the current character"
+	)
+	_expect(
+		game.timeline_state.quest_outcome(&"qinghe_road_toll") == "defeated_bandit",
+		"victory should settle the quest by force"
+	)
+	_expect(
+		game.timeline_state.relationship(&"instructor_seo") == 1,
+		"victory should raise Instructor Seo's relationship"
 	)
 	_expect(
 		game.character_state.known_techniques["straight_palm"]["mastery"] == 20,
@@ -428,9 +469,10 @@ func _test_complete_battle_flow() -> void:
 	game.player.position = Vector2(218.0, 248.0)
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "Instructor Seo should remain available after battle")
+	dialogue_panel.get_node("Window/Options/Option_train").pressed.emit()
 	training_panel.get_node("Window/Breakthrough").pressed.emit()
 	_expect(game.character_state.realm_id == &"second_rate", "training interface should offer the breakthrough")
-	_expect(game.character_state.training_insight == 15, "breakthrough should spend training insight")
+	_expect(game.character_state.training_insight == 25, "breakthrough should spend training insight")
 	training_panel.get_node("Window/Close").pressed.emit()
 	game.get_node("CanvasLayer/HUD/Panel/Save").pressed.emit()
 	_expect(game._message_label.text == "Game saved.", "save button should write the current save slot")
@@ -438,7 +480,11 @@ func _test_complete_battle_flow() -> void:
 	game.character_state.silver = 0
 	game.get_node("CanvasLayer/HUD/Panel/Load").pressed.emit()
 	_expect(game.character_state.realm_id == &"second_rate", "load button should restore the saved realm")
-	_expect(game.character_state.silver == 15, "load button should restore character rewards")
+	_expect(game.character_state.silver == 25, "load button should restore character rewards")
+	_expect(
+		game.timeline_state.quest_outcome(&"qinghe_road_toll") == "defeated_bandit",
+		"load button should restore the quest outcome"
+	)
 	_expect(
 		game.character_state.current_hp == post_battle_hp
 		and game.character_state.current_energy == post_battle_energy,
@@ -457,7 +503,7 @@ func _test_complete_battle_flow() -> void:
 	bandit = game.current_map.get_node("RoadsideBandit") as MurimInteractable
 	_expect(not bandit.available, "victory should remain recorded after changing maps")
 	_expect(
-		game.character_state.silver == 15 and game.character_state.training_insight == 15,
+		game.character_state.silver == 25 and game.character_state.training_insight == 25,
 		"rewards should remain in current-character state after map changes"
 	)
 	game.queue_free()
@@ -471,6 +517,8 @@ func _test_defeat_allows_retry() -> void:
 	game.player.position = Vector2(320.0, 248.0)
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "bandit should start the encounter for a defeat test")
+	var dialogue_panel: Control = game.get_node("CanvasLayer/DialoguePanel")
+	dialogue_panel.get_node("Window/Options/Option_fight").pressed.emit()
 	var battle: Node = game._battle_screen
 	battle.state.player["hp"] = 1
 	_expect(battle.choose_action(&"attack"), "player action should advance to the enemy turn")
@@ -483,15 +531,336 @@ func _test_defeat_allows_retry() -> void:
 		game.character_state.current_hp == game.character_state.combat_stats["max_hp"],
 		"defeat should restore current HP to allow a no-penalty retry"
 	)
+	_expect(
+		game.timeline_state.quest_state(&"qinghe_road_toll") == &"not_started",
+		"defeat should not settle the quest"
+	)
 	battle.get_node("Panel/Margin/Content/Return").pressed.emit()
 	await get_tree().process_frame
 
 	var bandit := game.current_map.get_node("RoadsideBandit") as MurimInteractable
 	_expect(bandit.available, "defeat should leave the encounter available")
 	_expect(game.try_interact(), "player should be able to retry after defeat")
+	dialogue_panel.get_node("Window/Options/Option_fight").pressed.emit()
 	_expect(game._battle_screen != null, "retry should reopen the battle interface")
 	game.queue_free()
 	await get_tree().process_frame
+
+func _test_dialogue_rules() -> void:
+	var quest := _load_content("quests", "qinghe_road_toll")
+	var seo := _load_content("dialogue", "instructor_seo")
+	var bandit := _load_content("dialogue", "roadside_bandit")
+	_expect(
+		not quest.is_empty() and not seo.is_empty() and not bandit.is_empty(),
+		"authored dialogue and quest content should load"
+	)
+	if quest.is_empty() or seo.is_empty() or bandit.is_empty():
+		return
+	_expect(DialogueRules.validate_definition(seo).is_empty(), "authored dialogue should validate")
+	_expect(QuestRules.validate_quest_definition(quest).is_empty(), "authored quest should validate")
+
+	var character := _load_starting_character_state()
+	var timeline := TimelineStateModel.empty()
+	var context := _dialogue_context(timeline, character, quest)
+	_expect(
+		DialogueRules.start_node(seo, context) == &"greeting_offer",
+		"an unstarted quest should select the quest offer"
+	)
+	var offer_options := DialogueRules.available_options(seo, &"greeting_offer", context)
+	_expect(_has_option(offer_options, "accept_quest"), "Seo should offer the quest")
+	_expect(_has_option(offer_options, "train"), "Seo should offer training")
+	_expect(
+		not _has_option(DialogueRules.available_options(bandit, &"demand", context), "pay"),
+		"the toll option should need ten silver"
+	)
+	character.silver = 10
+	_expect(
+		_has_option(DialogueRules.available_options(bandit, &"demand", context), "pay"),
+		"ten silver should reveal the toll option"
+	)
+
+	var accept_result := DialogueRules.apply_option(
+		DialogueRules.find_option(seo, &"greeting_offer", &"accept_quest"),
+		context
+	)
+	_expect(accept_result["success"], "accepting the quest should succeed")
+	_expect(
+		QuestRules.quest_state(timeline, &"qinghe_road_toll") == &"active",
+		"accepting should activate the quest"
+	)
+	_expect(
+		DialogueRules.start_node(seo, context) == &"greeting_active",
+		"Seo should acknowledge an active quest"
+	)
+
+	var pay_option := DialogueRules.find_option(bandit, &"demand", &"pay")
+	var pay_result := DialogueRules.apply_option(pay_option, context)
+	_expect(pay_result["success"], "paying the toll should settle the quest")
+	_expect(character.silver == 0, "the toll should cost ten silver")
+	_expect(
+		timeline.quest_outcome(&"qinghe_road_toll") == "paid_bandit",
+		"paying should record the paid outcome"
+	)
+	_expect(
+		timeline.relationship(&"instructor_seo") == -1,
+		"paying should lower Instructor Seo's relationship"
+	)
+	_expect(
+		character.training_insight == 5,
+		"the paid outcome should award training insight only"
+	)
+	_expect(
+		DialogueRules.start_node(bandit, context) == &"departed",
+		"a settled toll should change the bandit dialogue"
+	)
+	_expect(
+		DialogueRules.start_node(seo, context) == &"greeting_paid",
+		"Seo should acknowledge the paid outcome"
+	)
+	_expect(
+		not _has_option(DialogueRules.available_options(bandit, &"departed", context), "pay"),
+		"a settled toll should not be payable again"
+	)
+	_expect(
+		not DialogueRules.apply_option(pay_option, context)["success"],
+		"a repeated settlement should be rejected"
+	)
+
+	var fighter := _load_starting_character_state()
+	var fight_timeline := TimelineStateModel.empty()
+	var fight_context := _dialogue_context(fight_timeline, fighter, quest)
+	var fight_result := QuestRules.record_objective(
+		fight_timeline,
+		quest,
+		&"defeated_bandit",
+		fighter
+	)
+	_expect(fight_result["success"], "defeating the bandit should settle the quest")
+	_expect(
+		fighter.silver == 10 and fighter.training_insight == 10,
+		"defeat should award the authored silver and insight"
+	)
+	_expect(
+		fight_timeline.relationship(&"instructor_seo") == 1,
+		"defeat should raise Instructor Seo's relationship"
+	)
+	_expect(
+		_has_option(
+			DialogueRules.available_options(seo, &"greeting_defeated", fight_context),
+			"ask_road"
+		),
+		"trust should unlock Seo's advice"
+	)
+	_expect(
+		not _has_option(
+			DialogueRules.available_options(seo, &"greeting_defeated", context),
+			"ask_road"
+		),
+		"distrust should hide Seo's advice"
+	)
+	var repeat_result := QuestRules.record_objective(
+		fight_timeline,
+		quest,
+		&"defeated_bandit",
+		fighter
+	)
+	_expect(not repeat_result["success"], "a settled quest should not settle twice")
+	_expect(fighter.silver == 10, "a repeated event should not change rewards")
+
+	var broken: Dictionary = seo.duplicate(true)
+	broken["start"] = [{"node": "missing_node"}]
+	_expect(
+		not DialogueRules.validate_definition(broken).is_empty(),
+		"dialogue validation should reject an unknown start node"
+	)
+	broken = seo.duplicate(true)
+	broken["nodes"]["greeting_offer"]["options"][0]["next"] = "missing_node"
+	_expect(
+		not DialogueRules.validate_definition(broken).is_empty(),
+		"dialogue validation should reject an unknown option target"
+	)
+	broken = seo.duplicate(true)
+	broken["nodes"]["greeting_offer"]["options"][0]["requires"] = {"min_silver": -1}
+	_expect(
+		not DialogueRules.validate_definition(broken).is_empty(),
+		"dialogue validation should reject an invalid condition"
+	)
+	broken = seo.duplicate(true)
+	broken["nodes"]["greeting_offer"]["options"][1]["id"] = "accept_quest"
+	_expect(
+		not DialogueRules.validate_definition(broken).is_empty(),
+		"dialogue validation should reject duplicate option IDs"
+	)
+	var broken_quest: Dictionary = quest.duplicate(true)
+	broken_quest["outcomes"]["paid_bandit"]["reward"]["silver"] = -1
+	_expect(
+		not QuestRules.validate_quest_definition(broken_quest).is_empty(),
+		"quest validation should reject a negative reward"
+	)
+
+func _test_timeline_contract() -> void:
+	var timeline := TimelineStateModel.empty()
+	_expect(
+		TimelineStateModel.validate_record({}).is_empty(),
+		"an empty timeline record should stay valid"
+	)
+	_expect(
+		TimelineStateModel.validate_record(timeline.to_save_record()).is_empty(),
+		"a fresh timeline should validate"
+	)
+	_expect(
+		timeline.quest_state(&"qinghe_road_toll") == &"not_started",
+		"an absent quest should read as not started"
+	)
+	timeline.quests["qinghe_road_toll"] = {"state": "completed", "outcome": "defeated_bandit"}
+	timeline.add_relationship(&"instructor_seo", 1)
+	var record := timeline.to_save_record()
+	var json_record: Variant = JSON.parse_string(JSON.stringify(record))
+	_expect(json_record is Dictionary, "timeline record should encode as a JSON object")
+	if not json_record is Dictionary:
+		return
+	var restored := TimelineStateModel.from_record(json_record)
+	_expect(restored != null, "valid timeline state should survive serialization")
+	if restored == null:
+		return
+	_expect(
+		restored.quest_outcome(&"qinghe_road_toll") == "defeated_bandit",
+		"quest outcomes should round-trip"
+	)
+	_expect(restored.relationship(&"instructor_seo") == 1, "relationships should round-trip")
+
+	var invalid: Dictionary = record.duplicate(true)
+	invalid["schema_version"] = 2
+	_expect(
+		not TimelineStateModel.validate_record(invalid).is_empty(),
+		"timeline validation should reject unsupported versions"
+	)
+	invalid = record.duplicate(true)
+	invalid["quests"]["qinghe_road_toll"]["state"] = "abandoned"
+	_expect(
+		not TimelineStateModel.validate_record(invalid).is_empty(),
+		"timeline validation should reject unsupported quest states"
+	)
+	invalid = record.duplicate(true)
+	invalid["relationships"]["instructor_seo"] = 1.5
+	_expect(
+		not TimelineStateModel.validate_record(invalid).is_empty(),
+		"timeline validation should reject fractional relationships"
+	)
+	invalid = record.duplicate(true)
+	invalid["quests"] = []
+	_expect(
+		not TimelineStateModel.validate_record(invalid).is_empty(),
+		"timeline validation should reject malformed quests"
+	)
+	invalid = record.duplicate(true)
+	invalid["quests"]["qinghe_road_toll"]["outcome"] = ""
+	_expect(
+		not TimelineStateModel.validate_record(invalid).is_empty(),
+		"timeline validation should reject an empty outcome"
+	)
+
+func _test_quest_outcome_persistence() -> void:
+	var test_save_path := "user://murim_test_quest_save.json"
+	_remove_test_save(test_save_path)
+	var game: Node = MainScene.instantiate()
+	get_tree().root.add_child(game)
+	await get_tree().process_frame
+	game.save_slot_path = test_save_path
+	game.character_state.silver = 12
+	game.player.position = Vector2(218.0, 248.0)
+	game.player.facing = Vector2.UP
+	_expect(game.try_interact(), "Instructor Seo should open his dialogue")
+	var dialogue: Control = game.get_node("CanvasLayer/DialoguePanel")
+	_expect(dialogue.visible, "the quest giver should use the dialogue panel")
+	_expect(not game.player.is_physics_processing(), "dialogue should pause exploration")
+	var accept_button := dialogue.get_node_or_null("Window/Options/Option_accept_quest") as Button
+	_expect(accept_button != null, "Seo should offer the quest as a dialogue option")
+	if accept_button == null:
+		game.queue_free()
+		return
+	accept_button.pressed.emit()
+	_expect(
+		game.timeline_state.quest_state(&"qinghe_road_toll") == &"active",
+		"the dialogue option should accept the quest"
+	)
+	dialogue.get_node("Window/Options/Option_leave").pressed.emit()
+	_expect(not dialogue.visible, "leaving should close the dialogue")
+	_expect(game.player.is_physics_processing(), "closing the dialogue should resume exploration")
+
+	game.player.position = Vector2(320.0, 248.0)
+	game.player.facing = Vector2.UP
+	_expect(game.try_interact(), "the bandit should open his dialogue")
+	var pay_button := dialogue.get_node_or_null("Window/Options/Option_pay") as Button
+	_expect(pay_button != null, "enough silver should offer the toll")
+	if pay_button == null:
+		game.queue_free()
+		return
+	pay_button.pressed.emit()
+	_expect(game.character_state.silver == 2, "paying should spend ten silver")
+	_expect(
+		game.timeline_state.quest_outcome(&"qinghe_road_toll") == "paid_bandit",
+		"paying should settle the quest through dialogue"
+	)
+	_expect(
+		game.timeline_state.relationship(&"instructor_seo") == -1,
+		"settling should update the NPC relationship"
+	)
+	_expect(game.character_state.training_insight == 5, "the paid outcome should award insight")
+	dialogue.get_node("Window/Options/Option_leave").pressed.emit()
+
+	game.get_node("CanvasLayer/HUD/Panel/Save").pressed.emit()
+	_expect(game._message_label.text == "Game saved.", "the save should include the current timeline")
+	game.timeline_state = TimelineStateModel.empty()
+	game.get_node("CanvasLayer/HUD/Panel/Load").pressed.emit()
+	_expect(
+		game.timeline_state.quest_outcome(&"qinghe_road_toll") == "paid_bandit",
+		"loading should restore the quest outcome"
+	)
+	_expect(
+		game.timeline_state.relationship(&"instructor_seo") == -1,
+		"loading should restore relationships"
+	)
+	_expect(game.character_state.silver == 2, "loading should restore the reward state")
+
+	game.player.position = Vector2(218.0, 248.0)
+	game.player.facing = Vector2.UP
+	_expect(game.try_interact(), "Seo should talk after loading")
+	_expect(dialogue.get_node("Window/Speaker").text == "Instructor Seo", "dialogue should name the speaker")
+	dialogue.get_node("Window/Options/Option_train").pressed.emit()
+	var training_panel: Control = game.get_node("CanvasLayer/TrainingPanel")
+	_expect(training_panel.visible, "training should remain reachable through dialogue")
+	game.queue_free()
+	await get_tree().process_frame
+	_remove_test_save(test_save_path)
+
+func _load_content(folder: String, content_id: String) -> Dictionary:
+	var file := FileAccess.open("res://data/%s/%s.json" % [folder, content_id], FileAccess.READ)
+	if file == null:
+		_expect(false, "content record '%s/%s' should be readable" % [folder, content_id])
+		return {}
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if not parsed is Dictionary:
+		_expect(false, "content record '%s/%s' should be a JSON object" % [folder, content_id])
+		return {}
+	return parsed
+
+func _dialogue_context(
+	timeline: TimelineState,
+	character: CharacterState,
+	quest: Dictionary
+) -> Dictionary:
+	return {
+		"timeline": timeline,
+		"character": character,
+		"quest_definitions": {"qinghe_road_toll": quest},
+	}
+
+func _has_option(options: Array, option_id: String) -> bool:
+	for option in options:
+		if String(option["id"]) == option_id:
+			return true
+	return false
 
 func _expect(condition: bool, message: String) -> void:
 	if condition:

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "instructor_seo",
+  "speaker": "Instructor Seo",
+  "start": [
+    {
+      "requires": {
+        "quest_id": "qinghe_road_toll",
+        "quest_state": "completed",
+        "quest_outcome": "paid_bandit"
+      },
+      "node": "greeting_paid"
+    },
+    {
+      "requires": {
+        "quest_id": "qinghe_road_toll",
+        "quest_state": "completed"
+      },
+      "node": "greeting_defeated"
+    },
+    {
+      "requires": {
+        "quest_id": "qinghe_road_toll",
+        "quest_state": "active"
+      },
+      "node": "greeting_active"
+    },
+    {
+      "node": "greeting_offer"
+    }
+  ],
+  "nodes": {
+    "greeting_offer": {
+      "text": "The road east is not safe. A bandit takes a toll from every traveler. Will you deal with him?",
+      "options": [
+        {
+          "id": "accept_quest",
+          "text": "I will deal with the bandit.",
+          "effects": {
+            "start_quest": "qinghe_road_toll"
+          },
+          "next": "accepted"
+        },
+        {
+          "id": "train",
+          "text": "Show me Straight Palm again.",
+          "effects": {
+            "open_training": true
+          }
+        },
+        {
+          "id": "leave",
+          "text": "Later."
+        }
+      ]
+    },
+    "accepted": {
+      "text": "Good. Drive him off. If the toll is cheaper than blood, that is your choice to carry.",
+      "options": [
+        {
+          "id": "leave",
+          "text": "I understand."
+        }
+      ]
+    },
+    "greeting_active": {
+      "text": "The bandit is still on the road. The village is waiting.",
+      "options": [
+        {
+          "id": "train",
+          "text": "Show me Straight Palm again.",
+          "effects": {
+            "open_training": true
+          }
+        },
+        {
+          "id": "leave",
+          "text": "I will handle it."
+        }
+      ]
+    },
+    "greeting_defeated": {
+      "text": "You drove the bandit off. The village will remember it.",
+      "options": [
+        {
+          "id": "ask_road",
+          "text": "What lies east of Qinghe?",
+          "requires": {
+            "relationship_npc_id": "instructor_seo",
+            "min_relationship": 1
+          },
+          "next": "trusted_advice"
+        },
+        {
+          "id": "train",
+          "text": "Show me Straight Palm again.",
+          "effects": {
+            "open_training": true
+          }
+        },
+        {
+          "id": "leave",
+          "text": "Leave."
+        }
+      ]
+    },
+    "trusted_advice": {
+      "text": "Past the rice fields, a mountain track leads to an old training ground. Few return with their pride.",
+      "options": [
+        {
+          "id": "leave",
+          "text": "Thank you."
+        }
+      ]
+    },
+    "greeting_paid": {
+      "text": "You paid the bandit's toll. The road is quiet, but the village pays for that quiet.",
+      "options": [
+        {
+          "id": "train",
+          "text": "Show me Straight Palm again.",
+          "effects": {
+            "open_training": true
+          }
+        },
+        {
+          "id": "leave",
+          "text": "Leave."
+        }
+      ]
+    }
+  }
+}
