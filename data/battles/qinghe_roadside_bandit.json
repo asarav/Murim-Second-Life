@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_roadside_bandit",
+  "player_id": "young_disciple",
+  "enemy_id": "qinghe_roadside_bandit",
+  "technique_id": "straight_palm",
+  "item_id": "healing_pill",
+  "item_quantity": 1,
+  "reward": {
+    "silver": 15,
+    "experience": 20
+  }
+}
