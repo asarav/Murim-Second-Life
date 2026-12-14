@@ -5,8 +5,8 @@
 **Document status:** Foundational design specification\
 **Version:** 1.0\
 **Implementation:** Architecture, milestone order, and current progress live in [`TECHNICAL_DESIGN.md`](TECHNICAL_DESIGN.md) and [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md). This file stays the design source of truth. Do not treat those documents as permission to change mechanics described here.\
-**Genre:** Top-down 2D pixel-art open-world JRPG\
-**Setting:** Korean Murim / Jianghu-inspired martial world\
+**Genre:** Top-down 2D pixel-art open-world JRPG, presented through a tilted 3D stage\
+**Setting:** Chinese Jianghu (Murim-inspired) martial world; old China, hanfu and grey-tile roofs\
 **Primary engine:** Godot 4\
 **Primary language:** GDScript\
 **Development approach:** Indie-scale, data-driven, incrementally
@@ -24,7 +24,7 @@ generic fantasy RPG with martial-arts terminology pasted over it.
 
 ## 1.1 Working rules
 
-1.  **Preserve the design identity.** The game is a Korean Murim
+1.  **Preserve the design identity.** The game is a Chinese Jianghu (Murim-inspired)
     martial-world fantasy featuring sects, clans, martial lineages,
     internal energy, techniques, tournaments, rivalries, faction
     politics, hidden masters, regression, and extraordinary martial
@@ -98,7 +98,7 @@ regression into a changed timeline.
 
 # 2. High Concept
 
-A top-down, pixel-art, open-world JRPG set in a sprawling Korean Murim
+A top-down, pixel-art, open-world JRPG set in a sprawling Chinese Jianghu
 world.
 
 The player creates a martial artist from a humble or privileged
@@ -160,7 +160,7 @@ The player is not locked into one class, weapon, faction, or profession.
 
 ## 3.1 Visual style
 
--   Classic top-down 2D JRPG presentation; **not isometric**.
+-   Classic top-down 2D JRPG layout: a 2D pixel-art rules layer on a grid, drawn by a tilted 3D stage at 40° (36° in the inn). **Not isometric**.
 -   Pixel-art characters, environments, objects, and effects.
 -   Tile-based or grid-aligned movement with smooth presentation.
 -   Towns, sect compounds, roads, forests, mountains, caves, cities,

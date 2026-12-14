@@ -12,6 +12,8 @@ const DialogueRules = preload("res://scripts/dialogue/dialogue_rules.gd")
 const QuestContentLoader = preload("res://scripts/quests/quest_content.gd")
 const QuestRules = preload("res://scripts/quests/quest_rules.gd")
 const TimelineStateModel = preload("res://scripts/timeline/timeline_state.gd")
+const DialoguePanelScene = preload("res://scenes/ui/dialogue_panel.tscn")
+const BattleScene = preload("res://scenes/battle/battle_screen.tscn")
 const MainScene = preload("res://scenes/main.tscn")
 
 var _failures: int = 0
@@ -28,10 +30,18 @@ func _run_tests() -> void:
 	_test_first_breakthrough()
 	_test_dialogue_rules()
 	_test_timeline_contract()
+	await _test_hud_and_panel_gating()
+	await _test_dialogue_panel_wiring()
 	await _test_village_to_inn_flow()
 	await _test_complete_battle_flow()
 	await _test_defeat_allows_retry()
 	await _test_quest_outcome_persistence()
+	await _test_defeated_outcome_persistence()
+	_test_map_and_animation_contract()
+	await _test_camera_contract()
+	await _test_battle_presentation_contract()
+	await _test_presentation_art_contract()
+	_test_theme_and_audio_contract()
 	if _failures == 0:
 		print("Godot tests passed.")
 	else:
@@ -62,9 +72,11 @@ func _test_village_to_inn_flow() -> void:
 	await get_tree().process_frame
 	_expect(game.current_map.map_id == &"village", "game should start in Qinghe village")
 	_expect(game.current_map.has_spawn(&"entry"), "village should define its entry spawn")
+	_expect(game._camera.base_offset.y < 0,
+		"the village camera should frame the horizon below the HUD")
 	var message_label := game.get_node("CanvasLayer/HUD/Panel/Message") as Label
 
-	game.player.position = Vector2(218.0, 248.0)
+	game.player.position = _actor_spot(game, "InstructorSeo")
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "facing Instructor Seo should activate the NPC")
 	_expect(message_label.text.begins_with("Instructor Seo:"), "NPC interaction should show dialogue")
@@ -76,12 +88,14 @@ func _test_village_to_inn_flow() -> void:
 	_expect(training_panel.visible, "the dialogue should open training")
 	training_panel.get_node("Window/Close").pressed.emit()
 
-	game.player.position = Vector2(465.0, 248.0)
+	game.player.position = Vector2(465.0, 440.0)
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "facing the village inn door should activate it")
 	_expect(game.current_map.map_id == &"inn", "village door should transition into the inn")
+	_expect(not game.get_node("Foreground").visible,
+		"the inn should hide the outdoor foreground")
 
-	game.player.position = Vector2(430.0, 185.0)
+	game.player.position = Vector2(430.0, 290.0)
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "facing the innkeeper should activate the NPC")
 	_expect(message_label.text.begins_with("Innkeeper:"), "innkeeper interaction should show dialogue")
@@ -90,6 +104,8 @@ func _test_village_to_inn_flow() -> void:
 	game.player.facing = Vector2.DOWN
 	_expect(game.try_interact(), "inn exit should be in range and in front of the player")
 	_expect(game.current_map.map_id == &"village", "inn door should return to the village")
+	_expect(game.get_node("Foreground").visible,
+		"the village should restore the foreground")
 
 	game.queue_free()
 	await get_tree().process_frame
@@ -390,7 +406,7 @@ func _test_complete_battle_flow() -> void:
 	get_tree().root.add_child(game)
 	await get_tree().process_frame
 	game.save_slot_path = test_save_path
-	game.player.position = Vector2(218.0, 248.0)
+	game.player.position = _actor_spot(game, "InstructorSeo")
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "Instructor Seo should open the progression interface")
 	var dialogue_panel: Control = game.get_node("CanvasLayer/DialoguePanel")
@@ -407,7 +423,7 @@ func _test_complete_battle_flow() -> void:
 		"training interface should unlock technique execution through practice"
 	)
 	training_panel.get_node("Window/Close").pressed.emit()
-	game.player.position = Vector2(320.0, 248.0)
+	game.player.position = _actor_spot(game, "RoadsideBandit")
 	game.player.facing = Vector2.UP
 	var interact_event := InputEventAction.new()
 	interact_event.action = &"interact"
@@ -466,7 +482,7 @@ func _test_complete_battle_flow() -> void:
 	_expect(game.player.is_physics_processing(), "returning should resume exploration")
 	var bandit := game.current_map.get_node("RoadsideBandit") as MurimInteractable
 	_expect(not bandit.available, "victory should disable this encounter for the session")
-	game.player.position = Vector2(218.0, 248.0)
+	game.player.position = _actor_spot(game, "InstructorSeo")
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "Instructor Seo should remain available after battle")
 	dialogue_panel.get_node("Window/Options/Option_train").pressed.emit()
@@ -494,7 +510,7 @@ func _test_complete_battle_flow() -> void:
 		game.character_state.known_techniques["straight_palm"]["mastery"] == 20,
 		"load button should restore technique progress"
 	)
-	game.player.position = Vector2(465.0, 248.0)
+	game.player.position = Vector2(465.0, 440.0)
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "player should be able to leave after victory")
 	game.player.position = Vector2(320.0, 280.0)
@@ -514,7 +530,7 @@ func _test_defeat_allows_retry() -> void:
 	var game: Node = MainScene.instantiate()
 	get_tree().root.add_child(game)
 	await get_tree().process_frame
-	game.player.position = Vector2(320.0, 248.0)
+	game.player.position = _actor_spot(game, "RoadsideBandit")
 	game.player.facing = Vector2.UP
 	_expect(game.try_interact(), "bandit should start the encounter for a defeat test")
 	var dialogue_panel: Control = game.get_node("CanvasLayer/DialoguePanel")
@@ -610,15 +626,15 @@ func _test_dialogue_rules() -> void:
 		"the paid outcome should award training insight only"
 	)
 	_expect(
-		DialogueRules.start_node(bandit, context) == &"departed",
-		"a settled toll should change the bandit dialogue"
-	)
-	_expect(
 		DialogueRules.start_node(seo, context) == &"greeting_paid",
 		"Seo should acknowledge the paid outcome"
 	)
 	_expect(
-		not _has_option(DialogueRules.available_options(bandit, &"departed", context), "pay"),
+		not _has_option(DialogueRules.available_options(bandit, &"demand", context), "fight"),
+		"a settled toll should not offer the fight"
+	)
+	_expect(
+		not _has_option(DialogueRules.available_options(bandit, &"demand", context), "pay"),
 		"a settled toll should not be payable again"
 	)
 	_expect(
@@ -760,43 +776,72 @@ func _test_timeline_contract() -> void:
 		"timeline validation should reject an empty outcome"
 	)
 
+func _test_dialogue_panel_wiring() -> void:
+	var panel: Control = DialoguePanelScene.instantiate()
+	get_tree().root.add_child(panel)
+	await get_tree().process_frame
+	_expect(not panel.visible, "a fresh dialogue panel should start hidden")
+	panel.present("Instructor Seo", "The road is not safe.", [
+		{"id": "accept_quest", "text": "I will deal with the bandit."},
+		{"id": "train", "text": "Show me Straight Palm again."},
+		{"id": "leave", "text": "Later."},
+	])
+	_expect(panel.visible, "presenting dialogue should show the panel")
+	_expect(
+		panel.get_node("Window/Speaker").text == "Instructor Seo",
+		"the panel should show the speaker"
+	)
+	_expect(
+		panel.get_node("Window/Text").text == "The road is not safe.",
+		"the panel should show the node text"
+	)
+	_expect(panel.get_node("Window/Text").visible_characters == 0,
+		"the typewriter should start the line unrevealed")
+	var options: Control = panel.get_node("Window/Options")
+	_expect(options.get_child_count() == 3, "the panel should create one button per available option")
+	var train_button := panel.get_node_or_null("Window/Options/Option_train") as Button
+	_expect(train_button != null, "option buttons should carry stable names")
+	if train_button != null:
+		_expect(
+			train_button.text == "Show me Straight Palm again.",
+			"option buttons should show authored text"
+		)
+	panel.present("Instructor Seo", "Good.", [{"id": "leave", "text": "I understand."}])
+	_expect(options.get_child_count() == 1, "a new node should replace the option buttons")
+	panel.queue_free()
+	await get_tree().process_frame
+
 func _test_quest_outcome_persistence() -> void:
 	var test_save_path := "user://murim_test_quest_save.json"
 	_remove_test_save(test_save_path)
+	var seo := _load_content("dialogue", "instructor_seo")
+	var bandit := _load_content("dialogue", "roadside_bandit")
+	_expect(not seo.is_empty() and not bandit.is_empty(), "paid-path dialogue should load")
+	if seo.is_empty() or bandit.is_empty():
+		return
+
 	var game: Node = MainScene.instantiate()
 	get_tree().root.add_child(game)
 	await get_tree().process_frame
 	game.save_slot_path = test_save_path
 	game.character_state.silver = 12
-	game.player.position = Vector2(218.0, 248.0)
-	game.player.facing = Vector2.UP
-	_expect(game.try_interact(), "Instructor Seo should open his dialogue")
-	var dialogue: Control = game.get_node("CanvasLayer/DialoguePanel")
+
+	var dialogue := _open_seo_dialogue(game)
 	_expect(dialogue.visible, "the quest giver should use the dialogue panel")
 	_expect(not game.player.is_physics_processing(), "dialogue should pause exploration")
-	var accept_button := dialogue.get_node_or_null("Window/Options/Option_accept_quest") as Button
-	_expect(accept_button != null, "Seo should offer the quest as a dialogue option")
-	if accept_button == null:
-		game.queue_free()
-		return
-	accept_button.pressed.emit()
+	_expect(_press_option(dialogue, "accept_quest"), "Seo should offer the quest")
 	_expect(
 		game.timeline_state.quest_state(&"qinghe_road_toll") == &"active",
 		"the dialogue option should accept the quest"
 	)
-	dialogue.get_node("Window/Options/Option_leave").pressed.emit()
+	_press_option(dialogue, "leave")
 	_expect(not dialogue.visible, "leaving should close the dialogue")
 	_expect(game.player.is_physics_processing(), "closing the dialogue should resume exploration")
 
-	game.player.position = Vector2(320.0, 248.0)
-	game.player.facing = Vector2.UP
-	_expect(game.try_interact(), "the bandit should open his dialogue")
-	var pay_button := dialogue.get_node_or_null("Window/Options/Option_pay") as Button
-	_expect(pay_button != null, "enough silver should offer the toll")
-	if pay_button == null:
-		game.queue_free()
-		return
-	pay_button.pressed.emit()
+	dialogue = _open_bandit_dialogue(game)
+	_expect(_has_panel_option(dialogue, "fight"), "an unsettled road should offer the fight")
+	_expect(_has_panel_option(dialogue, "pay"), "twelve silver should offer the toll")
+	_expect(_press_option(dialogue, "pay"), "enough silver should offer the toll")
 	_expect(game.character_state.silver == 2, "paying should spend ten silver")
 	_expect(
 		game.timeline_state.quest_outcome(&"qinghe_road_toll") == "paid_bandit",
@@ -804,35 +849,517 @@ func _test_quest_outcome_persistence() -> void:
 	)
 	_expect(
 		game.timeline_state.relationship(&"instructor_seo") == -1,
-		"settling should update the NPC relationship"
+		"settling should update the NPC relationship once"
 	)
 	_expect(game.character_state.training_insight == 5, "the paid outcome should award insight")
-	dialogue.get_node("Window/Options/Option_leave").pressed.emit()
+	_expect(not _bandit(game).visible, "paying the toll should hide the bandit figure")
+	_press_option(dialogue, "leave")
 
 	game.get_node("CanvasLayer/HUD/Panel/Save").pressed.emit()
 	_expect(game._message_label.text == "Game saved.", "the save should include the current timeline")
 	game.timeline_state = TimelineStateModel.empty()
+	game.character_state.silver = 0
+	game.character_state.training_insight = 0
 	game.get_node("CanvasLayer/HUD/Panel/Load").pressed.emit()
 	_expect(
 		game.timeline_state.quest_outcome(&"qinghe_road_toll") == "paid_bandit",
-		"loading should restore the quest outcome"
+		"loading should restore the paid outcome"
 	)
 	_expect(
 		game.timeline_state.relationship(&"instructor_seo") == -1,
-		"loading should restore relationships"
+		"loading should not re-apply the relationship change"
 	)
-	_expect(game.character_state.silver == 2, "loading should restore the reward state")
-
-	game.player.position = Vector2(218.0, 248.0)
-	game.player.facing = Vector2.UP
-	_expect(game.try_interact(), "Seo should talk after loading")
-	_expect(dialogue.get_node("Window/Speaker").text == "Instructor Seo", "dialogue should name the speaker")
-	dialogue.get_node("Window/Options/Option_train").pressed.emit()
-	var training_panel: Control = game.get_node("CanvasLayer/TrainingPanel")
-	_expect(training_panel.visible, "training should remain reachable through dialogue")
+	_expect(
+		game.character_state.silver == 2 and game.character_state.training_insight == 5,
+		"loading should not re-apply the reward"
+	)
 	game.queue_free()
 	await get_tree().process_frame
+
+	var reloaded := await _load_game(test_save_path)
+	_expect(
+		reloaded.timeline_state.quest_outcome(&"qinghe_road_toll") == "paid_bandit",
+		"a fresh session should load the paid outcome"
+	)
+	_expect(
+		DialogueRules.start_node(seo, _game_dialogue_context(reloaded)) == &"greeting_paid",
+		"Seo should greet the paid outcome after a reload"
+	)
+	dialogue = _open_seo_dialogue(reloaded)
+	_expect(
+		dialogue.get_node("Window/Speaker").text == "Instructor Seo",
+		"the reloaded dialogue should name the speaker"
+	)
+	_expect(
+		dialogue.get_node("Window/Text").text == seo["nodes"]["greeting_paid"]["text"],
+		"Seo's post-reload text should match the paid outcome"
+	)
+	_press_option(dialogue, "leave")
+	var hidden_bandit := _bandit(reloaded)
+	_expect(
+		hidden_bandit != null and not hidden_bandit.visible,
+		"a reloaded paid quest should hide the bandit figure"
+	)
+	_expect(
+		hidden_bandit != null and not hidden_bandit.available,
+		"a reloaded paid quest should remove the bandit interaction"
+	)
+	reloaded.player.position = _actor_spot(reloaded, "RoadsideBandit")
+	reloaded.player.facing = Vector2.UP
+	_expect(not reloaded.try_interact(), "a removed bandit should not open dialogue")
+	reloaded.queue_free()
+	await get_tree().process_frame
 	_remove_test_save(test_save_path)
+
+func _test_defeated_outcome_persistence() -> void:
+	var test_save_path := "user://murim_test_defeated_save.json"
+	_remove_test_save(test_save_path)
+	var seo := _load_content("dialogue", "instructor_seo")
+	var bandit := _load_content("dialogue", "roadside_bandit")
+	_expect(not seo.is_empty() and not bandit.is_empty(), "defeated-path dialogue should load")
+	if seo.is_empty() or bandit.is_empty():
+		return
+
+	var game: Node = MainScene.instantiate()
+	get_tree().root.add_child(game)
+	await get_tree().process_frame
+	game.save_slot_path = test_save_path
+
+	var dialogue := _open_seo_dialogue(game)
+	_expect(_press_option(dialogue, "accept_quest"), "the defeated path should start from the offer")
+	_expect(
+		game.timeline_state.quest_state(&"qinghe_road_toll") == &"active",
+		"the defeated path should accept the quest"
+	)
+	_press_option(dialogue, "leave")
+
+	dialogue = _open_bandit_dialogue(game)
+	_expect(_press_option(dialogue, "fight"), "an unsettled road should offer the fight")
+	_expect(not dialogue.visible, "starting the battle should close the dialogue")
+	_expect(not game.get_node("CanvasLayer/HUD").visible, "the battle should hide the HUD")
+	var battle: Node = game._battle_screen
+	_expect(battle != null, "the fight option should start the encounter")
+	if battle == null:
+		game.queue_free()
+		return
+	var guard := 0
+	while battle.state.outcome.is_empty() and guard < 20:
+		guard += 1
+		battle.choose_action(&"attack")
+	_expect(battle.state.outcome == &"victory", "attacking should win the bandit encounter")
+	_expect(
+		game.timeline_state.quest_outcome(&"qinghe_road_toll") == "defeated_bandit",
+		"victory should settle the quest by force"
+	)
+	_expect(
+		game.timeline_state.relationship(&"instructor_seo") == 1,
+		"victory should raise the relationship once"
+	)
+	_expect(
+		game.character_state.silver == 25 and game.character_state.training_insight == 30,
+		"battle and quest rewards should apply once"
+	)
+	battle.get_node("Panel/Margin/Content/Return").pressed.emit()
+	await get_tree().process_frame
+	_expect(game.get_node("CanvasLayer/HUD").visible, "returning from battle should restore the HUD")
+	_expect(not _bandit(game).visible, "victory should hide the bandit figure")
+	game.get_node("CanvasLayer/HUD/Panel/Save").pressed.emit()
+	_expect(game._message_label.text == "Game saved.", "the defeated outcome should save")
+	game.queue_free()
+	await get_tree().process_frame
+
+	var reloaded := await _load_game(test_save_path)
+	_expect(
+		reloaded.timeline_state.quest_outcome(&"qinghe_road_toll") == "defeated_bandit",
+		"a fresh session should load the forced outcome"
+	)
+	_expect(
+		reloaded.timeline_state.relationship(&"instructor_seo") == 1,
+		"the reload should not re-apply the relationship change"
+	)
+	_expect(
+		reloaded.character_state.silver == 25 and reloaded.character_state.training_insight == 30,
+		"the reload should not re-apply the reward"
+	)
+	_expect(
+		DialogueRules.start_node(seo, _game_dialogue_context(reloaded)) == &"greeting_defeated",
+		"Seo should greet the forced outcome after a reload"
+	)
+	dialogue = _open_seo_dialogue(reloaded)
+	_expect(
+		dialogue.get_node("Window/Text").text == seo["nodes"]["greeting_defeated"]["text"],
+		"Seo's post-reload text should match the forced outcome"
+	)
+	_press_option(dialogue, "leave")
+	var hidden_bandit := _bandit(reloaded)
+	_expect(
+		hidden_bandit != null and not hidden_bandit.visible,
+		"a reloaded forced outcome should hide the bandit figure"
+	)
+	_expect(
+		hidden_bandit != null and not hidden_bandit.available,
+		"a reloaded forced outcome should remove the bandit interaction"
+	)
+	reloaded.player.position = _actor_spot(reloaded, "RoadsideBandit")
+	reloaded.player.facing = Vector2.UP
+	_expect(not reloaded.try_interact(), "the removed bandit should not open dialogue")
+	reloaded.queue_free()
+	await get_tree().process_frame
+	_remove_test_save(test_save_path)
+
+func _test_hud_and_panel_gating() -> void:
+	var game: Node = MainScene.instantiate()
+	get_tree().root.add_child(game)
+	await get_tree().process_frame
+	var hud: Control = game.get_node("CanvasLayer/HUD")
+	var message: Label = game.get_node("CanvasLayer/HUD/Panel/Message")
+	var dialogue: Control = game.get_node("CanvasLayer/DialoguePanel")
+	var training: Control = game.get_node("CanvasLayer/TrainingPanel")
+	_expect(hud.visible, "the HUD should be visible while exploring")
+	var scrim := game.get_node("CanvasLayer/HUD/Scrim") as TextureRect
+	_expect(scrim.offset_bottom <= 80.0, "the HUD wash should stay a thin frame")
+	_expect(
+		message.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART,
+		"the HUD message should wrap long messages"
+	)
+	_expect(_open_seo_dialogue(game).visible, "Seo should open dialogue")
+	_expect(not hud.visible, "dialogue should hide the HUD so text is not covered")
+	_press_option(dialogue, "train")
+	_expect(training.visible, "training should open from the dialogue")
+	_expect(not hud.visible, "training should keep the HUD hidden")
+	_expect(not game.player.is_physics_processing(), "training should pause exploration")
+	game.player.position = _actor_spot(game, "RoadsideBandit")
+	game.player.facing = Vector2.UP
+	var interact_event := InputEventAction.new()
+	interact_event.action = &"interact"
+	interact_event.pressed = true
+	game._unhandled_input(interact_event)
+	_expect(not dialogue.visible, "training should block world interaction")
+	training.get_node("Window/Close").pressed.emit()
+	await get_tree().process_frame
+	_expect(hud.visible, "closing training should restore the HUD")
+	_expect(game.player.is_physics_processing(), "closing training should resume exploration")
+	game.queue_free()
+	await get_tree().process_frame
+
+func _test_map_and_animation_contract() -> void:
+	var village := MapContent.load_map(&"village")
+	_expect(not village.is_empty(), "the village map should load from data")
+	_expect(MapContent.validate_definition(village).is_empty(), "the village map should validate")
+	var inn := MapContent.load_map(&"inn")
+	_expect(not inn.is_empty(), "the inn map should load from data")
+	_expect(not MapContent.TERRAIN_NAMES.is_empty(), "maps should declare their terrain classes")
+	_expect(int(village["width"]) == 56, "the village should be wide enough to pan")
+	_expect(int(village["height"]) == 41, "the village should reserve a tall sky zone")
+	for row_index in range(0, 18):
+		_expect(String(village["rows"][row_index]).replace(".", "").is_empty(),
+			"village rows 0..17 should be the open sky zone")
+	_expect(village.get("camera_offset", [0, 0])[1] < 0,
+		"the village should frame the horizon below the HUD")
+	_expect(int(inn["height"]) == 23, "the inn should keep its room height")
+	_expect(String(inn["rows"][8]).replace("e", "").is_empty(),
+		"the inn should leave its back wall to the painted overlay")
+	_expect(String(inn["rows"][10]).replace("e", "").is_empty(),
+		"the inn should leave its lit windows to the painted overlay")
+	var inn_kinds: Array = []
+	for prop in inn["props"]:
+		inn_kinds.append(String(prop.get("kind", "")))
+	_expect(inn_kinds.has("counter") and inn_kinds.has("floor_rug"),
+		"the inn should place its painted counter and rug props")
+	var house_count := 0
+	for prop in village["props"]:
+		if String(prop.get("kind", "")) == "house":
+			house_count += 1
+	_expect(house_count == 1, "the village should place one continuous house plate")
+	_expect(village.has("water_areas"), "the village should declare water shimmer areas")
+	var parent := Node2D.new()
+	add_child(parent)
+	var summary := WorldBuilder.build(parent, village)
+	_expect(not summary.has("tiles"), "the builder should no longer place a tile atlas")
+	_expect(summary["props"] >= 15, "the village should place its props")
+	_expect(summary["lights"] >= 3, "the village should place lantern lights")
+	_expect(summary.get("effects", 0) >= 3, "the village should place water and light effects")
+	_expect(summary.get("backdrop", 0) == 3, "the village should build three backdrop planes")
+	var backdrop := parent.get_node_or_null("Backdrop") as VillageBackdrop
+	_expect(backdrop != null, "the village should add a parallax backdrop")
+	if backdrop != null:
+		var factors := backdrop.scroll_factors()
+		_expect(factors.size() == 3, "the vista, the ridge and the mist should each have a plane")
+		_expect(factors[0] < factors[1] and factors[1] < factors[2],
+			"backdrop planes should be ordered far to near")
+		_expect(ForegroundDepth.SCROLL_FACTOR > factors[2],
+			"the near foreground should move faster than the mist")
+		var depths := backdrop.vertical_depths()
+		_expect(depths.size() == 3 and depths[0] < depths[1] and depths[1] < depths[2],
+			"the planes should also drift vertically, far to near")
+		_expect(depths[2] < 0.1 and ForegroundDepth.VERTICAL_FACTOR > depths[2],
+			"the near foreground should drift most, but only a few pixels")
+	_expect(parent.get_node_or_null("Structure") == null,
+		"the retired structure tile layer should be gone")
+	var house := parent.get_node_or_null("House") as Sprite2D
+	_expect(house != null, "the village should draw its house plate")
+	if house != null and house.texture != null:
+		_expect(house.texture.get_width() == 192 and house.texture.get_height() == 128,
+			"the house plate should cover the old 12x8 tile footprint")
+	var plate := parent.get_node_or_null("VillageGround") as Sprite2D
+	_expect(plate != null, "the village should draw its continuous ground plate")
+	if plate != null and plate.texture != null:
+		_expect(plate.texture.get_width() == 1792 and plate.texture.get_height() == 1312,
+			"the ground plate should cover the whole village at 2x density")
+		_expect(plate.scale == Vector2(0.5, 0.5),
+			"the 2x ground plate should draw at half size so its detail matches the props")
+	_expect(parent.get_node_or_null("Ambient") is CanvasModulate,
+		"the builder should tint the map ambient")
+	parent.queue_free()
+
+	var frames := ActorGraphics.frames_for("seo")
+	_expect(frames.get_animation_names().size() == 24,
+		"each character should have twenty-four animations")
+	_expect(frames.get_frame_count("walk_down") == 8, "walk cycles should have eight frames")
+	_expect(ActorGraphics.CELL == Vector2i(128, 192), "the cast should be drawn at 128x192")
+	var actor_height := float(ActorGraphics.CELL.y) * ActorGraphics.SCALE
+	_expect(actor_height >= 40.0 and actor_height <= 56.0,
+		"a standing actor should be 40-56 world pixels tall, like Chrono Trigger")
+	_expect(128.0 / actor_height >= 2.5,
+		"the house plate should stand at least 2.5 times an actor's height")
+	var idle_frame := frames.get_frame_texture("idle_down", 0) as AtlasTexture
+	_expect(idle_frame != null and idle_frame.region.size == Vector2(128, 192),
+		"overworld frames should be cropped to the 128x192 cell")
+	var battle_frame := ActorGraphics.battle_frames_for("player").get_frame_texture("strike", 0)
+	_expect(battle_frame is AtlasTexture and battle_frame.region.size == Vector2(128, 192),
+		"battle poses should use the same 128x192 cell")
+	_expect(frames.get_frame_count("idle_down") == 4, "idle cycles should have four frames")
+	_expect(frames.get_frame_count("life_down") == 4, "life actions should have four frames")
+	_expect(frames.get_frame_count("turn_down") == 2, "turns should have two frames")
+	_expect(frames.get_frame_count("settle_down") == 2, "settles should have two frames")
+	_expect(not frames.get_animation_loop("turn_down"), "a turn should not loop")
+	_expect(not frames.get_animation_loop("settle_down"), "a settle should not loop")
+	var holder := Node2D.new()
+	add_child(holder)
+	var sprite := ActorGraphics.attach_actor(holder, "seo")
+	var animator := ActorAnimator.new()
+	holder.add_child(animator)
+	animator.configure(sprite)
+	animator.set_motion(Vector2.LEFT)
+	_expect(animator.facing == "left", "moving left should face the actor left")
+	_expect(sprite.animation == &"turn_left", "a facing change should play the turn frame")
+	sprite.animation_finished.emit()
+	_expect(sprite.animation == &"walk_left", "the turn should fall through into the walk")
+	animator.set_motion(Vector2.ZERO)
+	_expect(sprite.animation == &"settle_left", "stopping should settle before idle")
+	sprite.animation_finished.emit()
+	_expect(sprite.animation == &"idle_left", "the settle should return to idle")
+	holder.queue_free()
+
+func _test_camera_contract() -> void:
+	var target := Node2D.new()
+	add_child(target)
+	target.position = Vector2(20.0, 20.0)
+	var rig := CameraRig.new()
+	add_child(rig)
+	rig.configure(target, Rect2(0.0, 0.0, 640.0, 368.0))
+	await get_tree().process_frame
+	_expect(rig.global_position.x >= 319.0, "the camera should clamp to the left map edge")
+	_expect(rig.global_position.y >= 179.0, "the camera should clamp to the top map edge")
+	rig.add_trauma(1.0)
+	await get_tree().create_timer(0.35).timeout
+	_expect(rig.trauma < 0.6, "camera shake should decay")
+	rig.queue_free()
+	target.queue_free()
+
+func _test_battle_presentation_contract() -> void:
+	var character := _load_starting_character_state()
+	var content := BattleContentLoader.load_encounter(&"qinghe_roadside_bandit")
+	var prepared := BattleContentLoader.prepare_encounter(content, character)
+	var battle := BattleScene.instantiate()
+	battle.encounter_data = prepared
+	add_child(battle)
+	await get_tree().process_frame
+	_expect(battle.get_node_or_null("Panel/Margin/Content/TurnOrder/PlayerPip") != null,
+		"the battle should show turn-order pips")
+	var stage := battle.get_node_or_null("Stage") as BattleStage2D
+	_expect(stage != null, "the battle should present a 2D stage")
+	if stage != null:
+		_expect(stage.get_node_or_null("Backdrop") != null,
+			"the battle should paint a backdrop")
+		_expect(stage.get_node_or_null("Ground") != null,
+			"the battle should paint a ground plate")
+		_expect(stage.get_node_or_null("PlayerActor") is AnimatedSprite2D,
+			"the battle should stage the player in 2D")
+		_expect(stage.get_node_or_null("EnemyActor") is AnimatedSprite2D,
+			"the battle should stage the enemy in 2D")
+		stage.shake(9.0)
+		await get_tree().process_frame
+		_expect(stage.position.length() > 0.0, "the battle stage should shake on a hit")
+		stage._shake = 0.0
+		await get_tree().process_frame
+		_expect(is_zero_approx(stage.position.length()),
+			"the battle shake should settle back to centre")
+	_expect(battle.get_node_or_null("SkillCutin") != null,
+		"the battle should carry a skill cut-in overlay")
+	_expect(prepared["technique"].get("brush_name", "") != "",
+		"the technique should carry a brush-written name")
+	_expect(not battle.cinematic_available(),
+		"the cut-in should stay off in a headless run")
+	if stage != null:
+		stage.punch(0.08)
+		stage._process(0.05)
+		_expect(stage.scale.x > 1.0, "a heavy hit should punch the battle camera in")
+		stage.settle()
+		stage._process(0.6)
+		_expect(is_equal_approx(stage.scale.x, 1.0),
+			"the battle camera should settle back to full frame")
+	_expect(battle._player_sprite.sprite_frames.has_animation("strike"),
+		"battle sprites should carry authored poses")
+	_expect(battle.choose_action(&"attack"), "the staged battle should accept an attack")
+	battle.queue_free()
+	await get_tree().process_frame
+
+
+func _test_presentation_art_contract() -> void:
+	var shader := load("res://scripts/presentation/grade.gdshader") as Shader
+	_expect(shader != null, "the per-map grade shader should load")
+	if shader != null:
+		for uniform in ["lift", "gamma", "gain", "saturation", "vignette", "split"]:
+			_expect(shader.code.contains(uniform),
+				"the grade shader should expose %s" % uniform)
+	for map_id in ["village", "inn", "battle"]:
+		_expect(SceneGrade.SCRIPTS.has(map_id),
+			"the %s map should have a colour script" % map_id)
+	var backdrop := VillageBackdrop.new()
+	add_child(backdrop)
+	await get_tree().process_frame
+	_expect(backdrop.layer_count() == 3,
+		"the village backdrop should carry three parallax planes")
+	_expect(backdrop.scroll_factors() == [0.1, 0.35, 0.6],
+		"the far planes should scroll at 0.1, 0.35 and 0.6")
+	_expect(is_equal_approx(ForegroundDepth.SCROLL_FACTOR, 0.9),
+		"the near foliage should be the 0.9 parallax plane")
+	backdrop.queue_free()
+	for path in ["res://assets/backdrops/sky.png", "res://assets/backdrops/hills.png",
+			"res://assets/backdrops/mist.png", "res://assets/backdrops/battle.png",
+			"res://assets/backdrops/foreground.png", "res://assets/backdrops/inn_wall.png"]:
+		_expect(load(path) is Texture2D, "%s should be a drawn plate" % path)
+	var manifest_text := FileAccess.get_file_as_string("res://assets/manifest.json")
+	var manifest: Dictionary = JSON.parse_string(manifest_text)
+	var ai_count := 0
+	for entry in manifest["entries"]:
+		var source := String(entry.get("source", ""))
+		_expect(source in ["generated", "vendored", "ai"],
+			"every asset should record its provenance: %s" % entry.get("path", "?"))
+		if source == "ai":
+			ai_count += 1
+			_expect(String(entry.get("note", "")) != "",
+				"an AI asset should record a note: %s" % entry.get("path", "?"))
+	_expect(ai_count >= 1, "the AI reference plate should be recorded")
+	_expect(load("res://assets/backdrops/sky.png") is Texture2D,
+		"the AI-derived sky plate should load")
+	# Every outdoor plate must be cut from a drawn reference, not painted in code.
+	var drawn_plates := {}
+	for entry in manifest["entries"]:
+		var plate_path := String(entry.get("path", ""))
+		if plate_path in ["backdrops/sky.png", "backdrops/hills.png",
+				"backdrops/mist.png", "backdrops/battle.png",
+				"backdrops/foreground.png"]:
+			drawn_plates[plate_path] = String(entry.get("provenance", {}).get("source", ""))
+	_expect(drawn_plates.size() == 5, "all five outdoor plates should be recorded")
+	for plate_path in drawn_plates:
+		_expect(String(drawn_plates[plate_path]).begins_with("assets/reference/scenery_"),
+			"%s should come from a drawn reference" % plate_path)
+	# The drawn gate keeps its 关 plaque: an ink board with a gold frame and glyph.
+	var gate := (load("res://assets/backdrops/battle.png") as Texture2D).get_image()
+	_expect(gate.get_pixel(312, 147).get_luminance() < 0.12,
+		"the battle gate plaque should open on an ink board")
+	var gold := 0
+	for y in range(149, 171):
+		for x in range(314, 346):
+			var color := gate.get_pixel(x, y)
+			if color.r > 0.6 and color.g > 0.4 and color.b < 0.4:
+				gold += 1
+	_expect(gold >= 40, "the battle gate plaque should carry its gold frame and glyph")
+	_expect(load("res://assets/portraits/player.png") is Texture2D,
+		"the portraits should be painted pixel art")
+	var probe := Node2D.new()
+	add_child(probe)
+	ActorGraphics.attach_actor(probe, "player")
+	var rig := probe.get_node_or_null("Layers") as LayeredActor
+	_expect(rig != null, "actors should have a layered part rig")
+	if rig != null:
+		for part in ["Sprite", "Sleeve", "FrontArm", "Head", "Weapon"]:
+			_expect(rig.get_node_or_null(part) is AnimatedSprite2D,
+				"the rig should carry a %s layer" % part)
+		_expect(rig.parts.size() == 4,
+			"the sleeve, front arm, head and weapon should move on their own")
+		rig.recoil(4.0)
+		rig._process(0.016)
+		_expect((rig.parts["weapon"] as AnimatedSprite2D).position.length() > 0.0,
+			"the recoil should land on the weapon")
+		_expect((rig.parts["arm"] as AnimatedSprite2D).rotation != 0.0,
+			"the front arm should drive its own swing")
+	probe.queue_free()
+	for part in ActorGraphics.PART_NODES:
+		_expect(load("res://assets/characters/player_%s.png" % part) is Texture2D,
+			"every layer should have its own sheet: %s" % part)
+
+
+func _test_theme_and_audio_contract() -> void:
+	var theme := MurimTheme.build()
+	_expect(theme.get_stylebox("panel", "Panel") != null, "the theme should skin panels")
+	_expect(theme.default_font != null, "the theme should load the vendored pixel font")
+	_expect(theme.get_stylebox("normal", "Button") != null, "the theme should skin buttons")
+	for sound in ["footstep", "hit", "whoosh", "chime"]:
+		_expect(ResourceLoader.exists("res://assets/audio/%s.wav" % sound),
+			"generated sound '%s' should exist" % sound)
+	_expect(load("res://assets/backdrops/battle_ground.png") is Texture2D,
+		"the roadside battle ground plate should import")
+
+func _actor_spot(game: Node, actor_id: String) -> Vector2:
+	var node := game.current_map.get_node_or_null(actor_id) as Node2D
+	_expect(node != null, "the map should place %s" % actor_id)
+	if node == null:
+		return Vector2.ZERO
+	return node.position + Vector2(0.0, 32.0)
+
+func _bandit(game: Node) -> MurimInteractable:
+	return game.current_map.get_node_or_null("RoadsideBandit") as MurimInteractable
+
+func _open_seo_dialogue(game: Node) -> Control:
+	game.player.position = _actor_spot(game, "InstructorSeo")
+	game.player.facing = Vector2.UP
+	_expect(game.try_interact(), "Instructor Seo should open his dialogue")
+	return game.get_node("CanvasLayer/DialoguePanel")
+
+func _open_bandit_dialogue(game: Node) -> Control:
+	game.player.position = _actor_spot(game, "RoadsideBandit")
+	game.player.facing = Vector2.UP
+	_expect(game.try_interact(), "the bandit should open his dialogue")
+	return game.get_node("CanvasLayer/DialoguePanel")
+
+func _press_option(dialogue: Control, option_id: String) -> bool:
+	var button := dialogue.get_node_or_null("Window/Options/Option_%s" % option_id) as Button
+	if button == null:
+		_expect(false, "dialogue option '%s' should be available" % option_id)
+		return false
+	button.pressed.emit()
+	return true
+
+func _has_panel_option(dialogue: Control, option_id: String) -> bool:
+	return dialogue.get_node_or_null("Window/Options/Option_%s" % option_id) != null
+
+func _game_dialogue_context(game: Node) -> Dictionary:
+	return {
+		"timeline": game.timeline_state,
+		"character": game.character_state,
+		"quest_definitions": {"qinghe_road_toll": game._quest_definition},
+	}
+
+func _load_game(save_path: String) -> Node:
+	var game: Node = MainScene.instantiate()
+	get_tree().root.add_child(game)
+	await get_tree().process_frame
+	game.save_slot_path = save_path
+	game.get_node("CanvasLayer/HUD/Panel/Load").pressed.emit()
+	return game
 
 func _load_content(folder: String, content_id: String) -> Dictionary:
 	var file := FileAccess.open("res://data/%s/%s.json" % [folder, content_id], FileAccess.READ)

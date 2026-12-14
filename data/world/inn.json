@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "id": "inn",
+  "name": "Inn",
+  "tile_size": 16,
+  "width": 40,
+  "height": 23,
+  "ambient": "#f0d2a6",
+  "legend": {
+    "e": "empty"
+  },
+  "rows": [
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  ],
+  "spawns": {
+    "entry": [
+      320,
+      300
+    ],
+    "village_exit": [
+      320,
+      310
+    ]
+  },
+  "collision": [
+    {
+      "x": 320,
+      "y": 128,
+      "w": 608,
+      "h": 80
+    },
+    {
+      "x": 8,
+      "y": 200,
+      "w": 16,
+      "h": 320
+    },
+    {
+      "x": 632,
+      "y": 200,
+      "w": 16,
+      "h": 320
+    },
+    {
+      "x": 150,
+      "y": 352,
+      "w": 300,
+      "h": 16
+    },
+    {
+      "x": 490,
+      "y": 352,
+      "w": 300,
+      "h": 16
+    }
+  ],
+  "props": [
+    {
+      "kind": "table",
+      "x": 170,
+      "y": 270
+    },
+    {
+      "kind": "stool",
+      "x": 154,
+      "y": 278
+    },
+    {
+      "kind": "stool",
+      "x": 190,
+      "y": 278
+    },
+    {
+      "kind": "table",
+      "x": 520,
+      "y": 286
+    },
+    {
+      "kind": "stool",
+      "x": 506,
+      "y": 294
+    },
+    {
+      "kind": "stool",
+      "x": 536,
+      "y": 294
+    },
+    {
+      "kind": "scroll",
+      "x": 300,
+      "y": 236
+    },
+    {
+      "kind": "pot",
+      "x": 60,
+      "y": 300
+    },
+    {
+      "kind": "barrel",
+      "x": 580,
+      "y": 306
+    },
+    {
+      "kind": "crate",
+      "x": 556,
+      "y": 300
+    },
+    {
+      "kind": "lantern_post",
+      "x": 96,
+      "y": 252
+    },
+    {
+      "kind": "lantern_post",
+      "x": 544,
+      "y": 252
+    },
+    {
+      "kind": "bench",
+      "x": 300,
+      "y": 286
+    },
+    {
+      "kind": "flowers",
+      "x": 360,
+      "y": 240
+    },
+    {
+      "kind": "bucket",
+      "x": 500,
+      "y": 296
+    },
+    {
+      "kind": "counter",
+      "x": 432,
+      "y": 256
+    },
+    {
+      "kind": "floor_rug",
+      "x": 344,
+      "y": 320
+    }
+  ],
+  "lights": [
+    {
+      "x": 96,
+      "y": 246,
+      "radius": 96,
+      "energy": 1.2,
+      "color": "#f2b45c"
+    },
+    {
+      "x": 544,
+      "y": 246,
+      "radius": 96,
+      "energy": 1.2,
+      "color": "#f2b45c"
+    },
+    {
+      "x": 320,
+      "y": 220,
+      "radius": 80,
+      "energy": 0.8,
+      "color": "#ffd68f"
+    },
+    {
+      "x": 430,
+      "y": 270,
+      "radius": 88,
+      "energy": 1.2,
+      "color": "#f2b45c"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "Innkeeper",
+      "sprite": "innkeeper",
+      "x": 430,
+      "y": 262,
+      "facing": "down",
+      "idle": "wipe",
+      "message": "Innkeeper: Welcome. The road is quiet tonight."
+    }
+  ],
+  "portals": [
+    {
+      "id": "VillageDoor",
+      "x": 320,
+      "y": 310,
+      "message": "You step back out into Qinghe County.",
+      "destination_map": "village",
+      "destination_spawn": "inn_exit"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "light_shaft",
+      "x": 320,
+      "y": 220,
+      "scale": 0.8,
+      "alpha": 0.28
+    }
+  ]
+}

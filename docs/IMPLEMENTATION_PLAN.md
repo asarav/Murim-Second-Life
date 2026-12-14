@@ -67,3 +67,14 @@ Regression, calendar/time simulation, quests, and faction systems remain out of 
 ## Change discipline
 
 Work on the first unblocked task in the active milestone. Keep each change playable or verifiably functional. Record technical/data-format changes in `TECHNICAL_DESIGN.md`, player/architecture-visible work in `CHANGELOG.md`, and update `docs/NEXT_HARNESS.md` when the next action or milestone changes.
+
+## Presentation pass (completed)
+
+The current slice now runs on original generated pixel art: a data-driven village and inn, four
+animated characters, portraits, a nine-slice UI kit, weather-free atmosphere, an ink-wash
+transition, a staged battle with hit effects, and generated sound effects. The village, inn and
+battle render directly in 2D with a 128×192 cast, soft shadow sprites, additive light pools and a
+2D battle stage; the pre-lit plates stay painted art. The 3D stage was removed.
+`tools/art` regenerates every asset deterministically; `tools/murim_dev.py` checks drift and
+content references. Milestone 5 (time and regression) remains the next gameplay milestone and
+still needs the user's direction.

@@ -1,0 +1,1534 @@
+{
+  "generator": "tools/art",
+  "entries": [
+    {
+      "path": "audio/chime.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/click.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/cloth.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/footstep.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/heal.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/heavy_hit.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/hit.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/whoosh.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "backdrops/battle.png",
+      "kind": "backdrop",
+      "width": 640,
+      "height": 360,
+      "frames": 1,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "dusk gatehouse cut from an AI plate",
+      "provenance": {
+        "source": "assets/reference/scenery_battle.png",
+        "sha256": "b26dd2aa0e7a932febd77314f8ff7497376fd1344975b141b62f8acc2ddbc18b"
+      }
+    },
+    {
+      "path": "backdrops/battle_ground.png",
+      "kind": "backdrop",
+      "width": 1280,
+      "height": 360,
+      "frames": 1,
+      "generator": "ground.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "backdrops/clouds.png",
+      "kind": "scenery",
+      "width": 1280,
+      "height": 96,
+      "frames": 4,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "cloud drift frames cut from an AI strip",
+      "provenance": {
+        "source": "assets/reference/scenery_clouds.png",
+        "sha256": "45e7bc39d8114cb5a8361867bd32dbeb19125042955f29a3d8a3d96d118dce1f"
+      }
+    },
+    {
+      "path": "backdrops/foreground.png",
+      "kind": "backdrop",
+      "width": 1280,
+      "height": 360,
+      "frames": 1,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "near branches cut from an AI plate",
+      "provenance": {
+        "source": "assets/reference/scenery_foreground.png",
+        "sha256": "3365704ab273add6ecd440ac0effe1a1c0aee1b1e7ff28a5f94247f9d40a50fa"
+      }
+    },
+    {
+      "path": "backdrops/hills.png",
+      "kind": "backdrop",
+      "width": 1280,
+      "height": 260,
+      "frames": 1,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "pine ridge cut from an AI plate",
+      "provenance": {
+        "source": "assets/reference/scenery_hills.png",
+        "sha256": "5af8cb0a88d8d4dfae8cf594a26ed161f2e05d71ffe83931f109f6d9de4ca4fe"
+      }
+    },
+    {
+      "path": "backdrops/inn_ceiling.png",
+      "kind": "backdrop",
+      "width": 640,
+      "height": 112,
+      "frames": 1,
+      "generator": "backdrops.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "backdrops/inn_floor.png",
+      "kind": "backdrop",
+      "width": 640,
+      "height": 144,
+      "frames": 1,
+      "generator": "backdrops.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "backdrops/inn_wall.png",
+      "kind": "backdrop",
+      "width": 640,
+      "height": 112,
+      "frames": 1,
+      "generator": "backdrops.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "backdrops/inn_wash.png",
+      "kind": "backdrop",
+      "width": 640,
+      "height": 360,
+      "frames": 1,
+      "generator": "backdrops.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "backdrops/mist.png",
+      "kind": "backdrop",
+      "width": 1280,
+      "height": 170,
+      "frames": 1,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "haze band cut from an AI plate",
+      "provenance": {
+        "source": "assets/reference/scenery_mist.png",
+        "sha256": "cdd16d33a992c6ba64887edd935e8caa96cd1f417941a7e59705117bdc5e9096"
+      }
+    },
+    {
+      "path": "backdrops/sky.png",
+      "kind": "backdrop",
+      "width": 1280,
+      "height": 692,
+      "frames": 1,
+      "generator": "reference/scenery_sky.png",
+      "palette_version": 4,
+      "source": "ai",
+      "licence": "ai-generated",
+      "note": "AI-generated dawn sky, palette-snapped by scenery.py",
+      "provenance": {
+        "source": "assets/reference/scenery_sky.png",
+        "sha256": "eea7e415bf8d6f2d042ec4b54b4312c38665456ba715a3ad867f101c7d600981"
+      }
+    },
+    {
+      "path": "backdrops/village_ground.png",
+      "kind": "backdrop",
+      "width": 1792,
+      "height": 1312,
+      "frames": 1,
+      "generator": "ground.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/bandit.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/bandit_arm.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/bandit_battle.png",
+      "kind": "character",
+      "width": 768,
+      "height": 192,
+      "frames": 6,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/bandit_body.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/bandit_head.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/bandit_sleeve.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/bandit_weapon.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/innkeeper.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/innkeeper_arm.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/innkeeper_body.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/innkeeper_head.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/innkeeper_sleeve.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/innkeeper_weapon.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/player.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/player_arm.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/player_battle.png",
+      "kind": "character",
+      "width": 768,
+      "height": 192,
+      "frames": 6,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/player_body.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/player_head.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/player_sleeve.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/player_weapon.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/seo.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/seo_arm.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/seo_body.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/seo_head.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/seo_sleeve.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/seo_weapon.png",
+      "kind": "character",
+      "width": 2816,
+      "height": 768,
+      "frames": 88,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/shadow.png",
+      "kind": "shadow",
+      "width": 128,
+      "height": 26,
+      "frames": 1,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fonts/MaShanZheng-Subset.ttf",
+      "kind": "font",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "vendored",
+      "source": "vendored",
+      "licence": "SIL Open Font License 1.1",
+      "palette_version": 0
+    },
+    {
+      "path": "fonts/OFL-MaShanZheng.txt",
+      "kind": "licence",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "vendored",
+      "source": "vendored",
+      "licence": "SIL Open Font License 1.1",
+      "palette_version": 0
+    },
+    {
+      "path": "fonts/OFL-ZCOOLXiaoWei.txt",
+      "kind": "licence",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "vendored",
+      "source": "vendored",
+      "licence": "SIL Open Font License 1.1",
+      "palette_version": 0
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "kind": "licence",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "vendored",
+      "source": "vendored",
+      "licence": "SIL Open Font License 1.1",
+      "palette_version": 0
+    },
+    {
+      "path": "fonts/PixelifySans.ttf",
+      "kind": "font",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "vendored",
+      "source": "vendored",
+      "licence": "SIL Open Font License 1.1",
+      "palette_version": 0
+    },
+    {
+      "path": "fonts/ZCOOLXiaoWei-Subset.ttf",
+      "kind": "font",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "vendored",
+      "source": "vendored",
+      "licence": "SIL Open Font License 1.1",
+      "palette_version": 0
+    },
+    {
+      "path": "fx/dust.png",
+      "kind": "fx",
+      "width": 96,
+      "height": 16,
+      "frames": 6,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/embers.png",
+      "kind": "fx",
+      "width": 96,
+      "height": 16,
+      "frames": 6,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/footstep.png",
+      "kind": "fx",
+      "width": 72,
+      "height": 12,
+      "frames": 6,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/glow.png",
+      "kind": "fx",
+      "width": 96,
+      "height": 96,
+      "frames": 1,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/light_shaft.png",
+      "kind": "fx",
+      "width": 64,
+      "height": 160,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/lily.png",
+      "kind": "fx",
+      "width": 16,
+      "height": 8,
+      "frames": 1,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/moon_pool.png",
+      "kind": "fx",
+      "width": 96,
+      "height": 48,
+      "frames": 1,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/mote.png",
+      "kind": "fx",
+      "width": 4,
+      "height": 4,
+      "frames": 1,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/petal.png",
+      "kind": "fx",
+      "width": 24,
+      "height": 8,
+      "frames": 3,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/slash.png",
+      "kind": "fx",
+      "width": 288,
+      "height": 48,
+      "frames": 6,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/slash_flip.png",
+      "kind": "fx",
+      "width": 288,
+      "height": 48,
+      "frames": 6,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/spark.png",
+      "kind": "fx",
+      "width": 192,
+      "height": 32,
+      "frames": 6,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "fx/sparkle.png",
+      "kind": "fx",
+      "width": 32,
+      "height": 8,
+      "frames": 4,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "portraits/bandit.png",
+      "kind": "portrait",
+      "width": 96,
+      "height": 96,
+      "frames": 1,
+      "generator": "backdrops.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "portraits/innkeeper.png",
+      "kind": "portrait",
+      "width": 96,
+      "height": 96,
+      "frames": 1,
+      "generator": "backdrops.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "portraits/player.png",
+      "kind": "portrait",
+      "width": 96,
+      "height": 96,
+      "frames": 1,
+      "generator": "backdrops.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "portraits/seo.png",
+      "kind": "portrait",
+      "width": 96,
+      "height": 96,
+      "frames": 1,
+      "generator": "backdrops.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "props/banner.png",
+      "kind": "prop",
+      "width": 44,
+      "height": 56,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_banner.png",
+        "sha256": "a42d882ea454c7c47d75f97436036c691c0cb35ba3ae8d9bce5c534946c68146"
+      }
+    },
+    {
+      "path": "props/barrel.png",
+      "kind": "prop",
+      "width": 42,
+      "height": 48,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_barrel.png",
+        "sha256": "bdbbab82a6543b8708ac2cfbfaf64de8ab65e5c8f02d29f59987422e3e62ad7c"
+      }
+    },
+    {
+      "path": "props/bench.png",
+      "kind": "prop",
+      "width": 56,
+      "height": 34,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_bench.png",
+        "sha256": "e2652c0560a36c81f0f2f0d3a69ace60f0bd1e525eeb527c3eca100fdeda810d"
+      }
+    },
+    {
+      "path": "props/bucket.png",
+      "kind": "prop",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_bucket.png",
+        "sha256": "832d4b0e194605bef66e0eb15780769348d25f377960d6d7ffb15b734eb8f14b"
+      }
+    },
+    {
+      "path": "props/counter.png",
+      "kind": "prop",
+      "width": 160,
+      "height": 48,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "props/crate.png",
+      "kind": "prop",
+      "width": 40,
+      "height": 40,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_crate.png",
+        "sha256": "0d1e754c6661eb610476fdbe93ad624fdfd1e9e17c9e33bc6f26ba36b1954b10"
+      }
+    },
+    {
+      "path": "props/decal_flowers.png",
+      "kind": "prop",
+      "width": 64,
+      "height": 32,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_decal_flowers.png",
+        "sha256": "1fd0f2b283c077be497cdff7347f9ac4ac7bcca92c6fc9a4bfa5b1c69a080ea4"
+      }
+    },
+    {
+      "path": "props/decal_petals.png",
+      "kind": "prop",
+      "width": 64,
+      "height": 32,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_decal_petals.png",
+        "sha256": "c40a19b8cffd3074a697a110965babdb0df52e5c8c959bc05282f8bcc3227aa0"
+      }
+    },
+    {
+      "path": "props/decal_stones.png",
+      "kind": "prop",
+      "width": 64,
+      "height": 32,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_decal_stones.png",
+        "sha256": "6d37620b7ef6dcda362ed74756ef4ab76b3deaf9f551ec0d6915a7cfb3443136"
+      }
+    },
+    {
+      "path": "props/dummy.png",
+      "kind": "prop",
+      "width": 44,
+      "height": 62,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_dummy.png",
+        "sha256": "e4a6669585660ec10b14f963d19703f05bdd05286d4f700ed0e5adda29332a23"
+      }
+    },
+    {
+      "path": "props/firewood.png",
+      "kind": "prop",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_firewood.png",
+        "sha256": "1136585dd00521bacef5040de9c18debe7426b8b0a602ba531158d8f084d2f63"
+      }
+    },
+    {
+      "path": "props/floor_rug.png",
+      "kind": "prop",
+      "width": 112,
+      "height": 48,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "props/flowers.png",
+      "kind": "prop",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_flowers.png",
+        "sha256": "23bbef3d522f27780ae1d76e6a8337ee68cdc08c371bf8b4c7112705aa4d15df"
+      }
+    },
+    {
+      "path": "props/hay.png",
+      "kind": "prop",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_hay.png",
+        "sha256": "44cc6fc8279a76f32e6e01a3925ec79c21d5bb0b3f48f54e39b22055cabd9cdf"
+      }
+    },
+    {
+      "path": "props/house.png",
+      "kind": "prop",
+      "width": 192,
+      "height": 128,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_house.png",
+        "sha256": "f860a4dd1f358b3061ff8dfb0a803663d953d6d4e6a9e94a576376e04797c406"
+      }
+    },
+    {
+      "path": "props/lantern_post.png",
+      "kind": "prop",
+      "width": 40,
+      "height": 58,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_lantern_post.png",
+        "sha256": "b559464712fb7568467d2e95298d3c4141a61afd0be6ab0da2906c2d76b9e3ec"
+      }
+    },
+    {
+      "path": "props/pot.png",
+      "kind": "prop",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_pot.png",
+        "sha256": "88d3cac882c47f5c2cb72852cb2be8206ea662966ea1173693357506e265c2d4"
+      }
+    },
+    {
+      "path": "props/sack.png",
+      "kind": "prop",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_sack.png",
+        "sha256": "7c32ede5241c1c9338c84c7a7096cfd7acf4bad771adf9163ed7f0819170129e"
+      }
+    },
+    {
+      "path": "props/scroll.png",
+      "kind": "prop",
+      "width": 32,
+      "height": 56,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "props/signpost.png",
+      "kind": "prop",
+      "width": 44,
+      "height": 54,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_signpost.png",
+        "sha256": "8cbafe4df37f8f5e1cd8a71e5abed16823f267a40b0129acf8907bfe8551b5ed"
+      }
+    },
+    {
+      "path": "props/stall.png",
+      "kind": "prop",
+      "width": 64,
+      "height": 54,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_stall.png",
+        "sha256": "06cc381a83a53067de83d56a56369bcf5b5333cebaef4c3f58a6460a6901db80"
+      }
+    },
+    {
+      "path": "props/stone_lantern.png",
+      "kind": "prop",
+      "width": 40,
+      "height": 54,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_stone_lantern.png",
+        "sha256": "43fdb7c3d3fa3cfbe44d18b835fe808adf00d9dd3b4a173998cbcf158cc7aad7"
+      }
+    },
+    {
+      "path": "props/stool.png",
+      "kind": "prop",
+      "width": 36,
+      "height": 34,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_stool.png",
+        "sha256": "4be638935036caad06ca58047cf254d2ec86a5926bcaa5890023ec9de5262c99"
+      }
+    },
+    {
+      "path": "props/table.png",
+      "kind": "prop",
+      "width": 52,
+      "height": 42,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_table.png",
+        "sha256": "b7a8d9d01b95e9b20949344c039151a2f2f6f650466523603fc5facc76c48f0d"
+      }
+    },
+    {
+      "path": "props/target.png",
+      "kind": "prop",
+      "width": 44,
+      "height": 54,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_target.png",
+        "sha256": "0a3ba8d1cc3aa42632c8650f9931691665e4ae73bf65f481c4aa7b4f4779a444"
+      }
+    },
+    {
+      "path": "props/well.png",
+      "kind": "prop",
+      "width": 56,
+      "height": 56,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_well.png",
+        "sha256": "f4a1e476da0aa9242a17bafb5ef14f8ae96b4a83d40a9a596a8da3f6a26274ff"
+      }
+    },
+    {
+      "path": "scenery/grass.png",
+      "kind": "scenery",
+      "width": 384,
+      "height": 48,
+      "frames": 4,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "grass sway frames cut from an AI strip",
+      "provenance": {
+        "source": "assets/reference/scenery_grass.png",
+        "sha256": "29e5b11ff028e3fe8983abec7f70195bdcec716e83f01a8416e551075773c832"
+      }
+    },
+    {
+      "path": "scenery/ground.png",
+      "kind": "scenery",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "tileable grass ground tile cut from an AI strip",
+      "provenance": {
+        "source": "assets/reference/scenery_ground.png",
+        "sha256": "e602161dc3df542b930c34a7a5524f3ef0acfff46fc15584b8c591a3a70d9677"
+      }
+    },
+    {
+      "path": "scenery/tree.png",
+      "kind": "scenery",
+      "width": 288,
+      "height": 128,
+      "frames": 3,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "blossom tree sway frames cut from an AI strip",
+      "provenance": {
+        "source": "assets/reference/scenery_tree.png",
+        "sha256": "528c3079431da4dae750b3ca0ddd43312783d307d8f3aeb672489d182f9fcada"
+      }
+    },
+    {
+      "path": "scenery/water.png",
+      "kind": "scenery",
+      "width": 256,
+      "height": 32,
+      "frames": 4,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "water ripple frames cut from an AI strip",
+      "provenance": {
+        "source": "assets/reference/scenery_water.png",
+        "sha256": "74f7747929181b2297a2a737a361446e3c1670a7f700727cfe5373c700b6dd57"
+      }
+    },
+    {
+      "path": "ui/bar_energy.png",
+      "kind": "ui",
+      "width": 64,
+      "height": 6,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/bar_exp.png",
+      "kind": "ui",
+      "width": 64,
+      "height": 6,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/bar_frame.png",
+      "kind": "ui",
+      "width": 72,
+      "height": 12,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/bar_hp.png",
+      "kind": "ui",
+      "width": 64,
+      "height": 6,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/button_disabled.png",
+      "kind": "ui",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/button_hover.png",
+      "kind": "ui",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/button_normal.png",
+      "kind": "ui",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/button_pressed.png",
+      "kind": "ui",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/damage_plate.png",
+      "kind": "ui",
+      "width": 40,
+      "height": 14,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/hud_scrim.png",
+      "kind": "ui",
+      "width": 640,
+      "height": 76,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/icon_arrow.png",
+      "kind": "ui",
+      "width": 12,
+      "height": 12,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/icon_heart.png",
+      "kind": "ui",
+      "width": 12,
+      "height": 12,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/icon_insight.png",
+      "kind": "ui",
+      "width": 12,
+      "height": 12,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/icon_lock.png",
+      "kind": "ui",
+      "width": 12,
+      "height": 12,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/icon_quest.png",
+      "kind": "ui",
+      "width": 12,
+      "height": 12,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/icon_silver.png",
+      "kind": "ui",
+      "width": 12,
+      "height": 12,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/icon_technique.png",
+      "kind": "ui",
+      "width": 12,
+      "height": 12,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/nameplate.png",
+      "kind": "ui",
+      "width": 300,
+      "height": 28,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/pip.png",
+      "kind": "ui",
+      "width": 8,
+      "height": 8,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/pip_active.png",
+      "kind": "ui",
+      "width": 8,
+      "height": 8,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/portrait_frame.png",
+      "kind": "ui",
+      "width": 104,
+      "height": 104,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/quest_badge.png",
+      "kind": "ui",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/vignette.png",
+      "kind": "overlay",
+      "width": 640,
+      "height": 360,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/window.png",
+      "kind": "ui",
+      "width": 48,
+      "height": 48,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    }
+  ]
+}

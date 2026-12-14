@@ -3,5 +3,6 @@
   "id": "straight_palm",
   "name": "Straight Palm",
   "energy_cost": 3,
-  "power": 7
+  "power": 7,
+  "brush_name": "崩山掌"
 }

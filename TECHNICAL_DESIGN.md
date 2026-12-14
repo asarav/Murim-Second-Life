@@ -8,7 +8,7 @@ Milestones 1–4 are implemented and verified. Do not infer later features from 
 
 ## Locked decisions
 
-- Use Godot 4 and GDScript. Keep the camera and exploration top-down, never isometric.
+- Use Godot 4 and GDScript. Keep exploration and collision on a top-down 2D grid, never isometric. Draw it directly in 2D; there is no 3D stage.
 - Keep rules and persistence logic in reusable scripts, apart from scene/UI presentation.
 - Give authored content stable IDs. Keep early content small and data-driven only where it improves reuse or validation.
 - Keep persistent legacy, current timeline, and current character as separate save stores. Version saves and add explicit migrations; regression creates a new timeline rather than undoing mutations.
@@ -79,4 +79,24 @@ Only add directories when a real feature needs them. Generated harness copies ar
 
 ## Verification
 
-`python tools/murim_dev.py check` is the project quality gate. It validates required project/content structure and JSON, checks GDScript whitespace/line length and parses the Godot project, runs Python and Godot unit/integration tests, and checks that all published harness files match their canonical sources.
+`python tools/murim_dev.py check` is the project quality gate. It validates required project/content structure and JSON, checks GDScript whitespace/line length and parses the Godot project, verifies the generated asset set is byte-identical to its source, runs Python and Godot unit/integration tests, and checks that all published harness files match their canonical sources.
+
+## Presentation layer
+
+- `tools/art/` owns every image and sound effect: palette, canvas helpers, tiles, characters,
+  props, portraits, UI, effects, backdrops, audio, and the manifest/drift checker. `check`
+  regenerates into a temporary folder and compares bytes, so a hand-edited PNG fails the gate.
+- `data/world/*.json` is the map contract. `MapContent` loads and validates it; `WorldBuilder`
+  builds the 2D rules layer from it (continuous plates, y-sorted props, collision, lights,
+  ambient tint, particles). That layer is the visible world: it draws the plates, props and
+  actors, and it owns collision, interaction and saves.
+- `scripts/presentation/battle_stage_2d.gd` holds the battle set: a painted backdrop, a ground
+  plate and two `AnimatedSprite2D` combatants, with an offset-based shake. The 128×192 cast is
+  built by `tools/art/characters_hd.py` and cropped by `ActorGraphics`.
+- `scripts/presentation/` holds stateless helpers (`actor_graphics`, `ui_theme`, `fx`), the
+  actor animator, the camera rig, the ink transition, the quest banner, and the `Sfx` autoload.
+- Scenes keep stable node names used by tests (`Window/Text`, `Window/Options/Option_<id>`,
+  `Panel/Margin/Content/Return`). Presentation code reacts to rules events; it never owns them.
+- Autoload `Sfx` plays generated WAVs and is silent in headless runs so test output stays clean.
+- Import is required before tests in a fresh checkout: `godot --headless --path . --import`.
+  The lint step of `check` performs this import.

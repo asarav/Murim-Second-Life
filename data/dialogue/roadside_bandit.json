@@ -4,13 +4,6 @@
   "speaker": "Roadside Bandit",
   "start": [
     {
-      "requires": {
-        "quest_id": "qinghe_road_toll",
-        "quest_state": "completed"
-      },
-      "node": "departed"
-    },
-    {
       "node": "demand"
     }
   ],
@@ -54,15 +47,6 @@
     },
     "paid": {
       "text": "The bandit counts the silver and steps aside. \"Wise choice.\"",
-      "options": [
-        {
-          "id": "leave",
-          "text": "Leave."
-        }
-      ]
-    },
-    "departed": {
-      "text": "The road is quiet. The bandit is gone.",
       "options": [
         {
           "id": "leave",

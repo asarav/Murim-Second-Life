@@ -12,11 +12,14 @@ signal closed
 @onready var _focused_practice_button: Button = $Window/FocusedPractice
 @onready var _breakthrough_button: Button = $Window/Breakthrough
 @onready var _close_button: Button = $Window/Close
+@onready var _portrait: TextureRect = $Window/Portrait
 
 var _character: CharacterState
 var _breakthrough_definition: Dictionary = {}
 
 func _ready() -> void:
+	theme = MurimTheme.build()
+	_portrait.texture = load("res://assets/portraits/seo.png")
 	_study_button.pressed.connect(_on_study_pressed)
 	_practice_button.pressed.connect(_on_practice_pressed)
 	_focused_practice_button.pressed.connect(_on_focused_practice_pressed)
@@ -36,6 +39,8 @@ func update_character(character: CharacterState) -> void:
 	_refresh()
 
 func _refresh() -> void:
+	if _character == null:
+		return
 	var technique: Dictionary = _character.known_techniques.get("straight_palm", {})
 	var technique_status := "Not studied"
 	if not technique.is_empty():
@@ -75,9 +80,13 @@ func _on_breakthrough_pressed() -> void:
 	_show_result(ProgressionRules.attempt_breakthrough(_character, _breakthrough_definition))
 
 func _on_close_pressed() -> void:
+	Sfx.play("click")
 	hide()
 	closed.emit()
 
 func _show_result(result: Dictionary) -> void:
 	_message.text = result["message"]
 	_refresh()
+	_message.modulate = Color("#ffd68f")
+	var tween := create_tween()
+	tween.tween_property(_message, "modulate", Color.WHITE, 0.6)

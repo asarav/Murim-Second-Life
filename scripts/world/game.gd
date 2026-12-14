@@ -19,12 +19,25 @@ const QUEST_ID: StringName = &"qinghe_road_toll"
 const BANDIT_QUEST_OUTCOME: StringName = &"defeated_bandit"
 
 @onready var _map_container: Node2D = $MapContainer
+@onready var _hud: Control = $CanvasLayer/HUD
 @onready var _status_label: Label = $CanvasLayer/HUD/Panel/Status
 @onready var _message_label: Label = $CanvasLayer/HUD/Panel/Message
+@onready var _hint_label: Label = $CanvasLayer/HUD/Panel/TrainingHint
 @onready var _save_button: Button = $CanvasLayer/HUD/Panel/Save
 @onready var _load_button: Button = $CanvasLayer/HUD/Panel/Load
 @onready var _training_panel: TrainingPanel = $CanvasLayer/TrainingPanel
 @onready var _dialogue_panel: DialoguePanel = $CanvasLayer/DialoguePanel
+@onready var _camera: CameraRig = $Camera
+@onready var _ink: ScreenTransition = $TransitionLayer/Ink
+@onready var _banner: QuestBanner = $CanvasLayer/QuestBanner
+@onready var _hp_bar: ProgressBar = $CanvasLayer/HUD/Panel/HPBar
+@onready var _energy_bar: ProgressBar = $CanvasLayer/HUD/Panel/EnergyBar
+@onready var _silver_value: Label = $CanvasLayer/HUD/Panel/SilverValue
+@onready var _insight_value: Label = $CanvasLayer/HUD/Panel/InsightValue
+@onready var _silver_icon: TextureRect = $CanvasLayer/HUD/Panel/SilverIcon
+@onready var _insight_icon: TextureRect = $CanvasLayer/HUD/Panel/InsightIcon
+@onready var _quest_badge: TextureRect = $CanvasLayer/HUD/Panel/QuestBadge
+@onready var _portrait: TextureRect = $CanvasLayer/HUD/Panel/Portrait
 
 var current_map: WorldMap
 var player: MurimPlayer
@@ -40,10 +53,13 @@ var _dialogue_node: StringName = &""
 var _defeated_encounters: Dictionary = {}
 
 func _ready() -> void:
+	_hud.theme = MurimTheme.build()
+	_style_hud()
 	_save_button.pressed.connect(_on_save_pressed)
 	_load_button.pressed.connect(_on_load_pressed)
 	_dialogue_panel.option_chosen.connect(_on_dialogue_option_chosen)
 	_dialogue_panel.closed.connect(_on_dialogue_closed)
+	_training_panel.closed.connect(_on_training_closed)
 	var definition := BattleContentLoader.load_character_definition(&"young_disciple")
 	if definition.is_empty():
 		return
@@ -64,7 +80,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _battle_screen == null and not _dialogue_panel.visible \
-	and event.is_action_pressed("interact"):
+	and not _training_panel.visible and event.is_action_pressed("interact"):
 		try_interact()
 
 func change_map(map_id: StringName, spawn_id: StringName) -> bool:
@@ -90,12 +106,25 @@ func change_map(map_id: StringName, spawn_id: StringName) -> bool:
 	_map_container.add_child(current_map)
 	current_map.interaction_requested.connect(_on_interaction_requested)
 	_apply_defeated_encounters()
+	_apply_quest_state()
+	_update_quest_hint()
 
 	player = PlayerScene.instantiate()
 	player.position = current_map.get_spawn(spawn_id)
 	current_map.add_child(player)
-	_status_label.text = "Qinghe County — %s" % ("Village" if map_id == &"village" else "County Inn")
-	_message_label.text = "WASD / arrows: move    E / Enter: interact"
+	_camera.configure(player, current_map.world_rect)
+	var framing: Array = current_map.definition.get("camera_offset", [0, 0])
+	_camera.set_base_offset(Vector2(float(framing[0]), float(framing[1])))
+	var foreground := get_node_or_null("Foreground") as CanvasLayer
+	if foreground != null:
+		foreground.visible = map_id == &"village"
+	var grade := get_node_or_null("Atmosphere/Grade") as SceneGrade
+	if grade != null:
+		grade.apply(String(map_id))
+	_status_label.text = "Qinghe County — %s" % ("Village" if map_id == &"village" else "Inn")
+	_message_label.text = "WASD  ·  E"
+	_update_vitals()
+	_ink.flash(Color("#0b0f14"))
 	return true
 
 func begin_battle(encounter_id: StringName) -> bool:
@@ -116,10 +145,21 @@ func begin_battle(encounter_id: StringName) -> bool:
 	_battle_screen.completed.connect(_on_battle_completed)
 	_battle_screen.closed.connect(_on_battle_closed)
 	_map_container.hide()
+	_hud.hide()
+	var grade := get_node_or_null("Atmosphere/Grade") as SceneGrade
+	if grade != null:
+		grade.apply("battle")
+	var foreground := get_node_or_null("Foreground") as CanvasLayer
+	if foreground != null:
+		foreground.hide()
 	_save_button.disabled = true
 	_load_button.disabled = true
 	player.set_physics_process(false)
-	add_child(_battle_screen)
+	var battle_layer := get_node_or_null("BattleLayer") as CanvasLayer
+	if battle_layer != null:
+		battle_layer.add_child(_battle_screen)
+	else:
+		add_child(_battle_screen)
 	return true
 
 func try_interact() -> bool:
@@ -138,6 +178,7 @@ func _on_interaction_requested(
 	encounter_id: StringName,
 	dialogue_id: StringName
 ) -> void:
+	Sfx.play("click", -16.0)
 	_message_label.text = message
 	if not dialogue_id.is_empty():
 		open_dialogue(dialogue_id)
@@ -158,8 +199,12 @@ func open_dialogue(dialogue_id: StringName) -> bool:
 		return false
 	_dialogue_definition = definition
 	_dialogue_node = start_node
+	_hud.hide()
+	if current_map != null:
+		current_map.set_actor_life_paused(true)
 	if player != null:
 		player.set_physics_process(false)
+		_camera.focus_on(player.global_position + Vector2(0.0, -14.0))
 	_present_dialogue_node()
 	return true
 
@@ -178,6 +223,7 @@ func _present_dialogue_node() -> void:
 	_dialogue_panel.present(_dialogue_definition["speaker"], node["text"], options)
 
 func _on_dialogue_option_chosen(option_id: StringName) -> void:
+	var quest_before := QuestRules.quest_state(timeline_state, QUEST_ID)
 	var option := DialogueRules.find_option(_dialogue_definition, _dialogue_node, option_id)
 	if option.is_empty():
 		push_error("Dialogue option '%s' is missing." % option_id)
@@ -188,6 +234,9 @@ func _on_dialogue_option_chosen(option_id: StringName) -> void:
 		return
 	if not String(result["message"]).is_empty():
 		_message_label.text = result["message"]
+	_apply_quest_state()
+	_update_quest_hint()
+	_announce_quest(quest_before)
 	var encounter_id: StringName = result["encounter_id"]
 	if not encounter_id.is_empty():
 		_close_dialogue()
@@ -195,7 +244,12 @@ func _on_dialogue_option_chosen(option_id: StringName) -> void:
 		return
 	if result["open_training"]:
 		_close_dialogue()
+		if current_map != null:
+			current_map.set_actor_life_paused(true)
 		_training_panel.open(character_state, _breakthrough_definition)
+		_hud.hide()
+		if player != null:
+			player.set_physics_process(false)
 		return
 	if result["close_dialogue"] or not option.has("next"):
 		_close_dialogue()
@@ -213,17 +267,36 @@ func _dialogue_context() -> Dictionary:
 func _close_dialogue() -> void:
 	_dialogue_definition = {}
 	_dialogue_node = &""
+	if current_map != null:
+		current_map.set_actor_life_paused(false)
 	_dialogue_panel.close()
+	_camera.release_focus()
+	if _battle_screen == null and not _training_panel.visible:
+		_hud.show()
 	if player != null and _battle_screen == null:
 		player.set_physics_process(true)
 
 func _on_dialogue_closed() -> void:
 	_dialogue_definition = {}
 	_dialogue_node = &""
+	if current_map != null:
+		current_map.set_actor_life_paused(false)
+	_camera.release_focus()
+	if _battle_screen == null and not _training_panel.visible:
+		_hud.show()
+	if player != null and _battle_screen == null:
+		player.set_physics_process(true)
+
+func _on_training_closed() -> void:
+	if current_map != null:
+		current_map.set_actor_life_paused(false)
+	_update_vitals()
+	_hud.show()
 	if player != null and _battle_screen == null:
 		player.set_physics_process(true)
 
 func _on_battle_completed(result: Dictionary) -> void:
+	var quest_before := QuestRules.quest_state(timeline_state, QUEST_ID)
 	_consume_battle_items(result)
 	if result["outcome"] == &"victory":
 		character_state.current_hp = result["current_hp"]
@@ -252,7 +325,7 @@ func _on_battle_completed(result: Dictionary) -> void:
 		for interactable in current_map.interactables():
 			if interactable.encounter_id == _battle_screen.encounter_id:
 				interactable.available = false
-		_message_label.text = "Victory! Earned %d silver and %d training insight." % [
+		_message_label.text = "Victory! +%d silver, +%d insight." % [
 			result["silver"],
 			result["training_insight"],
 		]
@@ -263,7 +336,11 @@ func _on_battle_completed(result: Dictionary) -> void:
 			character_state
 		)
 		if quest_result["success"]:
-			_message_label.text += " " + quest_result["message"]
+			_message_label.text += " Quest settled."
+		_apply_quest_state()
+		_update_quest_hint()
+		_announce_quest(quest_before)
+	_update_vitals()
 
 func _consume_battle_items(result: Dictionary) -> void:
 	var item_id: String = result["item_id"]
@@ -284,12 +361,22 @@ func _on_battle_closed() -> void:
 	if _battle_screen != null:
 		_battle_screen.queue_free()
 		_battle_screen = null
+	_update_vitals()
+	_ink.flash(Color("#0b0f14"))
 	_map_container.show()
+	_hud.show()
+	var grade := get_node_or_null("Atmosphere/Grade") as SceneGrade
+	if grade != null and current_map != null:
+		grade.apply(String(current_map.map_id))
+	var foreground := get_node_or_null("Foreground") as CanvasLayer
+	if foreground != null and current_map != null:
+		foreground.visible = current_map.map_id == &"village"
 	_save_button.disabled = false
 	_load_button.disabled = false
 	player.set_physics_process(true)
 
 func _on_save_pressed() -> void:
+	Sfx.play("click", -12.0)
 	if character_state == null or current_save_slot == null:
 		_message_label.text = "There is no current character to save."
 		return
@@ -297,8 +384,12 @@ func _on_save_pressed() -> void:
 	current_save_slot.current_timeline = timeline_state.to_save_record()
 	var result: Dictionary = SaveSlotStorage.save_slot(current_save_slot, save_slot_path)
 	_message_label.text = result["message"]
+	_update_vitals()
+	_ink.flash(Color("#f2b45c"))
+	Sfx.play("chime", -14.0)
 
 func _on_load_pressed() -> void:
+	Sfx.play("click", -12.0)
 	var result: Dictionary = SaveSlotStorage.load_slot(save_slot_path)
 	if not result["success"]:
 		_message_label.text = result["message"]
@@ -316,9 +407,79 @@ func _on_load_pressed() -> void:
 	timeline_state = loaded_timeline
 	current_save_slot = loaded_slot
 	_training_panel.update_character(character_state)
+	_apply_quest_state()
+	_update_quest_hint()
+	_update_vitals()
+	_ink.flash(Color("#f2b45c"))
 	_message_label.text = result["message"]
+
+func _apply_quest_state() -> void:
+	if current_map == null or timeline_state == null:
+		return
+	if QuestRules.quest_state(timeline_state, QUEST_ID) == &"completed":
+		current_map.hide_character(&"RoadsideBandit")
+
+func _update_quest_hint() -> void:
+	if timeline_state == null:
+		return
+	if current_map != null and current_map.map_id == &"inn":
+		_hint_label.text = ""
+		_quest_badge.visible = false
+		return
+	_quest_badge.visible = true
+	var state := QuestRules.quest_state(timeline_state, QUEST_ID)
+	if state == &"completed":
+		if timeline_state.quest_outcome(QUEST_ID) == "defeated_bandit":
+			_hint_label.text = "Clear the Road: settled by force."
+		else:
+			_hint_label.text = "Clear the Road: settled with silver."
+	elif state == &"active":
+		_hint_label.text = "Clear the Road: deal with the roadside bandit."
+	else:
+		_hint_label.text = "Talk to Instructor Seo about the road."
+	_quest_badge.visible = not _hint_label.text.is_empty()
 
 func _apply_defeated_encounters() -> void:
 	for interactable in current_map.interactables():
 		if _defeated_encounters.has(interactable.encounter_id):
 			interactable.available = false
+
+func _style_hud() -> void:
+	var frame := StyleBoxTexture.new()
+	frame.texture = load("res://assets/ui/bar_frame.png")
+	frame.set_texture_margin_all(3)
+	var hp := StyleBoxTexture.new()
+	hp.texture = load("res://assets/ui/bar_hp.png")
+	hp.set_texture_margin_all(3)
+	var energy := StyleBoxTexture.new()
+	energy.texture = load("res://assets/ui/bar_energy.png")
+	energy.set_texture_margin_all(3)
+	_hp_bar.add_theme_stylebox_override("background", frame)
+	_hp_bar.add_theme_stylebox_override("fill", hp)
+	_energy_bar.add_theme_stylebox_override("background", frame)
+	_energy_bar.add_theme_stylebox_override("fill", energy)
+	_portrait.texture = load("res://assets/portraits/player.png")
+	_silver_icon.texture = load("res://assets/ui/icon_silver.png")
+	_insight_icon.texture = load("res://assets/ui/icon_insight.png")
+	_quest_badge.texture = load("res://assets/ui/quest_badge.png")
+
+func _update_vitals() -> void:
+	if character_state == null:
+		return
+	_hp_bar.max_value = character_state.combat_stats["max_hp"]
+	_hp_bar.value = character_state.current_hp
+	_energy_bar.max_value = character_state.combat_stats["max_energy"]
+	_energy_bar.value = character_state.current_energy
+	_silver_value.text = str(character_state.silver)
+	_insight_value.text = str(character_state.training_insight)
+
+func _announce_quest(previous: StringName) -> void:
+	if timeline_state == null:
+		return
+	var state := QuestRules.quest_state(timeline_state, QUEST_ID)
+	if state == previous:
+		return
+	if state == &"active":
+		_banner.announce("Quest accepted: Clear the Road")
+	elif state == &"completed":
+		_banner.announce("Quest settled: Clear the Road", Color("#d9a33c"))

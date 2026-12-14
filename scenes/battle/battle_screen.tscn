@@ -1,6 +1,21 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/battle_screen.gd" id="1_battle"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_scrim.png" id="3_scrim"]
+[ext_resource type="Texture2D" path="res://assets/ui/vignette.png" id="4_vignette"]
+[ext_resource type="Script" path="res://scripts/presentation/battle_stage_2d.gd" id="6_stage"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_battle"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_console"]
+bg_color = Color(0.309804, 0.219608, 0.14902, 0.92)
+border_width_top = 1
+border_color = Color(0.85098, 0.639216, 0.235294, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_log"]
+bg_color = Color(0.309804, 0.219608, 0.14902, 0.78)
+border_width_left = 1
+border_color = Color(0.85098, 0.639216, 0.235294, 0.7)
 
 [node name="BattleScreen" type="Control"]
 layout_mode = 3
@@ -11,67 +26,139 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_battle")
 
-[node name="Background" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
+[node name="Stage" type="Control" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("6_stage")
+
+[node name="Vignette" type="TextureRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.0784314, 0.0941176, 0.133333, 1)
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("4_vignette")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TopScrim" type="TextureRect" parent="."]
+offset_right = 640.0
+offset_bottom = 120.0
+mouse_filter = 2
+texture = ExtResource("3_scrim")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="Panel" type="PanelContainer" parent="."]
-offset_left = 28.0
-offset_top = 24.0
-offset_right = 612.0
-offset_bottom = 336.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_battle")
+offset_right = 640.0
+offset_bottom = 360.0
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 
-[node name="Content" type="VBoxContainer" parent="Panel/Margin"]
+[node name="Content" type="Control" parent="Panel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Panel/Margin/Content"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
+offset_right = 640.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 0.839216, 0.560784, 1)
+theme_override_colors/font_outline_color = Color(0.113725, 0.0862745, 0.0705882, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 16
 text = "Qinghe Roadside Encounter"
 horizontal_alignment = 1
 
 [node name="Combatants" type="HBoxContainer" parent="Panel/Margin/Content"]
-layout_mode = 2
+offset_left = 16.0
+offset_top = 50.0
+offset_right = 624.0
+offset_bottom = 74.0
 theme_override_constants/separation = 24
 
 [node name="PlayerStatus" type="Label" parent="Panel/Margin/Content/Combatants"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.952941, 0.901961, 0.796078, 1)
+theme_override_colors/font_outline_color = Color(0.113725, 0.0862745, 0.0705882, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 12
 text = "Player"
 
 [node name="EnemyStatus" type="Label" parent="Panel/Margin/Content/Combatants"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.952941, 0.901961, 0.796078, 1)
+theme_override_colors/font_outline_color = Color(0.113725, 0.0862745, 0.0705882, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 12
 text = "Enemy"
+horizontal_alignment = 2
+
+[node name="TurnOrder" type="HBoxContainer" parent="Panel/Margin/Content"]
+offset_left = 288.0
+offset_top = 76.0
+offset_right = 352.0
+offset_bottom = 92.0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="PlayerPip" type="TextureRect" parent="Panel/Margin/Content/TurnOrder"]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnemyPip" type="TextureRect" parent="Panel/Margin/Content/TurnOrder"]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="BattleLog" type="Label" parent="Panel/Margin/Content"]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-size_flags_vertical = 3
+offset_left = 20.0
+offset_top = 120.0
+offset_right = 404.0
+offset_bottom = 182.0
+theme_override_colors/font_color = Color(0.0862745, 0.113725, 0.14902, 1)
+theme_override_colors/font_shadow_color = Color(0.968627, 0.921569, 0.839216, 0.6)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 12
 text = "Battle log"
-autowrap_mode = 2
+autowrap_mode = 3
 
 [node name="Result" type="Label" parent="Panel/Margin/Content"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
+offset_left = 120.0
+offset_top = 190.0
+offset_right = 520.0
+offset_bottom = 216.0
+theme_override_colors/font_color = Color(1, 0.901961, 0.65098, 1)
+theme_override_colors/font_shadow_color = Color(0.0431373, 0.0588235, 0.0784314, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 13
 text = "Result"
 horizontal_alignment = 1
 
+[node name="Console" type="Panel" parent="Panel/Margin/Content"]
+offset_top = 286.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_console")
+
 [node name="Commands" type="HBoxContainer" parent="Panel/Margin/Content"]
-layout_mode = 2
+offset_left = 12.0
+offset_top = 296.0
+offset_right = 452.0
+offset_bottom = 334.0
 theme_override_constants/separation = 8
 
 [node name="Attack" type="Button" parent="Panel/Margin/Content/Commands"]
@@ -95,5 +182,8 @@ size_flags_horizontal = 3
 text = "Item"
 
 [node name="Return" type="Button" parent="Panel/Margin/Content"]
-layout_mode = 2
+offset_left = 468.0
+offset_top = 296.0
+offset_right = 628.0
+offset_bottom = 334.0
 text = "Return to Qinghe"

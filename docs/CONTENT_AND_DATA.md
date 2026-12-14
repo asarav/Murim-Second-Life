@@ -16,3 +16,16 @@ Keep authored content small, stable, and easy to validate. Do not introduce data
 The verified slice contains Qinghe village and inn interactions, the Young Disciple and roadside bandit, Straight Palm, Healing Pill, Training Staff, the roadside encounter/rewards, the Third-rate-to-Second-rate breakthrough, and the "Clear the Road" quest with Seo and bandit dialogue. Authored records live under `data/` and use stable IDs; save records live in the separate `SaveSlot` envelope.
 
 Add content only when the active feature consumes it. The market, additional martial arts/equipment, further quests, calendar events, and timeline variation remain out of scope until their milestones. `current_timeline` now stores quest states and NPC relationships; persistent legacy, settings, and metadata stay explicit but empty.
+
+## World and art records
+
+`data/world/village.json` and `data/world/inn.json` are the first map contract. A map stores
+size, legend, tile rows, collision, props, lights, spawns, NPCs, portals, and ambient tint.
+`MapContent` validates it, `WorldBuilder` builds the 2D rules layer from it, and `Hd2dStage`
+draws the visible 3D scene from the same record. `validate` cross-checks dialogue, quest,
+battle, spawn, prop, and portal references before the game runs.
+
+Generated art is not content data. It lives under `assets/` with a manifest that records its
+generator, size, frame count, palette version, and licence. `python tools/murim_dev.py assets`
+rebuilds it; `assets --check` fails on drift. Never edit a generated PNG by hand; change
+`tools/art` and regenerate.

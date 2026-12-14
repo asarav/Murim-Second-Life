@@ -11,36 +11,76 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dialogue")
 
+[node name="Shade" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.0431373, 0.0588235, 0.0784314, 0.28)
+
 [node name="Window" type="Panel" parent="."]
-offset_left = 100.0
-offset_top = 40.0
-offset_right = 540.0
-offset_bottom = 320.0
+offset_left = 24.0
+offset_top = 132.0
+offset_right = 616.0
+offset_bottom = 352.0
+
+[node name="PortraitFrame" type="TextureRect" parent="Window"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 112.0
+offset_bottom = 112.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Portrait" type="TextureRect" parent="Window"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 108.0
+offset_bottom = 108.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Nameplate" type="TextureRect" parent="Window"]
+offset_left = 122.0
+offset_top = 8.0
+offset_right = 422.0
+offset_bottom = 36.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
 
 [node name="Speaker" type="Label" parent="Window"]
-offset_left = 12.0
-offset_top = 8.0
-offset_right = 428.0
-offset_bottom = 30.0
+offset_left = 134.0
+offset_top = 10.0
+offset_right = 416.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.839216, 1)
+theme_override_font_sizes/font_size = 17
 text = "Speaker"
 
+[node name="Close" type="Button" parent="Window"]
+offset_left = 494.0
+offset_top = 8.0
+offset_right = 578.0
+offset_bottom = 36.0
+text = "Close"
+
 [node name="Text" type="Label" parent="Window"]
-offset_left = 12.0
-offset_top = 32.0
-offset_right = 428.0
-offset_bottom = 96.0
+offset_left = 124.0
+offset_top = 44.0
+offset_right = 574.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 15
 text = "Dialogue"
-autowrap_mode = 2
+theme_override_colors/font_color = Color(0.133333, 0.172549, 0.219608, 1)
+autowrap_mode = 3
 
 [node name="Options" type="VBoxContainer" parent="Window"]
-offset_left = 12.0
-offset_top = 100.0
-offset_right = 428.0
-offset_bottom = 240.0
-
-[node name="Close" type="Button" parent="Window"]
-offset_left = 340.0
-offset_top = 244.0
-offset_right = 428.0
-offset_bottom = 272.0
-text = "Close"
+offset_left = 124.0
+offset_top = 128.0
+offset_right = 574.0
+offset_bottom = 212.0
+theme_override_constants/separation = 4

@@ -10,13 +10,20 @@ import subprocess
 import sys
 from pathlib import Path
 
+try:
+    from art import hub as art_hub
+except ImportError:  # pragma: no cover - supports `python -m tools.murim_dev`
+    from tools.art import hub as art_hub
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = Path("dev/agent_sources")
 REQUIRED_DOCS = (
     "GAME_DESIGN.md",
     "TECHNICAL_DESIGN.md",
     "docs/IMPLEMENTATION_PLAN.md",
-    "docs/HD2D_PRESENTATION.md",
+    "docs/2D_PRESENTATION.md",
+    "docs/ART_DIRECTION.md",
+    "docs/CONTENT_AUTHORING.md",
     "docs/CONTENT_AND_DATA.md",
     "docs/GUARDRAILS.md",
     "docs/HARNESS_AND_AGENTS.md",
@@ -124,6 +131,123 @@ def sync_artifacts(root: Path = ROOT, check: bool = False) -> list[str]:
     return problems
 
 
+def _load_json(root: Path, relative: str) -> dict:
+    path = root / relative
+    if not path.is_file():
+        return {}
+    try:
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def _content_ids(root: Path, folder: str) -> set[str]:
+    folder_path = root / "data" / folder
+    if not folder_path.is_dir():
+        return set()
+    return {path.stem for path in folder_path.glob("*.json")}
+
+
+def validate_content_references(root: Path = ROOT) -> list[str]:
+    """Cross-check map, dialogue, quest, and battle references."""
+    problems: list[str] = []
+    quests = _content_ids(root, "quests")
+    battles = _content_ids(root, "battles")
+    enemies = _content_ids(root, "enemies")
+    maps = _content_ids(root, "world")
+
+    terrain_names = {"empty", "grass", "dirt", "road", "stone", "yard", "water"}
+    for map_id in maps:
+        definition = _load_json(root, f"data/world/{map_id}.json")
+        if not definition:
+            continue
+        width = int(definition.get("width", 0))
+        height = int(definition.get("height", 0))
+        rows = definition.get("rows", [])
+        legend = definition.get("legend", {})
+        if len(rows) != height or any(len(str(row)) != width for row in rows):
+            problems.append(f"map {map_id}: rows do not match width/height")
+        for letter, terrain in legend.items():
+            if terrain not in terrain_names:
+                problems.append(f"map {map_id}: legend '{letter}' uses unknown terrain '{terrain}'")
+        spawns = definition.get("spawns", {})
+        for spawn_id, point in spawns.items():
+            if not isinstance(point, list) or len(point) != 2:
+                problems.append(f"map {map_id}: spawn '{spawn_id}' is malformed")
+        for npc in definition.get("npcs", []):
+            dialogue_id = npc.get("dialogue")
+            if dialogue_id and not (root / f"data/dialogue/{dialogue_id}.json").is_file():
+                problems.append(f"map {map_id}: npc '{npc.get('id')}' has missing dialogue")
+            encounter_id = npc.get("encounter")
+            if encounter_id and encounter_id not in battles:
+                problems.append(f"map {map_id}: npc '{npc.get('id')}' has missing battle")
+            sprite = npc.get("sprite")
+            if sprite and not (root / f"assets/characters/{sprite}.png").is_file():
+                problems.append(f"map {map_id}: npc '{npc.get('id')}' has missing sprite")
+        for prop in definition.get("props", []):
+            kind = prop.get("kind")
+            # Grass clumps and blossom trees are drawn scenery sheets, not props.
+            if kind in ("decal_grass", "blossom_tree"):
+                if not (root / f"assets/scenery/{'grass' if kind == 'decal_grass' else 'tree'}.png").is_file():
+                    problems.append(f"map {map_id}: missing scenery '{kind}'")
+                continue
+            if kind and not (root / f"assets/props/{kind}.png").is_file():
+                problems.append(f"map {map_id}: missing prop '{kind}'")
+        for portal in definition.get("portals", []):
+            target = portal.get("destination_map")
+            if target and target not in maps:
+                problems.append(f"map {map_id}: portal '{portal.get('id')}' targets missing map")
+            elif target:
+                target_definition = _load_json(root, f"data/world/{target}.json")
+                if portal.get("destination_spawn") not in target_definition.get("spawns", {}):
+                    problems.append(
+                        f"map {map_id}: portal '{portal.get('id')}' targets missing spawn")
+
+    for quest_id in quests:
+        quest = _load_json(root, f"data/quests/{quest_id}.json")
+        for outcome, record in quest.get("outcomes", {}).items():
+            if not isinstance(record, dict):
+                problems.append(f"quest {quest_id}: outcome '{outcome}' is malformed")
+        if not quest.get("outcomes"):
+            problems.append(f"quest {quest_id}: at least one outcome is required")
+
+    for dialogue_path in sorted((root / "data/dialogue").glob("*.json")):
+        dialogue_id = dialogue_path.stem
+        dialogue = _load_json(root, f"data/dialogue/{dialogue_id}.json")
+        for entry in dialogue.get("start", []):
+            quest_id = entry.get("requires", {}).get("quest_id")
+            if quest_id and quest_id not in quests:
+                problems.append(f"dialogue {dialogue_id}: start requires missing quest '{quest_id}'")
+        for node_id, node in dialogue.get("nodes", {}).items():
+            for option in node.get("options", []):
+                effects = option.get("effects", {})
+                quest_id = effects.get("start_quest")
+                if quest_id and quest_id not in quests:
+                    problems.append(f"dialogue {dialogue_id}/{node_id}: unknown quest '{quest_id}'")
+                settle = effects.get("settle_quest", {})
+                if isinstance(settle, dict):
+                    quest_id = settle.get("quest_id")
+                    if quest_id and quest_id not in quests:
+                        problems.append(
+                            f"dialogue {dialogue_id}/{node_id}: unknown settle quest '{quest_id}'")
+                encounter_id = effects.get("begin_battle")
+                if encounter_id and encounter_id not in battles:
+                    problems.append(
+                        f"dialogue {dialogue_id}/{node_id}: unknown battle '{encounter_id}'")
+                next_node = option.get("next")
+                if next_node and next_node not in dialogue.get("nodes", {}):
+                    problems.append(
+                        f"dialogue {dialogue_id}/{node_id}: option points at missing node")
+
+    for battle_id in battles:
+        battle = _load_json(root, f"data/battles/{battle_id}.json")
+        enemy_id = battle.get("enemy_id")
+        if enemy_id and enemy_id not in enemies:
+            problems.append(f"battle {battle_id}: unknown enemy '{enemy_id}'")
+    return problems
+
+
 def validate_project(root: Path = ROOT) -> list[str]:
     problems = [
         f"Missing required project file: {relative}"
@@ -135,6 +259,7 @@ def validate_project(root: Path = ROOT) -> list[str]:
             json.loads(json_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             problems.append(f"Invalid JSON {json_path.relative_to(root).as_posix()}: {exc}")
+    problems.extend(validate_content_references(root))
     return problems
 
 
@@ -243,6 +368,16 @@ def run_lint() -> bool:
     return not problems and parse_ok
 
 
+def check_assets() -> bool:
+    problems = art_hub.check(ROOT)
+    if problems:
+        for problem in problems:
+            print(f"ERROR: {problem}", file=sys.stderr)
+        return False
+    print("Generated assets match their sources.")
+    return True
+
+
 def run_check() -> bool:
     results = []
     problems = validate_project()
@@ -254,6 +389,7 @@ def run_check() -> bool:
         print("Project and content validation passed.")
         results.append(True)
     results.append(run_lint())
+    results.append(check_assets())
     results.append(check_sync())
     results.append(run_tests())
     if all(results):
@@ -272,6 +408,18 @@ def main(argv: list[str] | None = None) -> int:
     sync_parser = subparsers.add_parser("sync", help="Publish canonical agent and skill files")
     sync_parser.add_argument("--check", action="store_true", help="Report drift without writing")
     subparsers.add_parser("test", help="Run Python and Godot unit/integration tests")
+    assets_parser = subparsers.add_parser("assets", help="Regenerate or verify generated art")
+    assets_parser.add_argument("--check", action="store_true", help="Report drift without writing")
+    assets_parser.add_argument("--sheet", action="store_true", help="Build the review contact sheet")
+    for name, help_text in (
+        ("new-map", "Scaffold a new world map"),
+        ("new-quest", "Scaffold a new quest"),
+        ("new-dialogue", "Scaffold a new dialogue"),
+    ):
+        scaffold = subparsers.add_parser(name, help=help_text)
+        scaffold.add_argument("content_id")
+        scaffold.add_argument("--name", default="")
+        scaffold.add_argument("--speaker", default="Speaker")
     args = parser.parse_args(argv)
 
     if args.command == "check":
@@ -285,6 +433,21 @@ def main(argv: list[str] | None = None) -> int:
             print("Project and content validation passed.")
     elif args.command == "lint":
         success = run_lint()
+    elif args.command == "assets":
+        if args.check:
+            success = check_assets()
+        else:
+            art_hub.build(ROOT)
+            print("Generated assets written.")
+            if args.sheet:
+                print(f"Contact sheet: {art_hub.build_preview(ROOT)}")
+            success = True
+    elif args.command == "new-map":
+        success = scaffold_map(args.content_id)
+    elif args.command == "new-quest":
+        success = scaffold_quest(args.content_id, args.name)
+    elif args.command == "new-dialogue":
+        success = scaffold_dialogue(args.content_id, args.speaker)
     elif args.command == "sync":
         problems = sync_artifacts(check=args.check)
         for problem in problems:
@@ -295,6 +458,82 @@ def main(argv: list[str] | None = None) -> int:
     else:
         success = run_tests()
     return 0 if success else 1
+
+
+def scaffold_map(content_id: str) -> bool:
+    target = ROOT / "data" / "world" / f"{content_id}.json"
+    if target.exists():
+        print(f"ERROR: {target.relative_to(ROOT)} already exists.", file=sys.stderr)
+        return False
+    width, height = 40, 23
+    rows = ["g" * width for _ in range(height)]
+    rows[-1] = "d" * width
+    definition = {
+        "schema_version": 1,
+        "id": content_id,
+        "name": content_id.replace("_", " ").title(),
+        "tile_size": 16,
+        "width": width,
+        "height": height,
+        "ambient": "#c8d3e0",
+        "legend": {"g": "grass", "d": "dirt"},
+        "rows": rows,
+        "spawns": {"entry": [width * 8, height * 16 - 48]},
+        "collision": [],
+        "props": [],
+        "lights": [],
+        "npcs": [],
+        "portals": [],
+    }
+    target.write_text(json.dumps(definition, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {target.relative_to(ROOT)}")
+    return True
+
+
+def scaffold_quest(content_id: str, name: str) -> bool:
+    target = ROOT / "data" / "quests" / f"{content_id}.json"
+    if target.exists():
+        print(f"ERROR: {target.relative_to(ROOT)} already exists.", file=sys.stderr)
+        return False
+    definition = {
+        "schema_version": 1,
+        "id": content_id,
+        "name": name or content_id.replace("_", " ").title(),
+        "giver_npc_id": "instructor_seo",
+        "objective": {"id": "objective", "description": "Describe the objective."},
+        "outcomes": {
+            "resolution": {
+                "summary": "Describe the outcome.",
+                "reward": {"silver": 0, "training_insight": 0},
+                "relationship": {"npc_id": "instructor_seo", "change": 0},
+            }
+        },
+    }
+    target.write_text(json.dumps(definition, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {target.relative_to(ROOT)}")
+    return True
+
+
+def scaffold_dialogue(content_id: str, speaker: str) -> bool:
+    target = ROOT / "data" / "dialogue" / f"{content_id}.json"
+    if target.exists():
+        print(f"ERROR: {target.relative_to(ROOT)} already exists.", file=sys.stderr)
+        return False
+    definition = {
+        "schema_version": 1,
+        "id": content_id,
+        "speaker": speaker,
+        "start": [{"node": "greeting"}],
+        "nodes": {
+            "greeting": {
+                "text": "Write the greeting here.",
+                "options": [{"id": "leave", "text": "Leave."}],
+            }
+        },
+    }
+    target.write_text(json.dumps(definition, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {target.relative_to(ROOT)}")
+    return True
 
 
 if __name__ == "__main__":
