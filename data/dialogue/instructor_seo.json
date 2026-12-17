@@ -42,6 +42,14 @@
           "next": "accepted"
         },
         {
+          "id": "warn_seo",
+          "text": "The night of embers is coming. I have seen it.",
+          "requires": {
+            "legacy_journal": "qinghe_catastrophe"
+          },
+          "next": "qinghe_warning"
+        },
+        {
           "id": "train",
           "text": "Show me Straight Palm again.",
           "effects": {
@@ -51,6 +59,15 @@
         {
           "id": "leave",
           "text": "Later."
+        }
+      ]
+    },
+    "qinghe_warning": {
+      "text": "You speak of the night the road burns... Tell me what you remember, and we will prepare.",
+      "options": [
+        {
+          "id": "leave",
+          "text": "I will be ready."
         }
       ]
     },

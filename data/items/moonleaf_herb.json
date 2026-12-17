@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "id": "moonleaf_herb",
+  "name": "Moonleaf Herb",
+  "description": "A pale herb that grows near water and old trees. Used in alchemy.",
+  "category": "crafting_material",
+  "stackable": true,
+  "icon": "icons/item_herb.png"
+}

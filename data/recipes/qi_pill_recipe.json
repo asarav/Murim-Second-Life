@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "qi_pill_recipe",
+  "name": "Qi Gathering Pill",
+  "description": "Distill three moonleaf herbs into a Qi gathering pill.",
+  "station": "alchemy",
+  "output_item_id": "qi_pill",
+  "output_quantity": 1,
+  "ingredients": {
+    "moonleaf_herb": 3
+  },
+  "silver_cost": 4,
+  "time_days": 1,
+  "icon": "icons/symbol_alchemy.png",
+  "learn_sources": [
+    "item:alchemy_notes"
+  ]
+}

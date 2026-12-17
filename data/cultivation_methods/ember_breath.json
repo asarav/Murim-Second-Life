@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "ember_breath",
+  "name": "Ember Breath Art",
+  "description": "A forbidden breathing art that burns blood for faster Qi growth. Each session costs 2 HP.",
+  "family": "demonic",
+  "tags": [
+    "demonic",
+    "attack"
+  ],
+  "technique_tags": [
+    "unarmed",
+    "palm",
+    "blade"
+  ],
+  "icon": "icons/icon_method_demonic.png",
+  "training_action": {
+    "time_days": 1,
+    "progress_gain": 35,
+    "insight_on_complete": 1,
+    "qi_on_complete": 2,
+    "hp_cost": 2
+  },
+  "meridian_ids": [
+    "lung_gate",
+    "heart_gate",
+    "kidney_gate",
+    "liver_gate",
+    "spleen_gate",
+    "sea_of_qi"
+  ],
+  "realm_ids": [
+    "third_rate",
+    "second_rate"
+  ],
+  "active_change_cost": {
+    "days": 1,
+    "insight": 2
+  },
+  "learn_sources": [
+    "item:ember_breath_manual"
+  ]
+}

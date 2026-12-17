@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "lung_gate",
+  "name": "Cloud Gate",
+  "description": "First meridian of the Qinghe chain. Opens the breath and widens the Qi sea.",
+  "order": 1,
+  "qi_bonus": 2,
+  "insight_cost": 1,
+  "time_days": 1,
+  "realm_id": "third_rate",
+  "icon": "icons/symbol_meridian.png"
+}

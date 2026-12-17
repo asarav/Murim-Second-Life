@@ -15,19 +15,31 @@ const LAYERS := [
 var _sprites: Array[Sprite2D] = []
 var _factors: Array[float] = []
 var _depths: Array[float] = []
+var _layer_y: Array[float] = []
+var sky_texture: Texture2D = null
+## World y where the ground plate starts. When set, the ridge and mist planes
+## sit just above that horizon instead of the village's 288 px line.
+var horizon: float = 0.0
 
 func _ready() -> void:
 	for layer in LAYERS:
 		var sprite := Sprite2D.new()
 		sprite.name = String(layer["texture"]).capitalize()
-		sprite.texture = load("res://assets/backdrops/%s.png" % layer["texture"])
+		if String(layer["texture"]) == "sky" and sky_texture != null:
+			sprite.texture = sky_texture
+		else:
+			sprite.texture = load("res://assets/backdrops/%s.png" % layer["texture"])
 		sprite.centered = false
-		sprite.position = Vector2(-320.0, float(layer["y"]))
+		var layer_y := float(layer["y"])
+		if horizon > 0.0 and String(layer["texture"]) != "sky":
+			layer_y = horizon + (layer_y - 288.0)
+		sprite.position = Vector2(-320.0, layer_y)
 		sprite.z_index = int(layer["z"])
 		add_child(sprite)
 		_sprites.append(sprite)
 		_factors.append(float(layer["factor"]))
 		_depths.append(float(layer["depth"]))
+		_layer_y.append(layer_y)
 
 func layer_count() -> int:
 	return _sprites.size()
@@ -45,5 +57,5 @@ func _process(_delta: float) -> void:
 	for index in range(_sprites.size()):
 		var sprite := _sprites[index]
 		sprite.position.x = -320.0 + (1.0 - _factors[index]) * camera.global_position.x
-		sprite.position.y = float(LAYERS[index]["y"]) \
+		sprite.position.y = _layer_y[index] \
 			+ (camera.global_position.y - 180.0) * _depths[index]

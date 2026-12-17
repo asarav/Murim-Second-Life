@@ -16,11 +16,20 @@
     "weapon_id": "training_staff"
   },
   "starting_inventory": {
-    "healing_pill": 1
+    "healing_pill": 1,
+    "straight_palm_manual": 1,
+    "travel_ration": 2
   },
+  "starting_method_id": "qinghe_inner_art",
+  "starting_style_id": "qinghe_fist",
+  "starting_recipes": [
+    "healing_pill_recipe",
+    "antidote_pill_recipe",
+    "iron_staff_recipe"
+  ],
   "max_hp": 42,
   "attack": 8,
   "defense": 2,
   "speed": 7,
-  "max_energy": 6
+  "max_qi": 6
 }

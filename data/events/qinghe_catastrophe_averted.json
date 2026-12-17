@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_catastrophe_averted",
+  "title": "The Night of Embers — Averted",
+  "trigger_date": {
+    "year": 1,
+    "month": 1,
+    "day": 8
+  },
+  "requires_legacy_journal": [
+    "qinghe_catastrophe"
+  ],
+  "forbids_legacy_journal": [
+    "qinghe_catastrophe_averted"
+  ],
+  "message": "You know the night of embers is coming. This time you warn the village and the fire is stopped before it spreads.",
+  "journal": {
+    "id": "qinghe_catastrophe_averted",
+    "text": "On the eighth day I warned Qinghe of the fire. This time the night of embers passed without loss."
+  }
+}

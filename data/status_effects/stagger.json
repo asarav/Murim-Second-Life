@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "stagger",
+  "name": "Stagger",
+  "description": "The next two attacks deal 2 less damage.",
+  "icon": "icons/status_stagger.png",
+  "target": "enemy",
+  "duration": 2,
+  "stacking": "refresh",
+  "resist_tags": ["stagger"],
+  "effects": {
+    "outgoing_damage": -2
+  }
+}

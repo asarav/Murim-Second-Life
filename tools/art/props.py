@@ -36,15 +36,21 @@ PROP_SIZES = {
     "target": (44, 54),
     "dummy": (44, 62),
     "signpost": (44, 54),
+    "signpost_2": (44, 54),
     "banner": (44, 56),
     "stone_lantern": (40, 54),
     "lantern_post": (40, 58),
+    "lantern_post_2": (40, 58),
     "stall": (64, 54),
     "well": (56, 56),
     "scroll": (32, 56),
     "decal_flowers": (64, 32),
     "decal_stones": (64, 32),
     "decal_petals": (64, 32),
+    "herb_patch": (44, 36),
+    "ore_rock": (44, 36),
+    "forge": (68, 64),
+    "alchemy_table": (56, 52),
 }
 FLAT_PROPS = {"floor_rug", "house", "decal_flowers", "decal_stones", "decal_petals"}
 
@@ -62,9 +68,11 @@ PROP_ART = {
     "hay": "prop_hay.png",
     "house": "prop_house.png",
     "lantern_post": "prop_lantern_post.png",
+    "lantern_post_2": "prop_lantern_post_2.png",
     "pot": "prop_pot.png",
     "sack": "prop_sack.png",
     "signpost": "prop_signpost.png",
+    "signpost_2": "prop_signpost_2.png",
     "stall": "prop_stall.png",
     "stone_lantern": "prop_stone_lantern.png",
     "stool": "prop_stool.png",
@@ -75,6 +83,10 @@ PROP_ART = {
     "decal_flowers": "prop_decal_flowers.png",
     "decal_stones": "prop_decal_stones.png",
     "decal_petals": "prop_decal_petals.png",
+    "herb_patch": "prop_herb_patch.png",
+    "ore_rock": "prop_ore_rock.png",
+    "forge": "prop_forge.png",
+    "alchemy_table": "prop_alchemy_table.png",
 }
 
 # Kinds the hub records with an AI reference, in manifest order.
@@ -163,6 +175,9 @@ def _labels(kind: str, canvas: Canvas) -> None:
         glyphs.draw(canvas, "栈", 98, 45, 15, "gold", "brush", "ink")
     elif kind == "signpost":
         glyphs.draw(canvas, "青", 12, 19, 10, "rice", "serif", "ink")
+        glyphs.draw(canvas, "河", 23, 19, 10, "rice", "serif", "ink")
+    elif kind == "signpost_2":
+        glyphs.draw(canvas, "山", 12, 19, 10, "rice", "serif", "ink")
         glyphs.draw(canvas, "河", 23, 19, 10, "rice", "serif", "ink")
     elif kind == "banner":
         glyphs.draw(canvas, "武", 14, 13, 15, "rice", "brush", "ink")

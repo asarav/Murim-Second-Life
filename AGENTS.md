@@ -15,6 +15,8 @@
 - Inspect nearby code and its tests before editing. Preserve existing behavior and follow established project patterns.
 - Add or update focused unit tests for deterministic behavior changes and integration tests for scene/input wiring. Do not claim completion from static scaffolding alone.
 - Edit canonical agent/skill files only under `dev/agent_sources/`. Regenerate published copies with `python tools/murim_dev.py sync`; never hand-edit generated outputs.
+- Keep sprite art on one character baseline and one view per row. Never mix a separate full-size drawing or another view into an action, hurt, settle, or battle sheet. Side art faces left: the left row faces left, the right row mirrors it, and battle stage mirrors only the player. Declare raw attack-key facing in `tools/art/chibi.py` or `tools/art/battle.py` and mirror right-facing keys before use. Follow `docs/ART_DIRECTION.md` and the `sprite-art-continuity` skill.
+- Never hand-edit generated PNGs. After a sprite change, regenerate assets, inspect `assets/preview.png` for facing, view, baseline and weapon continuity, and run `tests/test_facing.py` / `tests/test_assets.py`.
 - Run `python tools/murim_dev.py check` before reporting completion. Report which checks actually ran and any unavailable prerequisites.
 
 ## Completion report

@@ -1,0 +1,19 @@
+16px Inventory Icons
+Author: Daniel / Chequered Ink
+Licence: Creative Commons Zero 1.0 (CC0 1.0)
+
+Source page: https://chequered.ink/16px-inventory-icons
+Download: https://chequered.ink/wp-content/uploads/2025/11/16px-Inventory-Icons.zip
+SHA-256 of the downloaded archive:
+eca38acb08f7b0d17dde91347c0e3f047b5cc6fbd3aeaa7fad3d7d6107622e92
+
+The page lists the pack under "Creative Commons CC0 / Public Domain".
+Selected files from the pack use the original numbering:
+- guard.png    = inventory icon 81.png
+- poison.png   = inventory icon 10.png
+- bleed.png    = inventory icon 13.png
+- stagger.png  = inventory icon 22.png
+
+These source files retain their original pixels and are kept only as provenance
+for the palette-snapped placeholder icons in assets/icons/.
+Retrieved: 2026-12-15.

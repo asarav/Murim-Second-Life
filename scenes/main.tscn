@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/game.gd" id="1_game"]
 [ext_resource type="PackedScene" path="res://scenes/ui/training_panel.tscn" id="2_training"]
@@ -12,32 +12,48 @@
 [ext_resource type="Texture2D" path="res://assets/ui/hud_scrim.png" id="10_scrim"]
 [ext_resource type="Shader" path="res://scripts/presentation/grade.gdshader" id="11_grade_shader"]
 [ext_resource type="Script" path="res://scripts/presentation/scene_grade.gd" id="12_grade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_panel.tscn" id="13_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/status_inventory_panel.tscn" id="14_status"]
+[ext_resource type="Texture2D" path="res://assets/ui/portrait_frame.png" id="15_frame"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_panel.tscn" id="16_shop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/crafting_panel.tscn" id="17_crafting"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hud"]
 
 [sub_resource type="Environment" id="Environment_ink"]
 background_mode = 0
-glow_enabled = true
-glow_intensity = 0.7
-glow_strength = 1.0
-glow_bloom = 0.06
-glow_blend_mode = 1
-glow_hdr_threshold = 0.88
-adjustment_enabled = true
-adjustment_brightness = 1.0
-adjustment_contrast = 1.05
-adjustment_saturation = 1.08
+glow_enabled = false
+adjustment_enabled = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_grade"]
 shader = ExtResource("11_grade_shader")
-shader_parameter/lift = 0.015
-shader_parameter/gamma = 1.02
-shader_parameter/gain = 1.02
-shader_parameter/saturation = 1.08
-shader_parameter/vignette = 0.28
-shader_parameter/split = 0.62
-shader_parameter/warm = Vector3(1.05, 1, 0.92)
-shader_parameter/cool = Vector3(0.92, 0.97, 1.09)
+shader_parameter/lift = 0.0
+shader_parameter/gamma = 1.0
+shader_parameter/gain = 1.0
+shader_parameter/saturation = 1.12
+shader_parameter/vignette = 0.12
+shader_parameter/split = 0.5
+shader_parameter/warm = Vector3(1.02, 1, 0.97)
+shader_parameter/cool = Vector3(0.96, 0.98, 1.03)
+shader_parameter/shadow_tint = Vector3(0.94, 0.96, 1.02)
+shader_parameter/highlight_tint = Vector3(1.02, 1, 0.96)
+shader_parameter/rolloff = 0.12
+shader_parameter/color_bleed = 0.04
+shader_parameter/bloom = 0.06
+shader_parameter/haze = 0.02
+shader_parameter/haze_color = Vector3(1, 0.9, 0.78)
+shader_parameter/flare = 0.08
+shader_parameter/flare_pos = Vector2(0.82, 0.16)
+shader_parameter/shafts = 0.06
+shader_parameter/tilt_shift = 0.0
+shader_parameter/grain = 0.008
+shader_parameter/cloud_shade = 0.12
+shader_parameter/shade_tint = Vector3(0.78, 0.86, 0.98)
+shader_parameter/dapple = 0.05
+shader_parameter/shade_scale = 2.6
+shader_parameter/shade_speed = 0.036
+shader_parameter/shade_drift = 0.38
+shader_parameter/sun_sway = 0.022
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_game")
@@ -76,15 +92,16 @@ color = Color(1, 1, 1, 1)
 script = ExtResource("12_grade")
 
 [node name="Foreground" type="CanvasLayer" parent="."]
+visible = false
 layer = 2
 
 [node name="Depth" type="TextureRect" parent="Foreground"]
-offset_right = 1280.0
+offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 texture = ExtResource("8_foreground")
 expand_mode = 1
-stretch_mode = 2
+stretch_mode = 0
 script = ExtResource("9_depth")
 camera_path = NodePath("../../Camera")
 
@@ -108,72 +125,89 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Panel" type="Panel" parent="CanvasLayer/HUD"]
-theme_override_styles/panel = SubResource("StyleBoxEmpty_hud")
 offset_left = 12.0
 offset_top = 8.0
 offset_right = 628.0
-offset_bottom = 78.0
+offset_bottom = 72.0
 
 [node name="Status" type="Label" parent="CanvasLayer/HUD/Panel"]
 offset_left = 14.0
 offset_top = 0.0
-offset_right = 300.0
+offset_right = 410.0
 offset_bottom = 20.0
 text = "Qinghe County"
-theme_override_colors/font_color = Color(0.968627, 0.921569, 0.839216, 1)
-theme_override_colors/font_shadow_color = Color(0.113725, 0.0862745, 0.0705882, 0.9)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.839216, 0.560784, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+
+[node name="HPText" type="Label" parent="CanvasLayer/HUD/Panel"]
+offset_left = 14.0
+offset_top = 24.0
+offset_right = 134.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 10
+text = "HP"
+theme_override_colors/font_color = Color(0.952941, 0.901961, 0.796078, 1)
 
 [node name="HPBar" type="ProgressBar" parent="CanvasLayer/HUD/Panel"]
-offset_left = 12.0
-offset_top = 24.0
-offset_right = 146.0
-offset_bottom = 32.0
+offset_left = 14.0
+offset_top = 36.0
+offset_right = 134.0
+offset_bottom = 44.0
 show_percentage = false
 
-[node name="EnergyBar" type="ProgressBar" parent="CanvasLayer/HUD/Panel"]
-offset_left = 150.0
+[node name="QiText" type="Label" parent="CanvasLayer/HUD/Panel"]
+offset_left = 140.0
 offset_top = 24.0
-offset_right = 284.0
-offset_bottom = 32.0
+offset_right = 260.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 10
+text = "Qi"
+theme_override_colors/font_color = Color(0.952941, 0.901961, 0.796078, 1)
+
+[node name="QiBar" type="ProgressBar" parent="CanvasLayer/HUD/Panel"]
+offset_left = 140.0
+offset_top = 36.0
+offset_right = 260.0
+offset_bottom = 44.0
 value = 60.0
 show_percentage = false
 
 [node name="SilverIcon" type="TextureRect" parent="CanvasLayer/HUD/Panel"]
-offset_left = 464.0
-offset_top = 4.0
-offset_right = 476.0
-offset_bottom = 16.0
+offset_left = 420.0
+offset_top = 8.0
+offset_right = 432.0
+offset_bottom = 20.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
 [node name="SilverValue" type="Label" parent="CanvasLayer/HUD/Panel"]
-offset_left = 480.0
-offset_top = 0.0
-offset_right = 522.0
-offset_bottom = 20.0
+offset_left = 436.0
+offset_top = 6.0
+offset_right = 478.0
+offset_bottom = 24.0
 theme_override_font_sizes/font_size = 14
 text = "0"
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.839216, 1)
 vertical_alignment = 1
 
 [node name="InsightIcon" type="TextureRect" parent="CanvasLayer/HUD/Panel"]
-offset_left = 524.0
-offset_top = 4.0
-offset_right = 536.0
-offset_bottom = 16.0
+offset_left = 480.0
+offset_top = 8.0
+offset_right = 492.0
+offset_bottom = 20.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
 [node name="InsightValue" type="Label" parent="CanvasLayer/HUD/Panel"]
-offset_left = 540.0
-offset_top = 0.0
-offset_right = 582.0
-offset_bottom = 20.0
+offset_left = 496.0
+offset_top = 6.0
+offset_right = 538.0
+offset_bottom = 24.0
 theme_override_font_sizes/font_size = 14
 text = "0"
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.839216, 1)
@@ -181,65 +215,78 @@ vertical_alignment = 1
 
 [node name="QuestBadge" type="TextureRect" parent="CanvasLayer/HUD/Panel"]
 offset_left = 604.0
-offset_top = 58.0
+offset_top = 54.0
 offset_right = 618.0
-offset_bottom = 72.0
+offset_bottom = 68.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="PortraitFrame" type="TextureRect" parent="CanvasLayer/HUD/Panel"]
+offset_left = 546.0
+offset_top = 0.0
+offset_right = 606.0
+offset_bottom = 60.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1
+texture = ExtResource("15_frame")
+
 [node name="Portrait" type="TextureRect" parent="CanvasLayer/HUD/Panel"]
 offset_left = 552.0
-offset_top = 0.0
+offset_top = 6.0
 offset_right = 600.0
-offset_bottom = 48.0
+offset_bottom = 54.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Message" type="Label" parent="CanvasLayer/HUD/Panel"]
-offset_left = 12.0
-offset_top = 38.0
-offset_right = 520.0
-offset_bottom = 58.0
+offset_left = 100.0
+offset_top = 290.0
+offset_right = 540.0
+offset_bottom = 308.0
 theme_override_font_sizes/font_size = 12
-text = "WASD  ·  E"
+text = ""
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.839216, 1)
-theme_override_colors/font_shadow_color = Color(0.113725, 0.0862745, 0.0705882, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
+theme_override_colors/font_outline_color = Color(0.0431373, 0.0588235, 0.0784314, 1)
+theme_override_constants/outline_size = 3
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Save" type="Button" parent="CanvasLayer/HUD/Panel"]
-offset_left = 528.0
-offset_top = 52.0
-offset_right = 572.0
-offset_bottom = 71.0
-text = "Save"
-
-[node name="Load" type="Button" parent="CanvasLayer/HUD/Panel"]
-offset_left = 576.0
-offset_top = 52.0
-offset_right = 620.0
-offset_bottom = 71.0
-text = "Load"
+[node name="Prompt" type="Label" parent="CanvasLayer/HUD/Panel"]
+offset_left = 80.0
+offset_top = 332.0
+offset_right = 560.0
+offset_bottom = 348.0
+theme_override_font_sizes/font_size = 11
+text = "WASD · Move  ·  Shift · Run  ·  Esc · Menu"
+theme_override_colors/font_color = Color(1, 0.839216, 0.560784, 1)
+theme_override_colors/font_outline_color = Color(0.0431373, 0.0588235, 0.0784314, 1)
+theme_override_constants/outline_size = 3
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TrainingHint" type="Label" parent="CanvasLayer/HUD/Panel"]
-offset_left = 12.0
-offset_top = 60.0
-offset_right = 520.0
-offset_bottom = 76.0
-theme_override_font_sizes/font_size = 11
+offset_left = 14.0
+offset_top = 46.0
+offset_right = 470.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 10
 text = "Talk to Instructor Seo about the road."
-theme_override_colors/font_color = Color(0.968627, 0.921569, 0.839216, 1)
-theme_override_colors/font_shadow_color = Color(0.113725, 0.0862745, 0.0705882, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
+theme_override_colors/font_color = Color(0.803922, 0.780392, 0.709804, 1)
 autowrap_mode = 3
 
 [node name="QuestBanner" type="Label" parent="CanvasLayer"]
+offset_top = 80.0
 offset_right = 640.0
-offset_bottom = 26.0
+offset_bottom = 106.0
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.839216, 1)
 theme_override_colors/font_shadow_color = Color(0.0431373, 0.0588235, 0.0784314, 0.85)
 theme_override_constants/shadow_offset_x = 1
@@ -253,11 +300,22 @@ script = ExtResource("7_banner")
 
 [node name="DialoguePanel" parent="CanvasLayer" instance=ExtResource("3_dialogue")]
 
+[node name="PausePanel" parent="CanvasLayer" instance=ExtResource("13_pause")]
+
+[node name="StatusInventoryPanel" parent="CanvasLayer" instance=ExtResource("14_status")]
+
+[node name="ShopPanel" parent="CanvasLayer" instance=ExtResource("16_shop")]
+
+[node name="CraftingPanel" parent="CanvasLayer" instance=ExtResource("17_crafting")]
+
 [node name="BattleLayer" type="CanvasLayer" parent="."]
 layer = 6
 
 [node name="TransitionLayer" type="CanvasLayer" parent="."]
 layer = 10
+
+[node name="TransitionCopy" type="BackBufferCopy" parent="TransitionLayer"]
+copy_mode = 2
 
 [node name="Ink" type="ColorRect" parent="TransitionLayer"]
 anchor_right = 1.0

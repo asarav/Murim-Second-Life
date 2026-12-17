@@ -5,7 +5,7 @@
   "tile_size": 16,
   "width": 56,
   "height": 41,
-  "ambient": "#fff0dc",
+  "ambient": "#fffaf0",
   "legend": {
     ".": "empty",
     "1": "water",
@@ -50,14 +50,14 @@
     "........................................................",
     "........................................................",
     "GggggggGggggggGggggggGggggggGggggggGggggggGggggggGgggggg",
-    "g822222227ggggggGggggggG............gGggggggGggggggGgggg",
-    "g3wwwwwww4gGggggggGggggg............gggGggggggGggggggGgg",
-    "g3wwwwwww4gggGggggggGggg............gggggGggggggGggggggG",
-    "g3ww9wwww4gggggGggggggGg............GggggggGggggggGggggg",
-    "g611111115YYYYYYYYgggggg............ggGggggggGggggggGggg",
-    "gggggGggggXyyyyyyVgGgggg............gggggGggggggGggggggG",
-    "GggggggGggXyyJJyyVgggGgg............gggggggGggggggGggggg",
-    "ggGggggggGXyyyyyyVgggggG............gGggggggGggggggGgggg",
+    "g822222227ggggggGggggggGgggggggggggggGggggggGggggggGgggg",
+    "g3wwwwwww4gGggggggGggggggggggggggggggggGggggggGggggggGgg",
+    "g3wwwwwww4gggGggggggGggggggggggggggggggggGggggggGggggggG",
+    "g3ww9wwww4gggggGggggggGgggggggggggggGggggggGggggggGggggg",
+    "g611111115YYYYYYYYggggggggggggggggggggGggggggGggggggGggg",
+    "gggggGggggXyyyyyyVgGgggggggggggggggggggggGggggggGggggggG",
+    "GggggggGggXyyJJyyVgggGgggggggggggggggggggggGggggggGggggg",
+    "ggGggggggGXyyyyyyVgggggGgggggggggggggGggggggGggggggGgggg",
     "uuuuuuuuuuduuuuuuuuuuuuduuuuuuuuuuuuduuuuuuuuuuuuduuuuuu",
     "ddddpddddddddddpddddddddddpddddddddddpddddddddddpddddddd",
     "pddddddddddpddddddddddpddddddddddpddddddddddpddddddddddp",
@@ -76,11 +76,15 @@
   "spawns": {
     "entry": [
       250,
-      400
+      456
     ],
     "inn_exit": [
       465,
       440
+    ],
+    "wilds_exit": [
+      800,
+      528
     ]
   },
   "collision": [
@@ -92,15 +96,15 @@
     },
     {
       "x": 8,
-      "y": 200,
+      "y": 328,
       "w": 16,
-      "h": 440
+      "h": 656
     },
     {
       "x": 888,
-      "y": 200,
+      "y": 328,
       "w": 16,
-      "h": 440
+      "h": 656
     },
     {
       "x": 448,
@@ -109,16 +113,28 @@
       "h": 8
     },
     {
-      "x": 384,
+      "x": 88,
+      "y": 344,
+      "w": 152,
+      "h": 88
+    },
+    {
+      "x": 420,
       "y": 368,
-      "w": 192,
+      "w": 72,
       "h": 64
     },
     {
-      "x": 16,
-      "y": 304,
-      "w": 144,
-      "h": 96
+      "x": 526,
+      "y": 368,
+      "w": 100,
+      "h": 64
+    },
+    {
+      "x": 465,
+      "y": 388,
+      "w": 44,
+      "h": 16
     }
   ],
   "props": [
@@ -129,8 +145,8 @@
     },
     {
       "kind": "lantern_post",
-      "x": 318,
-      "y": 470
+      "x": 330,
+      "y": 442
     },
     {
       "kind": "barrel",
@@ -159,13 +175,13 @@
     },
     {
       "kind": "stool",
-      "x": 236,
-      "y": 398
+      "x": 212,
+      "y": 404
     },
     {
       "kind": "target",
-      "x": 240,
-      "y": 398
+      "x": 294,
+      "y": 394
     },
     {
       "kind": "dummy",
@@ -194,8 +210,8 @@
     },
     {
       "kind": "bucket",
-      "x": 344,
-      "y": 470
+      "x": 354,
+      "y": 444
     },
     {
       "kind": "pot",
@@ -280,12 +296,12 @@
     {
       "kind": "blossom_tree",
       "x": 264,
-      "y": 656
+      "y": 636
     },
     {
       "kind": "blossom_tree",
       "x": 648,
-      "y": 656
+      "y": 636
     },
     {
       "kind": "blossom_tree",
@@ -321,6 +337,21 @@
       "kind": "house",
       "x": 480,
       "y": 432
+    },
+    {
+      "kind": "signpost",
+      "x": 846,
+      "y": 514
+    },
+    {
+      "kind": "flowers",
+      "x": 520,
+      "y": 520
+    },
+    {
+      "kind": "crate",
+      "x": 372,
+      "y": 512
     }
   ],
   "lights": [
@@ -339,8 +370,8 @@
       "color": "#f2b45c"
     },
     {
-      "x": 318,
-      "y": 462,
+      "x": 330,
+      "y": 434,
       "radius": 40,
       "energy": 0.45,
       "color": "#f2b45c"
@@ -366,21 +397,41 @@
       "sprite": "seo",
       "x": 304,
       "y": 356,
-      "facing": "down",
+      "facing": "left",
       "idle": "practice",
       "message": "Instructor Seo: Practice the basics before you venture beyond Qinghe.",
+      "prompt": "E · Talk to Instructor Seo",
       "dialogue": "instructor_seo"
     },
     {
-      "id": "RoadsideBandit",
-      "sprite": "bandit",
-      "x": 402,
-      "y": 470,
-      "facing": "down",
-      "idle": "scan",
-      "message": "A roadside bandit blocks your path!",
-      "encounter": "qinghe_roadside_bandit",
-      "dialogue": "roadside_bandit"
+      "id": "Merchant",
+      "sprite": "merchant",
+      "x": 566,
+      "y": 500,
+      "facing": "left",
+      "message": "Merchant: Fresh goods from the east road!",
+      "prompt": "E · Trade with the merchant",
+      "shop_id": "qinghe_general_store"
+    },
+    {
+      "id": "Apothecary",
+      "sprite": "apothecary",
+      "x": 300,
+      "y": 588,
+      "facing": "left",
+      "message": "Apothecary: Herbs, pills and a few manuals. What do you need?",
+      "prompt": "E · Trade with the apothecary",
+      "shop_id": "qinghe_apothecary"
+    },
+    {
+      "id": "Blacksmith",
+      "sprite": "smith",
+      "x": 712,
+      "y": 486,
+      "facing": "left",
+      "message": "Smith: The forge is hot. Take a look at my steel.",
+      "prompt": "E · Trade with the smith",
+      "shop_id": "qinghe_smithy"
     }
   ],
   "portals": [
@@ -389,8 +440,30 @@
       "x": 465,
       "y": 408,
       "message": "You step into the county inn.",
+      "prompt": "",
       "destination_map": "inn",
-      "destination_spawn": "entry"
+      "destination_spawn": "entry",
+      "walk_in": true,
+      "visual": "house",
+      "area": [
+        46.0,
+        28.0
+      ]
+    },
+    {
+      "id": "WildsGate",
+      "x": 856,
+      "y": 528,
+      "message": "You leave the road for the Qinghe wilds.",
+      "prompt": "",
+      "destination_map": "qinghe_wilds",
+      "destination_spawn": "entry",
+      "walk_in": true,
+      "visual": "signpost",
+      "area": [
+        48.0,
+        64.0
+      ]
     }
   ],
   "water_areas": [
@@ -455,5 +528,65 @@
   "camera_offset": [
     0,
     -40
+  ],
+  "enemies": [
+    {
+      "id": "RoadsideBandit",
+      "sprite": "bandit",
+      "x": 402.0,
+      "y": 470.0,
+      "facing": "left",
+      "idle": "scan",
+      "aggro": 110.0,
+      "speed": 52.0,
+      "post_radius": 22.0,
+      "contact": 14.0,
+      "message": "A roadside bandit blocks your path!",
+      "prompt": "E · Confront the bandit",
+      "encounter": "qinghe_roadside_bandit",
+      "dialogue": "roadside_bandit"
+    }
+  ],
+  "stations": [
+    {
+      "id": "AlchemyTable",
+      "kind": "alchemy",
+      "sprite": "alchemy_table",
+      "x": 348,
+      "y": 598,
+      "message": "An apothecary's table of mortars and dried herbs.",
+      "prompt": "E · Use the alchemy table"
+    },
+    {
+      "id": "Forge",
+      "kind": "forge",
+      "sprite": "forge",
+      "x": 748,
+      "y": 504,
+      "message": "The forge glows with red coals.",
+      "prompt": "E · Use the forge"
+    }
+  ],
+  "harvest_nodes": [
+    {
+      "id": "village_moonleaf_south",
+      "item_id": "moonleaf_herb",
+      "quantity": 1,
+      "respawn_days": 3,
+      "x": 150,
+      "y": 552,
+      "sprite": "herb_patch",
+      "prompt": "E · Gather moonleaf"
+    },
+    {
+      "id": "village_moonleaf_east",
+      "item_id": "moonleaf_herb",
+      "quantity": 1,
+      "respawn_days": 3,
+      "x": 830,
+      "y": 552,
+      "sprite": "herb_patch",
+      "prompt": "E · Gather moonleaf"
+    }
   ]
 }

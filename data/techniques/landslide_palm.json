@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "id": "landslide_palm",
+  "name": "Landslide Palm",
+  "description": "A fused palm that lands like falling rock and shakes the foe's stance.",
+  "brush_name": "崩岳掌",
+  "qi_cost": 5,
+  "hp_cost": 0,
+  "power": 13,
+  "discipline": "unarmed",
+  "method_tags": [
+    "normal",
+    "unarmed"
+  ],
+  "weapon_requirements": [],
+  "accuracy": 100,
+  "speed": 0,
+  "status_effects": [
+    {
+      "status_id": "stagger",
+      "target": "enemy",
+      "duration": 2
+    }
+  ],
+  "mastery_scaling": {
+    "power_per_10_mastery": 2
+  },
+  "fusion_tags": [
+    "palm"
+  ],
+  "fusion_role": "result",
+  "learn_sources": [
+    "fusion:landslide_palm_fusion"
+  ],
+  "can_glean": false
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_apothecary",
+  "name": "Qinghe Apothecary",
+  "description": "Pills, herbs and manuals for the careful cultivator.",
+  "sell_rate_percent": 55,
+  "stock": [
+    {
+      "item_id": "healing_pill",
+      "price": 11,
+      "stock": 4
+    },
+    {
+      "item_id": "qi_pill",
+      "price": 15,
+      "stock": 3
+    },
+    {
+      "item_id": "antidote_pill",
+      "price": 12,
+      "stock": 3
+    },
+    {
+      "item_id": "moonleaf_herb",
+      "price": 4,
+      "stock": 4
+    },
+    {
+      "item_id": "venom_palm_manual",
+      "price": 18,
+      "stock": 1
+    },
+    {
+      "item_id": "ember_breath_manual",
+      "price": 40,
+      "stock": 1
+    },
+    {
+      "item_id": "origin_breath_manual",
+      "price": 60,
+      "stock": 1
+    }
+  ]
+}

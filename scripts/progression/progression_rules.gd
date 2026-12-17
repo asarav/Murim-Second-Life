@@ -6,11 +6,31 @@ const PRACTICE_INSIGHT_COST: int = 1
 const PRACTICE_MASTERY_GAIN: int = 5
 const TECHNIQUE_USE_MASTERY_GAIN: int = 10
 const MAX_TECHNIQUE_PROGRESS: int = 100
+## Only a successful instructor action passes time. These are easy to tune.
+const TRAINING_ACTION_TIME_DAYS := {
+	&"study": 1,
+	&"practice": 1,
+	&"focused_practice": 2,
+	&"breakthrough": 2,
+	&"learn_style": 1,
+}
+
+static func training_time_days(action_id: StringName) -> int:
+	return int(TRAINING_ACTION_TIME_DAYS.get(action_id, 0))
 
 static func study_technique(character: CharacterState, technique_id: StringName) -> Dictionary:
+	return add_technique_comprehension(character, technique_id, STUDY_COMPREHENSION_GAIN)
+
+static func add_technique_comprehension(
+	character: CharacterState,
+	technique_id: StringName,
+	amount: int
+) -> Dictionary:
 	var error_message := _validate_character_and_id(character, technique_id)
 	if not error_message.is_empty():
 		return _failure(error_message)
+	if amount <= 0:
+		return _failure("Comprehension gain must be a positive integer.")
 
 	var key := String(technique_id)
 	var progress: Dictionary = character.known_techniques.get(key, {
@@ -22,7 +42,7 @@ static func study_technique(character: CharacterState, technique_id: StringName)
 		return _failure("Technique comprehension is already at its limit.")
 	progress["comprehension"] = mini(
 		MAX_TECHNIQUE_PROGRESS,
-		progress["comprehension"] + STUDY_COMPREHENSION_GAIN
+		progress["comprehension"] + amount
 	)
 	character.known_techniques[key] = progress
 	return _success("Technique study improved comprehension.")
@@ -98,23 +118,36 @@ static func attempt_breakthrough(
 		return _failure("Character is not in the breakthrough's required starting realm.")
 
 	var prerequisites: Dictionary = definition["prerequisites"]
+	var technique_id := String(prerequisites["technique_id"])
+	var technique_name := technique_id.replace("_", " ").capitalize()
+	var required_mastery := int(prerequisites["minimum_technique_mastery"])
+	if not character.known_techniques.has(technique_id):
+		return _failure("%s has not been studied. Study it with Instructor Seo first." % technique_name)
+	var technique_progress: Dictionary = character.known_techniques[technique_id]
+	if not technique_progress["execution_unlocked"]:
+		return _failure("%s execution is locked. Study to %d comprehension, then Practice." % [
+			technique_name, STUDY_COMPREHENSION_GAIN,
+		])
+	if technique_progress["mastery"] < required_mastery:
+		return _failure("%s mastery is %d/%d. Use Insight Practice or battle use." % [
+			technique_name, int(technique_progress["mastery"]), required_mastery,
+		])
+
 	var required_attributes: Dictionary = prerequisites["minimum_attributes"]
 	for attribute_id in required_attributes:
 		if character.attributes[attribute_id] < required_attributes[attribute_id]:
-			return _failure("Minimum attribute requirements have not been met.")
-
-	var technique_id := String(prerequisites["technique_id"])
-	if not character.known_techniques.has(technique_id):
-		return _failure("The required technique has not been studied.")
-	var technique_progress: Dictionary = character.known_techniques[technique_id]
-	if not technique_progress["execution_unlocked"]:
-		return _failure("The required technique's execution is not unlocked.")
-	if technique_progress["mastery"] < prerequisites["minimum_technique_mastery"]:
-		return _failure("The required technique mastery has not been reached.")
+			var attribute_name := String(attribute_id).replace("_", " ").capitalize()
+			return _failure("%s is %d/%d. Train attributes before the breakthrough." % [
+				attribute_name,
+				int(character.attributes[attribute_id]),
+				int(required_attributes[attribute_id]),
+			])
 
 	var insight_cost: int = prerequisites["training_insight_cost"]
 	if character.training_insight < insight_cost:
-		return _failure("Not enough training insight for the breakthrough.")
+		return _failure("Training insight is %d/%d. Earn insight from battles and training." % [
+			character.training_insight, insight_cost,
+		])
 
 	character.training_insight -= insight_cost
 	character.realm_id = StringName(definition["to_realm_id"])

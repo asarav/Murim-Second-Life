@@ -52,6 +52,52 @@ def slash_frames(flip: bool = False) -> list[Canvas]:
     return frames
 
 
+def burst_frames() -> list[Canvas]:
+    """Impact flash: a white core with gold rays flying outward and dying."""
+    frames = []
+    for index in range(6):
+        c = Canvas(64, 64)
+        progress = index / 5
+        core = max(0, 7 - int(progress * 7))
+        if core > 0:
+            c.disc(32, 32, core, "lantern_high" if index < 2 else "lantern")
+            if index < 2:
+                c.disc(32, 32, max(0, core - 3), "white")
+        ray = 26 * (1.0 - progress) + 4
+        for spoke in range(8):
+            angle = math.radians(spoke * 45 + progress * 20)
+            length = int(ray if spoke % 2 == 0 else max(3, ray * 0.55))
+            for step in range(length):
+                px = int(round(32 + math.cos(angle) * (3 + step)))
+                py = int(round(32 + math.sin(angle) * (3 + step)))
+                if step < 2 and progress < 0.6:
+                    c.px(px, py, "white")
+                elif spoke % 2 == 0:
+                    c.px(px, py, "lantern_high")
+                else:
+                    c.px(px, py, "lantern")
+        frames.append(c)
+    return frames
+
+
+def ring_frames() -> list[Canvas]:
+    """Expanding shockwave ring, tinted by the caller for the hit type."""
+    frames = []
+    for index in range(6):
+        c = Canvas(64, 64)
+        progress = index / 5
+        radius = 7 + progress * 23
+        thickness = 1.4 if progress > 0.5 else 2.2
+        tone = "white" if progress < 0.4 else ("paper_low" if progress < 0.75 else "paper")
+        for y in range(64):
+            for x in range(64):
+                distance = math.sqrt((x - 32) ** 2 + (y - 32) ** 2)
+                if abs(distance - radius) <= thickness:
+                    c.px(x, y, tone, int(255 * (1.0 - progress * 0.55)))
+        frames.append(c)
+    return frames
+
+
 def dust_frames() -> list[Canvas]:
     frames = []
     for index in range(6):
@@ -165,14 +211,4 @@ def moon_pool() -> Canvas:
                 alpha = int(70 * (1 - distance))
                 if alpha:
                     c.image.putpixel((x, y), (179, 192, 203, alpha))
-    return c
-
-
-def dust_mote() -> Canvas:
-    return mote()
-
-
-def hit_flash() -> Canvas:
-    c = Canvas(16, 24)
-    c.rect(0, 0, 15, 23, "white")
     return c

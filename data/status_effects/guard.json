@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "guard",
+  "name": "Guard",
+  "description": "Halves the next incoming hit, then ends.",
+  "icon": "icons/status_guard.png",
+  "target": "self",
+  "duration": 1,
+  "stacking": "refresh",
+  "resist_tags": ["guard"],
+  "effects": {
+    "incoming_damage_percent": 50,
+    "ends_on_hit": true
+  }
+}

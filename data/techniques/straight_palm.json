@@ -1,8 +1,37 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "id": "straight_palm",
   "name": "Straight Palm",
-  "energy_cost": 3,
+  "description": "A direct open-palm strike that staggers the foe.",
+  "brush_name": "崩山掌",
+  "qi_cost": 3,
+  "hp_cost": 0,
   "power": 7,
-  "brush_name": "崩山掌"
+  "discipline": "unarmed",
+  "method_tags": [
+    "normal",
+    "unarmed"
+  ],
+  "weapon_requirements": [],
+  "accuracy": 100,
+  "speed": 0,
+  "status_effects": [
+    {
+      "status_id": "stagger",
+      "target": "enemy",
+      "duration": 2
+    }
+  ],
+  "mastery_scaling": {
+    "power_per_10_mastery": 1
+  },
+  "fusion_tags": [
+    "palm"
+  ],
+  "fusion_role": "component",
+  "learn_sources": [
+    "teacher:instructor_seo",
+    "item:straight_palm_manual"
+  ],
+  "can_glean": true
 }

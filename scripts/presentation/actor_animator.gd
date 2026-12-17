@@ -13,12 +13,13 @@ var _life_paused: bool = false
 var _life_playing: bool = false
 var _turning: bool = false
 var _settling: bool = false
+var _hurting: bool = false
 
 func configure(sprite_node: AnimatedSprite2D, idle_kind: String = "") -> void:
 	sprite = sprite_node
 	idle_action = idle_kind
 	_step_timer = Timer.new()
-	_step_timer.wait_time = 0.32
+	_step_timer.wait_time = 0.38
 	_step_timer.timeout.connect(_on_step)
 	add_child(_step_timer)
 	if idle_action != "":
@@ -32,14 +33,19 @@ func _ready() -> void:
 	if _life_timer != null and _life_timer.is_inside_tree() and not _life_paused:
 		_life_timer.start()
 
-func set_motion(direction: Vector2) -> void:
+func set_motion(direction: Vector2, running: bool = false) -> void:
 	if direction.length_squared() > 0.01:
+		if sprite != null:
+			sprite.speed_scale = 1.35 if running else 1.0
+		if _step_timer != null:
+			_step_timer.wait_time = 0.24 if running else 0.38
 		var next := facing_for(direction)
 		var turned := next != facing
 		facing = next
 		moving = true
 		_life_playing = false
 		_settling = false
+		_hurting = false
 		if turned and _play("turn_%s" % facing):
 			# Pivot onto the new facing, then fall through into the walk.
 			_turning = true
@@ -50,6 +56,8 @@ func set_motion(direction: Vector2) -> void:
 		return
 	if moving:
 		moving = false
+		if sprite != null:
+			sprite.speed_scale = 1.0
 		_step_timer.stop()
 		_turning = false
 		if _play("settle_%s" % facing):
@@ -79,6 +87,16 @@ static func facing_for(direction: Vector2) -> String:
 		return "right" if direction.x > 0.0 else "left"
 	return "down" if direction.y > 0.0 else "up"
 
+func hurt() -> void:
+	## One-shot drawn hurt frames, then back to the idle loop.
+	if sprite == null or _life_paused:
+		return
+	_life_playing = false
+	_turning = false
+	_settling = false
+	if _play("hurt_%s" % facing):
+		_hurting = true
+
 func set_life_paused(paused: bool) -> void:
 	_life_paused = paused
 	if _life_timer != null:
@@ -90,6 +108,7 @@ func set_life_paused(paused: bool) -> void:
 		_life_playing = false
 		_turning = false
 		_settling = false
+		_hurting = false
 		sprite.play("idle_%s" % facing)
 
 func _play(animation: String) -> bool:
@@ -104,7 +123,7 @@ func _on_step() -> void:
 	footstep.emit()
 
 func _on_life_beat() -> void:
-	if sprite == null or moving or _life_paused or _life_playing or _turning:
+	if sprite == null or moving or _life_paused or _life_playing or _turning or _hurting:
 		return
 	if idle_action == "scan":
 		facing = "left" if facing != "left" else "right"
@@ -129,6 +148,10 @@ func _on_animation_finished() -> void:
 	elif current.begins_with("settle_"):
 		_settling = false
 		if not moving and not _life_playing:
+			sprite.play("idle_%s" % facing)
+	elif current.begins_with("hurt_"):
+		_hurting = false
+		if not moving:
 			sprite.play("idle_%s" % facing)
 	elif current.begins_with("life_"):
 		_life_playing = false

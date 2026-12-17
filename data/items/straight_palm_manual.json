@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "id": "straight_palm_manual",
+  "name": "Straight Palm Manual",
+  "description": "A worn training copy of the Straight Palm form. Reading it adds 25 comprehension.",
+  "category": "skill_book",
+  "stackable": false,
+  "icon": "icons/item_skill_book.png",
+  "teaches": {
+    "technique_id": "straight_palm",
+    "comprehension": 25
+  }
+}

@@ -12,6 +12,7 @@ const CONDITION_KEYS: Array[String] = [
 	"min_silver",
 	"min_relationship",
 	"relationship_npc_id",
+	"legacy_journal",
 ]
 const QUEST_STATE_CONDITIONS: Array[String] = ["not_started", "active", "completed", "unsettled"]
 const EFFECT_KEYS: Array[String] = [
@@ -202,6 +203,9 @@ static func _validate_conditions(conditions: Variant) -> String:
 	if conditions.has("relationship_npc_id") \
 	and not _is_nonempty_string(conditions["relationship_npc_id"]):
 		return "relationship conditions need a stable NPC ID"
+	if conditions.has("legacy_journal") \
+	and not _is_nonempty_string(conditions["legacy_journal"]):
+		return "legacy journal conditions need a stable journal entry ID"
 	return ""
 
 static func _validate_effects(effects: Variant) -> String:
@@ -258,6 +262,12 @@ static func _conditions_met(conditions: Dictionary, context: Dictionary) -> bool
 			return false
 		var npc_id := StringName(conditions["relationship_npc_id"])
 		if timeline.relationship(npc_id) < int(conditions["min_relationship"]):
+			return false
+	if conditions.has("legacy_journal"):
+		var legacy: LegacyState = context.get("legacy")
+		if legacy == null:
+			return false
+		if not legacy.knows_journal(StringName(conditions["legacy_journal"])):
 			return false
 	return true
 

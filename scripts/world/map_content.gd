@@ -1,6 +1,7 @@
 class_name MapContent
 extends RefCounted
 
+const JsonRecord = preload("res://scripts/content/json_record.gd")
 const MAP_FOLDER := "res://data/world/"
 const TILE_SIZE := 16
 # Terrain classes are painted by the continuous ground plates; the retired
@@ -9,13 +10,8 @@ const TERRAIN_NAMES := ["empty", "grass", "dirt", "road", "stone", "yard", "wate
 
 static func load_map(map_id: StringName) -> Dictionary:
 	var path := "%s%s.json" % [MAP_FOLDER, map_id]
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		push_error("Map file is missing: %s" % path)
-		return {}
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	if not parsed is Dictionary:
-		push_error("Map file is not a JSON object: %s" % path)
+	var parsed := JsonRecord.load_object(path, String(map_id), "Map file")
+	if parsed.is_empty():
 		return {}
 	var problems := validate_definition(parsed)
 	if not problems.is_empty():
@@ -72,6 +68,14 @@ static func validate_definition(definition: Dictionary) -> Array[String]:
 			problems.append("npc entries need id, x and y")
 		elif not _inside(float(entry["x"]), float(entry["y"]), width, height):
 			problems.append("npc '%s' sits outside the map" % entry.get("id", "?"))
+	for entry in definition.get("enemies", []):
+		if not entry is Dictionary:
+			problems.append("enemy entry must be an object")
+			continue
+		if not entry.has("id") or not entry.has("x") or not entry.has("y"):
+			problems.append("enemy entries need id, x and y")
+		elif not _inside(float(entry["x"]), float(entry["y"]), width, height):
+			problems.append("enemy '%s' sits outside the map" % entry.get("id", "?"))
 	for entry in definition.get("props", []):
 		if not entry is Dictionary or not entry.has("kind"):
 			problems.append("prop entries need a kind")

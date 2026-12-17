@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "bleed",
+  "name": "Bleed",
+  "description": "Lose 1 HP at the start of each turn for two turns.",
+  "icon": "icons/status_bleed.png",
+  "target": "enemy",
+  "duration": 2,
+  "stacking": "refresh",
+  "resist_tags": [
+    "bleed"
+  ],
+  "effects": {
+    "turn_damage": 1
+  }
+}

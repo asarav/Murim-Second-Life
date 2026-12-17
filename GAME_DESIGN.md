@@ -4,7 +4,7 @@
 
 **Document status:** Foundational design specification\
 **Version:** 1.0\
-**Implementation:** Architecture, milestone order, and current progress live in [`TECHNICAL_DESIGN.md`](TECHNICAL_DESIGN.md) and [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md). This file stays the design source of truth. Do not treat those documents as permission to change mechanics described here.\
+**Implementation:** Architecture, milestone order, and current progress live in [`TECHNICAL_DESIGN.md`](TECHNICAL_DESIGN.md) and [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md). The detailed systems model for cultivation methods, skills, styles, meridians, inventory, learning, fusion, and regression retention is in [`docs/CULTIVATION_AND_COMBAT.md`](docs/CULTIVATION_AND_COMBAT.md). This file stays the design source of truth; do not treat the linked documents as permission to change mechanics described here.\
 **Genre:** Top-down 2D pixel-art open-world JRPG, presented through a tilted 3D stage\
 **Setting:** Chinese Jianghu (Murim-inspired) martial world; old China, hanfu and grey-tile roofs\
 **Primary engine:** Godot 4\
@@ -185,7 +185,12 @@ Traditional turn-based JRPG combat. This is not tactical grid combat.
     other combat conditions.
 -   Commands such as attack, martial art, defend, item, and special
     action.
--   Internal energy is spent on advanced techniques.
+-   Qi (the internal-energy resource) is spent on advanced techniques.
+    A technique cost can be Qi, health, or both; origin-qi skills cost
+    both, and demonic methods may trade health or risk.
+-   Basic attacks use the character's one active style (external art).
+-   Techniques can apply authored status effects, and a skilled fighter
+    can glean an enemy technique once per encounter.
 -   Enemy groups have roles and distinct abilities.
 -   Bosses use signature techniques, phases, and special rules.
 -   Techniques should be visually distinct and increasingly spectacular
@@ -652,13 +657,22 @@ These techniques should also affect world exploration where appropriate.
 
 ### Internal-energy cultivation
 
-Gameplay: - Increase internal-energy capacity and control. - Improve
-technique efficiency. - Reinforce physical attributes. - Unlock advanced
+Qi is the internal-energy resource. A character can learn cultivation
+methods from teachers, manuals, and elixirs; methods are not permanent
+classes. Known methods are knowledge, one active method shapes current
+training and compatible skills, and changing it later costs time or
+materials. The three initial families are `normal`, `demonic`, and
+`origin_qi`.
+
+Gameplay: - Increase Qi capacity and control. - Improve technique
+efficiency. - Reinforce physical attributes. - Unlock advanced
 techniques. - Support breakthroughs and resistance to internal
-disruption.
+disruption. - Open meridians that raise Qi capacity and gate realm
+breakthroughs.
 
 Cultivation should involve choices and prerequisites, not merely holding
-a button to accumulate experience.
+a button to accumulate experience. Detailed method, meridian, training,
+and status rules are in [`docs/CULTIVATION_AND_COMBAT.md`](docs/CULTIVATION_AND_COMBAT.md).
 
 ### Defensive and body arts
 
@@ -675,24 +689,23 @@ sect-specific formations.
 
 Each technique should define, where relevant:
 
--   Unique ID.
--   Name and description.
--   Discipline and weapon requirements.
--   Source or lineage.
--   Prerequisites.
--   Internal-energy cost.
--   Damage or effect model.
--   Target rules.
--   Status effects.
--   Mastery thresholds.
--   Upgrade effects.
--   Animation and audio references.
--   Compatibility or synergy tags.
+-   Unique ID, name, description, and schema version.
+-   Method tags, discipline, weapon requirements, source or lineage, and
+    prerequisites.
+-   Qi cost and health cost; either can be zero, and origin-qi skills
+    can use both.
+-   Accuracy and speed modifiers.
+-   Damage or effect model, target rules, and status effects.
+-   Mastery thresholds and mastery scaling.
+-   Fusion tags and fusion role for authored recipes.
+-   Learn sources (teacher, book, event, glean) and whether the technique
+    can be gleaned.
+-   Upgrade effects, animation and audio references, and compatibility or
+    synergy tags.
 -   Whether comprehension can survive regression.
 -   Whether execution requires a minimum realm or attribute.
 
-A character's **comprehension**, **mastery**, and **ability to execute**
-a technique are distinct concepts.
+A character's **comprehension**, **mastery**, and **ability to execute** a technique are distinct concepts. The concrete record fields, Qi/health cost rules, learning and fusion rules, and phased rollout are specified in [`docs/CULTIVATION_AND_COMBAT.md`](docs/CULTIVATION_AND_COMBAT.md).
 
 ------------------------------------------------------------------------
 
@@ -819,7 +832,12 @@ primary progression system.
 ## 8.1 Attributes
 
 Suggested attributes: - Strength. - Agility. - Constitution. - Internal
-Energy. - Comprehension. - Martial Insight. - Mental Fortitude.
+Energy (Qi capacity and control). - Comprehension. - Martial Insight. -
+Mental Fortitude.
+
+The Internal Energy attribute is the character's Qi capacity and
+control; the detailed Qi and technique rules live in
+[`docs/CULTIVATION_AND_COMBAT.md`](docs/CULTIVATION_AND_COMBAT.md).
 
 Keep the number of core attributes manageable. Derived statistics should
 be calculated rather than independently leveled wherever possible.
@@ -840,9 +858,11 @@ These are the game's own progression labels. Individual sects and
 regions may use additional terminology, but the underlying game system
 should remain consistent.
 
-A breakthrough may require: - Minimum attributes. - Internal-energy
-capacity and control. - Technique mastery. - A teacher, manual, or
-insight. - A specific trial or event. - Time, materials, or recovery.
+A breakthrough may require: - Minimum attributes. - Qi capacity and
+control. - Opened meridians. - Technique mastery. - A teacher, manual,
+or insight. - A specific trial or event. - Time, materials, or
+recovery. Opened meridians and Qi capacity belong to the body and do
+not survive regression.
 
 ## 8.3 Power fantasy
 
@@ -931,8 +951,8 @@ Maintain three categories of state.
 
 Survives across lives: - Previous-life records. - Memories and
 discoveries. - Historical knowledge. - Selected technique
-comprehension. - Permanent unlocks. - Certain legacy rewards. - Timeline
-history.
+comprehension, and later retained style and method knowledge. -
+Permanent unlocks. - Certain legacy rewards. - Timeline history.
 
 ### Current timeline state
 
@@ -943,9 +963,9 @@ state. - Current economy and market conditions.
 ### Current character state
 
 Belongs to the protagonist in the current life: - Body and attributes. -
-Current internal-energy capacity. - Current realm and execution
-ability. - Equipment and inventory. - Money. - Companions and current
-relationships.
+Current Qi capacity and opened meridians. - Current realm, known styles,
+active cultivation method, and execution ability. - Equipment and
+inventory. - Money. - Companions and current relationships.
 
 ## 10.3 Regression rules
 
@@ -962,14 +982,15 @@ timeline.
 
 ## 10.4 Knowledge versus power
 
-The protagonist may retain: - Knowledge of a manual. - Understanding of
-a technique. - Awareness of a hidden master. - Knowledge of future
-events. - Memories of a person's motivations.
+The protagonist may retain: - Knowledge of a manual. - Knowledge of
+cultivation methods and external styles. - Understanding of a technique.
+- Awareness of a hidden master. - Knowledge of future events. - Memories
+of a person's motivations.
 
 The protagonist may not automatically retain: - Their old physical
-attributes. - Their former internal-energy capacity. - Their former
-equipment. - Their previous money. - Their old faction rank or
-relationships.
+attributes. - Their former Qi capacity, opened meridians, and execution.
+- Their former equipment. - Their previous money. - Their old faction
+rank or relationships.
 
 A retained technique insight can reduce the effort required to relearn
 an art, but the body must still be capable of executing it.
@@ -1218,7 +1239,7 @@ second area.
 -   Party and enemy data.
 -   Turn order.
 -   Attack, defend, technique, and item commands.
--   Damage and internal-energy calculations.
+-   Damage and Qi (internal-energy) calculations.
 -   Victory and defeat.
 -   Basic battle UI.
 
@@ -1228,7 +1249,7 @@ rewards.
 ## Milestone 3 --- Martial progression (MVP)
 
 -   Attributes.
--   Internal energy.
+-   Qi (internal-energy) capacity and control.
 -   Martial realms.
 -   Technique learning and mastery.
 -   One breakthrough.
@@ -1260,6 +1281,15 @@ correctly in a save.
 
 **Exit criterion:** The player completes one life, regresses, retains
 knowledge, and encounters at least one changed event or NPC outcome.
+
+Between Milestone 5 and Milestone 6, implement the cultivation and
+inventory foundation: data schemas for methods, styles, meridians, items,
+status effects, and fusion recipes; character/save migrations;
+meditation/training, meridian opening, Qi growth, inventory UI, and
+learning effects; and battle integration for Qi/health costs, active
+styles, status effects, and gleaning.
+[`docs/CULTIVATION_AND_COMBAT.md`](docs/CULTIVATION_AND_COMBAT.md) owns
+this order.
 
 ## Milestone 6 --- First vertical slice (MVP)
 

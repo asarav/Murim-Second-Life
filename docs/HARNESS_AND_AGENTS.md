@@ -21,6 +21,8 @@ All copies must carry the same essential rules: honor `GAME_DESIGN.md`, work in 
 
 Agents must inspect the repository and current milestone before editing; make a small, testable change; add/update tests for behavior changes; run relevant tests and the full project check; and report files changed and real check results. Agents must not invent locked design decisions or mark work done based only on static scaffolding.
 
+For sprite, animation, or battle-art work, use the `sprite-art-reviewer` agent and the `sprite-art-continuity` skill. They require generator-side facing declarations, a regenerated contact-sheet and running-view review, and `tests/test_facing.py` before the work is complete.
+
 ## Adding an agent or skill
 
 Add a narrowly scoped source file with explicit responsibilities, inputs, and completion checks. Avoid duplicating project-wide instructions in specialist prompts. Regenerate all supported copies, run the check-only drift test, and review the generated diff before completion.

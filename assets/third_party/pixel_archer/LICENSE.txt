@@ -1,0 +1,23 @@
+Chinese Icons
+Author: Pixel Archer
+Licence: Creative Commons Zero 1.0 (CC0 1.0)
+
+Source page: https://opengameart.org/content/chinese-icons
+Download: https://opengameart.org/sites/default/files/chinese_icons.png
+SHA-256 of the downloaded sheet:
+9b4aad71fabd4f778c3c76a384bc32131724fbc5b64002cb1572bb9a2f387b6a
+
+The page lists the pack as CC0: "You can use it however you like. You don't
+need to give me credit, but I'd appreciate it if you did." The sheet is 48x48,
+holding nine 16x16 icons in a 3x3 grid.
+
+Selected cells for the palette-snapped, ink-outlined placeholder icons in
+assets/icons/:
+- symbol_coin     = column 0, row 0
+- symbol_gem      = column 1, row 0
+- symbol_sycee    = column 0, row 1
+- symbol_blossom  = column 1, row 1
+- symbol_yin_yang = column 1, row 2
+- symbol_scroll   = column 2, row 2
+
+Retrieved: 2026-12-15.

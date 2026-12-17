@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "innkeeper",
+  "speaker": "Innkeeper",
+  "start": [
+    {
+      "node": "welcome"
+    }
+  ],
+  "nodes": {
+    "welcome": {
+      "text": "Welcome. The road is quiet tonight. A bed and a hot meal are ready if you need them.",
+      "options": [
+        {
+          "id": "ask_road",
+          "text": "What have you heard about the road?",
+          "next": "road"
+        },
+        {
+          "id": "leave",
+          "text": "I will rest later."
+        }
+      ]
+    },
+    "road": {
+      "text": "A bandit has been stopping travelers east of the village. Instructor Seo knows the road better than I do.",
+      "options": [
+        {
+          "id": "leave",
+          "text": "Thank you."
+        }
+      ]
+    }
+  }
+}

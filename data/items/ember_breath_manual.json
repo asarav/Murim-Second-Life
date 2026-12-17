@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "id": "ember_breath_manual",
+  "name": "Ember Breath Manual",
+  "description": "A scorched manual of forbidden breathing. Reading it teaches the Ember Breath Art.",
+  "category": "cultivation_book",
+  "stackable": false,
+  "icon": "icons/item_ember_breath_manual.png",
+  "teaches": {
+    "method_id": "ember_breath",
+    "comprehension": 100
+  }
+}

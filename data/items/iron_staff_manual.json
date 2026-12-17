@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "id": "iron_staff_manual",
+  "name": "Iron Staff Manual",
+  "description": "A training manual of the Iron Staff Form. Reading it teaches the style.",
+  "category": "external_arts_book",
+  "stackable": false,
+  "icon": "icons/item_iron_staff_manual.png",
+  "teaches": {
+    "style_id": "iron_staff_form",
+    "comprehension": 100
+  }
+}

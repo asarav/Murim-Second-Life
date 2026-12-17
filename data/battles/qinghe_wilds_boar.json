@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_wilds_boar",
+  "player_id": "young_disciple",
+  "enemy_id": "wild_boar",
+  "technique_id": "straight_palm",
+  "item_id": "healing_pill",
+  "reward": {
+    "silver": 10,
+    "training_insight": 12
+  }
+}

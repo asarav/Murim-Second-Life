@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "id": "antidote_pill",
+  "name": "Antidote Pill",
+  "description": "A sharp green pill that clears poison in battle.",
+  "category": "potion",
+  "stackable": true,
+  "icon": "icons/item_antidote.png",
+  "effect": {
+    "kind": "cure_poison",
+    "amount": 1,
+    "contexts": [
+      "battle"
+    ]
+  }
+}

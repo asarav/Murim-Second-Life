@@ -79,6 +79,50 @@
       "palette_version": 4
     },
     {
+      "path": "audio/theme_battle.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/theme_inn.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/theme_village.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
+      "path": "audio/theme_wilds.wav",
+      "kind": "audio",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "audio.py",
+      "source": "generated",
+      "licence": "project-owned",
+      "palette_version": 4
+    },
+    {
       "path": "audio/whoosh.wav",
       "kind": "audio",
       "width": 0,
@@ -114,7 +158,35 @@
       "generator": "ground.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "note": "continuous roadside field built from AI-drawn grass, earth, yard and stone tiles",
+      "provenance": {
+        "source": "assets/reference/scenery_ground.png",
+        "sha256": "fb5ecfa081e4bad58f49539d96f21a4a1a0a6ee94e26d3ce1f2a9bb439c6120b",
+        "references": [
+          {
+            "source": "assets/reference/scenery_ground.png",
+            "sha256": "fb5ecfa081e4bad58f49539d96f21a4a1a0a6ee94e26d3ce1f2a9bb439c6120b"
+          },
+          {
+            "source": "assets/reference/scenery_dirt.png",
+            "sha256": "4f0b15f1350edbae4f23251af5fd7e0169ec5a770930c2be3bb30aa66eefa6df"
+          },
+          {
+            "source": "assets/reference/scenery_yard.png",
+            "sha256": "0b0f4c3d13693fa34e829406e0c07ed16be8d77e37d63b9cd20b9be73783244f"
+          },
+          {
+            "source": "assets/reference/scenery_stone.png",
+            "sha256": "38761e586309bcdd02e7c1233281b760b9a5caa392df662789ae67c8f532ad68"
+          }
+        ]
+      },
+      "pipeline": [
+        "scenery.py:scenery.frames/strips.slice_cells",
+        "ground.py:refs.tile",
+        "strips.slice_cells"
+      ]
     },
     {
       "path": "backdrops/clouds.png",
@@ -126,11 +198,13 @@
       "palette_version": 4,
       "source": "generated",
       "licence": "project-owned",
-      "note": "cloud drift frames cut from an AI strip",
+      "note": "cloud drift keyframes cut from an AI strip by refs and strips.slice_cells",
       "provenance": {
         "source": "assets/reference/scenery_clouds.png",
-        "sha256": "45e7bc39d8114cb5a8361867bd32dbeb19125042955f29a3d8a3d96d118dce1f"
-      }
+        "sha256": "2dca5dc06751e2faa199ee073723c3627def4bf8c03083e6528630b4bcc9660a"
+      },
+      "pipeline": "refs.key_flat_background -> strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_clouds.png"
     },
     {
       "path": "backdrops/foreground.png",
@@ -165,48 +239,20 @@
       }
     },
     {
-      "path": "backdrops/inn_ceiling.png",
+      "path": "backdrops/inn.png",
       "kind": "backdrop",
       "width": 640,
-      "height": 112,
+      "height": 368,
       "frames": 1,
-      "generator": "backdrops.py",
+      "generator": "scenery.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
-    },
-    {
-      "path": "backdrops/inn_floor.png",
-      "kind": "backdrop",
-      "width": 640,
-      "height": 144,
-      "frames": 1,
-      "generator": "backdrops.py",
-      "palette_version": 4,
-      "source": "generated",
-      "licence": "project-owned"
-    },
-    {
-      "path": "backdrops/inn_wall.png",
-      "kind": "backdrop",
-      "width": 640,
-      "height": 112,
-      "frames": 1,
-      "generator": "backdrops.py",
-      "palette_version": 4,
-      "source": "generated",
-      "licence": "project-owned"
-    },
-    {
-      "path": "backdrops/inn_wash.png",
-      "kind": "backdrop",
-      "width": 640,
-      "height": 360,
-      "frames": 1,
-      "generator": "backdrops.py",
-      "palette_version": 4,
-      "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "note": "full inn interior cut from one AI plate",
+      "provenance": {
+        "source": "assets/reference/scenery_inn.png",
+        "sha256": "362c5247f9b531518ce1904de0ea2c41ea29f602e1e6935657b64806207e013a"
+      }
     },
     {
       "path": "backdrops/mist.png",
@@ -249,25 +295,192 @@
       "generator": "ground.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "note": "continuous village field built from AI-drawn grass, earth, yard and stone tiles",
+      "provenance": {
+        "source": "assets/reference/scenery_ground.png",
+        "sha256": "fb5ecfa081e4bad58f49539d96f21a4a1a0a6ee94e26d3ce1f2a9bb439c6120b",
+        "references": [
+          {
+            "source": "assets/reference/scenery_ground.png",
+            "sha256": "fb5ecfa081e4bad58f49539d96f21a4a1a0a6ee94e26d3ce1f2a9bb439c6120b"
+          },
+          {
+            "source": "assets/reference/scenery_dirt.png",
+            "sha256": "4f0b15f1350edbae4f23251af5fd7e0169ec5a770930c2be3bb30aa66eefa6df"
+          },
+          {
+            "source": "assets/reference/scenery_yard.png",
+            "sha256": "0b0f4c3d13693fa34e829406e0c07ed16be8d77e37d63b9cd20b9be73783244f"
+          },
+          {
+            "source": "assets/reference/scenery_stone.png",
+            "sha256": "38761e586309bcdd02e7c1233281b760b9a5caa392df662789ae67c8f532ad68"
+          }
+        ]
+      },
+      "pipeline": [
+        "scenery.py:scenery.frames/strips.slice_cells",
+        "ground.py:refs.tile",
+        "strips.slice_cells"
+      ]
     },
     {
-      "path": "characters/bandit.png",
+      "path": "backdrops/wilds_ground.png",
+      "kind": "backdrop",
+      "width": 1792,
+      "height": 1408,
+      "frames": 1,
+      "generator": "ground.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "wilds field built from AI-drawn grass tiles with a pond cut-out",
+      "provenance": {
+        "source": "assets/reference/scenery_ground.png",
+        "sha256": "fb5ecfa081e4bad58f49539d96f21a4a1a0a6ee94e26d3ce1f2a9bb439c6120b",
+        "references": [
+          {
+            "source": "assets/reference/scenery_ground.png",
+            "sha256": "fb5ecfa081e4bad58f49539d96f21a4a1a0a6ee94e26d3ce1f2a9bb439c6120b"
+          },
+          {
+            "source": "assets/reference/scenery_dirt.png",
+            "sha256": "4f0b15f1350edbae4f23251af5fd7e0169ec5a770930c2be3bb30aa66eefa6df"
+          },
+          {
+            "source": "assets/reference/scenery_yard.png",
+            "sha256": "0b0f4c3d13693fa34e829406e0c07ed16be8d77e37d63b9cd20b9be73783244f"
+          },
+          {
+            "source": "assets/reference/scenery_stone.png",
+            "sha256": "38761e586309bcdd02e7c1233281b760b9a5caa392df662789ae67c8f532ad68"
+          }
+        ]
+      },
+      "pipeline": [
+        "scenery.py:scenery.frames/strips.slice_cells",
+        "ground.py:refs.tile",
+        "strips.slice_cells"
+      ]
+    },
+    {
+      "path": "backdrops/wilds_sky.png",
+      "kind": "backdrop",
+      "width": 1280,
+      "height": 692,
+      "frames": 1,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "forest-edge wilds sky cut from an AI plate",
+      "provenance": {
+        "source": "assets/reference/scenery_wilds_sky.png",
+        "sha256": "b4ff26d8050aefd31838f75fa04a96db01d78f8de835eb7fcf8d2eaf12c2a80e"
+      }
+    },
+    {
+      "path": "characters/apothecary.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "facing": {
+        "side_sheet": "left",
+        "right_row": "mirror_of_left_row",
+        "action_keys": {}
+      }
+    },
+    {
+      "path": "characters/apothecary_arm.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
       "licence": "project-owned"
     },
     {
+      "path": "characters/apothecary_body.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/apothecary_head.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/apothecary_sleeve.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/apothecary_weapon.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/bandit.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "facing": {
+        "side_sheet": "left",
+        "right_row": "mirror_of_left_row",
+        "action_keys": {
+          "side": [
+            "left",
+            "left",
+            "right"
+          ],
+          "front": [],
+          "back": []
+        }
+      }
+    },
+    {
       "path": "characters/bandit_arm.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -276,20 +489,83 @@
     {
       "path": "characters/bandit_battle.png",
       "kind": "character",
-      "width": 768,
+      "width": 5120,
       "height": 192,
-      "frames": 6,
+      "frames": 40,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "continuity": {
+        "weapon": "dao",
+        "display_name": "Bandit's Dao",
+        "sheathed": [
+          "idle",
+          "victory"
+        ],
+        "drawn": [
+          "windup",
+          "strike",
+          "guard",
+          "hurt",
+          "defeat"
+        ]
+      },
+      "baseline": {
+        "basis": "field_side_chibi",
+        "sources": [
+          {
+            "source": "assets/reference/bandit_chibi_idle_side_1.png",
+            "sha256": "92a65f438e9ae80d82456df9c18e4706fd628beeb5494e9271ad51edf860d6d3"
+          },
+          {
+            "source": "assets/reference/bandit_chibi_idle_side_2.png",
+            "sha256": "97e1e04cfad7c28aa9e10f6e620970eafc84119d0e3a6765cbe51a94f168c612"
+          },
+          {
+            "source": "assets/reference/bandit_chibi_idle_side_3.png",
+            "sha256": "7ce2dfe8f4163fb5b3f26d0f4dafa438032ad6fbaf4297c1ebd95c91c8d2f146"
+          },
+          {
+            "source": "assets/reference/bandit_chibi_idle_side_4.png",
+            "sha256": "e90e07a5972c0110ebb1794ffe8840902583edf37c3103e5b0e4de548cae1051"
+          },
+          {
+            "source": "assets/reference/bandit_chibi_attack_1.png",
+            "sha256": "335521cf7b526bc3cf34c4b39da7e7b769a1b905afeca4e15d73b0e13513b674"
+          },
+          {
+            "source": "assets/reference/bandit_chibi_attack_2.png",
+            "sha256": "8995b0b7e4822f04a3821a0d0a535d34e078d4f305db1aaf6aa887002bf6e99f"
+          },
+          {
+            "source": "assets/reference/bandit_chibi_attack_3.png",
+            "sha256": "869f5334f74061566364532cc1e27414b5f381be7d9aa807c60ece08734ac4c8"
+          },
+          {
+            "source": "assets/reference/bandit_chibi_attack_4.png",
+            "sha256": "f9448d93e59384b8825996756fff6add83833557c5fb51cb332f29297331ae9a"
+          }
+        ]
+      },
+      "facing": {
+        "baseline": "left",
+        "attack_sources": [
+          "right",
+          "right",
+          "left",
+          "left"
+        ],
+        "normalized": "left",
+        "stage_mirror": false
+      }
     },
     {
       "path": "characters/bandit_body.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -298,9 +574,9 @@
     {
       "path": "characters/bandit_head.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -309,9 +585,9 @@
     {
       "path": "characters/bandit_sleeve.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -320,9 +596,9 @@
     {
       "path": "characters/bandit_weapon.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -331,20 +607,32 @@
     {
       "path": "characters/innkeeper.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "facing": {
+        "side_sheet": "left",
+        "right_row": "mirror_of_left_row",
+        "action_keys": {
+          "side": [],
+          "front": [
+            "front",
+            "front"
+          ],
+          "back": []
+        }
+      }
     },
     {
       "path": "characters/innkeeper_arm.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -353,9 +641,9 @@
     {
       "path": "characters/innkeeper_body.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -364,9 +652,9 @@
     {
       "path": "characters/innkeeper_head.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -375,9 +663,9 @@
     {
       "path": "characters/innkeeper_sleeve.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -386,9 +674,80 @@
     {
       "path": "characters/innkeeper_weapon.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/merchant.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "facing": {
+        "side_sheet": "left",
+        "right_row": "mirror_of_left_row",
+        "action_keys": {}
+      }
+    },
+    {
+      "path": "characters/merchant_arm.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/merchant_body.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/merchant_head.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/merchant_sleeve.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/merchant_weapon.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -397,20 +756,32 @@
     {
       "path": "characters/player.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "facing": {
+        "side_sheet": "left",
+        "right_row": "mirror_of_left_row",
+        "action_keys": {
+          "side": [],
+          "front": [
+            "front",
+            "front"
+          ],
+          "back": []
+        }
+      }
     },
     {
       "path": "characters/player_arm.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -419,20 +790,71 @@
     {
       "path": "characters/player_battle.png",
       "kind": "character",
-      "width": 768,
+      "width": 5120,
       "height": 192,
-      "frames": 6,
+      "frames": 40,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "continuity": {
+        "weapon": "jian",
+        "display_name": "Disciple's Jian",
+        "sheathed": [
+          "idle",
+          "victory"
+        ],
+        "drawn": [
+          "windup",
+          "strike",
+          "guard",
+          "hurt",
+          "defeat"
+        ]
+      },
+      "baseline": {
+        "basis": "field_side_chibi",
+        "sources": [
+          {
+            "source": "assets/reference/player_chibi_idle_side_1.png",
+            "sha256": "f3ce95c66171fad0162fe6f61b436406c725481df70fa84dca592d9d2f79dc13"
+          },
+          {
+            "source": "assets/reference/player_chibi_idle_side_2.png",
+            "sha256": "d8b965d7fdda668ae5263ea5b8b9a36e437bd644471ddfacc52682d86250515c"
+          },
+          {
+            "source": "assets/reference/player_chibi_idle_side_3.png",
+            "sha256": "fcd64c2dfb0a88dce872a5a41243bf536a79e2bf17466b42a489d9d7e3219bd3"
+          },
+          {
+            "source": "assets/reference/player_chibi_idle_side_4.png",
+            "sha256": "e86d18a464bec8bc849fd4804f280cb4f05d7cb21aac93c9cf27492403726810"
+          },
+          {
+            "source": "assets/reference/player_attack_strip.jpg",
+            "sha256": "a796b6014be8f5ce5f8042b5b089559a58dd88b08bc4bbe343029b40d8712a6a"
+          }
+        ]
+      },
+      "facing": {
+        "baseline": "left",
+        "attack_sources": [
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "normalized": "left",
+        "stage_mirror": true
+      }
     },
     {
       "path": "characters/player_body.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -441,9 +863,9 @@
     {
       "path": "characters/player_head.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -452,9 +874,9 @@
     {
       "path": "characters/player_sleeve.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -463,9 +885,9 @@
     {
       "path": "characters/player_weapon.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -474,20 +896,33 @@
     {
       "path": "characters/seo.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "facing": {
+        "side_sheet": "left",
+        "right_row": "mirror_of_left_row",
+        "action_keys": {
+          "side": [
+            "left",
+            "left",
+            "right"
+          ],
+          "front": [],
+          "back": []
+        }
+      }
     },
     {
       "path": "characters/seo_arm.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -496,9 +931,9 @@
     {
       "path": "characters/seo_body.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -507,9 +942,9 @@
     {
       "path": "characters/seo_head.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -518,9 +953,9 @@
     {
       "path": "characters/seo_sleeve.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -529,9 +964,9 @@
     {
       "path": "characters/seo_weapon.png",
       "kind": "character",
-      "width": 2816,
+      "width": 5120,
       "height": 768,
-      "frames": 88,
+      "frames": 160,
       "generator": "characters_hd.py",
       "palette_version": 4,
       "source": "generated",
@@ -547,6 +982,225 @@
       "palette_version": 4,
       "source": "generated",
       "licence": "project-owned"
+    },
+    {
+      "path": "characters/smith.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "facing": {
+        "side_sheet": "left",
+        "right_row": "mirror_of_left_row",
+        "action_keys": {}
+      }
+    },
+    {
+      "path": "characters/smith_arm.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/smith_body.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/smith_head.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/smith_sleeve.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/smith_weapon.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 768,
+      "frames": 160,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "characters/wild_boar_battle.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 192,
+      "frames": 40,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "continuity": {
+        "weapon": "tusks",
+        "display_name": "Bristleback Tusks",
+        "sheathed": [
+          "idle",
+          "victory"
+        ],
+        "drawn": [
+          "windup",
+          "strike",
+          "guard",
+          "hurt",
+          "defeat"
+        ]
+      },
+      "baseline": {
+        "basis": "field_side_chibi",
+        "sources": [
+          {
+            "source": "assets/reference/wild_boar_chibi_idle_side_1.png",
+            "sha256": "41521d59c85f7ce952bdfe36cda021d27e122a7a92c37a2312f632fffb5e2bcc"
+          },
+          {
+            "source": "assets/reference/wild_boar_chibi_idle_side_2.png",
+            "sha256": "e9188800aebb8bceb4f166fbe5754d39e82b33daf2f562ef2b8337cd4e4b8a20"
+          },
+          {
+            "source": "assets/reference/wild_boar_chibi_idle_side_3.png",
+            "sha256": "3fb72b131930055d7be505f1239fcd83bed5748c36eb63068dd9ce8e52a7d276"
+          },
+          {
+            "source": "assets/reference/wild_boar_chibi_idle_side_4.png",
+            "sha256": "4c6604426b5874d05fa90329361a92454d4f848ac036820f95f128afe62d76a7"
+          },
+          {
+            "source": "assets/reference/wild_boar_chibi_attack_1.png",
+            "sha256": "266f8f34ebfbbbafa5a9f7b9d4f0370177d743a95fd47184d106a9115bd5d6da"
+          },
+          {
+            "source": "assets/reference/wild_boar_chibi_attack_2.png",
+            "sha256": "a8df69d9c10ad79f554cf4fbf1c4cefdc39b1404622ba3a528433372df6cafdf"
+          },
+          {
+            "source": "assets/reference/wild_boar_chibi_attack_3.png",
+            "sha256": "b8fd8c4372840b8d95279cdf7c37e2e8d9f5fa8e8b804c87fbc12634ef068a98"
+          },
+          {
+            "source": "assets/reference/wild_boar_chibi_attack_4.png",
+            "sha256": "79d36e31c60e2661df6c2954e11af4c819c9a2cfc76f373a7da52f9bec9ac741"
+          }
+        ]
+      },
+      "facing": {
+        "baseline": "left",
+        "attack_sources": [
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "normalized": "left",
+        "stage_mirror": false
+      }
+    },
+    {
+      "path": "characters/wild_serpent_battle.png",
+      "kind": "character",
+      "width": 5120,
+      "height": 192,
+      "frames": 40,
+      "generator": "characters_hd.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "continuity": {
+        "weapon": "fangs",
+        "display_name": "Venom Fangs",
+        "sheathed": [
+          "idle",
+          "victory"
+        ],
+        "drawn": [
+          "windup",
+          "strike",
+          "guard",
+          "hurt",
+          "defeat"
+        ]
+      },
+      "baseline": {
+        "basis": "field_side_chibi",
+        "sources": [
+          {
+            "source": "assets/reference/wild_serpent_chibi_idle_side_1.png",
+            "sha256": "2553d155a2b9f219dabf82f68b305a6e83b4de4371b3a9b1dff5868333950f74"
+          },
+          {
+            "source": "assets/reference/wild_serpent_chibi_idle_side_2.png",
+            "sha256": "0a26fb0da86c9cb5d3e489d9071b62e8248de265b9ca2d9c14a8206ef9ca3865"
+          },
+          {
+            "source": "assets/reference/wild_serpent_chibi_idle_side_3.png",
+            "sha256": "ac6d4de52888738d9fbba2959ab62356443719698b03e333d953008d07acee15"
+          },
+          {
+            "source": "assets/reference/wild_serpent_chibi_idle_side_4.png",
+            "sha256": "d21e181b37cba55f9d48172ae54b3cce6b20c0b1d0b9720ec85114725bdaacf9"
+          },
+          {
+            "source": "assets/reference/wild_serpent_chibi_attack_1.png",
+            "sha256": "e9f442da609fb646ed04ca1c1764f0f91694cd90d27573b161d84bc8d7be2e47"
+          },
+          {
+            "source": "assets/reference/wild_serpent_chibi_attack_2.png",
+            "sha256": "be1ebe3e5c73eb18ce1665d2926048beb1f04461f80492464af48d26541ec5ef"
+          },
+          {
+            "source": "assets/reference/wild_serpent_chibi_attack_3.png",
+            "sha256": "cc5cee914aa26383d59ef8690df58771f8b7af9d5f4d45b42c0ec88779c77f40"
+          },
+          {
+            "source": "assets/reference/wild_serpent_chibi_attack_4.png",
+            "sha256": "ad2f1a7c04342b5d2aa3592dc379bda2d4d36d20b601b34ba1be32380dd5d30d"
+          }
+        ]
+      },
+      "facing": {
+        "baseline": "left",
+        "attack_sources": [
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "normalized": "left",
+        "stage_mirror": false
+      }
     },
     {
       "path": "fonts/MaShanZheng-Subset.ttf",
@@ -613,6 +1267,17 @@
       "source": "vendored",
       "licence": "SIL Open Font License 1.1",
       "palette_version": 0
+    },
+    {
+      "path": "fx/burst.png",
+      "kind": "fx",
+      "width": 384,
+      "height": 64,
+      "frames": 6,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
     },
     {
       "path": "fx/dust.png",
@@ -714,6 +1379,17 @@
       "licence": "project-owned"
     },
     {
+      "path": "fx/ring.png",
+      "kind": "fx",
+      "width": 384,
+      "height": 64,
+      "frames": 6,
+      "generator": "fx.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
       "path": "fx/slash.png",
       "kind": "fx",
       "width": 288,
@@ -758,48 +1434,2095 @@
       "licence": "project-owned"
     },
     {
-      "path": "portraits/bandit.png",
-      "kind": "portrait",
-      "width": 96,
-      "height": 96,
+      "path": "icons/icon_method_demonic.png",
+      "kind": "icon",
+      "width": 24,
+      "height": 24,
       "frames": 1,
-      "generator": "backdrops.py",
+      "generator": "icons.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_method_demonic.png",
+        "sha256": "4762a5b9e14268d2b9993406a3c34394f209e8446aac743d01c4a679a59a2375"
+      },
+      "role": "icon_method_demonic"
+    },
+    {
+      "path": "icons/icon_method_normal.png",
+      "kind": "icon",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_method_normal.png",
+        "sha256": "8aeb2ccdde30d2b9387553076567b7ddaaef683d33fce35aea39d0ecaff95fda"
+      },
+      "role": "icon_method_normal"
+    },
+    {
+      "path": "icons/icon_method_origin.png",
+      "kind": "icon",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_method_origin.png",
+        "sha256": "fb6abfb9057a6cce01e1422dc91b69aa61f95fa265f0c60b8ecebf2c046806a5"
+      },
+      "role": "icon_method_origin"
+    },
+    {
+      "path": "icons/icon_style_fist.png",
+      "kind": "icon",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_style_fist.png",
+        "sha256": "bad087ec45fa6aa70d3b8303800f719fc373f2d73f5892ff8129d90d85c11b34"
+      },
+      "role": "icon_style_fist"
+    },
+    {
+      "path": "icons/icon_style_staff.png",
+      "kind": "icon",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_style_staff.png",
+        "sha256": "90ea1e638a09802747876fbf1c0e52e5335aea28741e0b639341726bb319ed50"
+      },
+      "role": "icon_style_staff"
+    },
+    {
+      "path": "icons/item_alchemy_herb.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for alchemy herb; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_herb.png",
+        "sha256": "847140e8ed47fc7ee3253b4023b1db98cb8e14398e2e274f5f646d94a4ba12aa"
+      },
+      "placeholder": true,
+      "role": "alchemy herb",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_alchemy_mortar.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for alchemy material or tool; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/arcanum_mortar_and_pestle.png",
+        "sha256": "7c14fda1f98bf77a77d78c49fff4eaeb97ca0227df7268f8beba264f826199cf"
+      },
+      "placeholder": true,
+      "role": "alchemy material or tool",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_alchemy_mushroom.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for alchemy mushroom; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_mushroom.png",
+        "sha256": "99c85343fad67f5b67cd0efe97d376c7969aa7151233a476bf84cf6759a4ce37"
+      },
+      "placeholder": true,
+      "role": "alchemy mushroom",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_alchemy_notes.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_alchemy_notes.png",
+        "sha256": "d6d61fe396d95db07b0b66d14ec4f5044784be04ca8719bbe46a493b02db9287"
+      },
+      "role": "item_alchemy_notes"
+    },
+    {
+      "path": "icons/item_alchemy_root.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for alchemy root; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/arcanum_mandrake_root.png",
+        "sha256": "3191352070a24c2d0a2298e0782c0f418831ed72da5cc4bc40f18369aa1d3257"
+      },
+      "placeholder": true,
+      "role": "alchemy root",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_antidote.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_antidote.png",
+        "sha256": "9b78dd5ba20f6c87f32649635003c154d86f2af175de77904979068d16cff4a5"
+      },
+      "role": "item_antidote"
+    },
+    {
+      "path": "icons/item_building_ingot.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for building material ingot; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_iron_ingot.png",
+        "sha256": "cc1a5b10fb064871a3d94d43af4691c000a1a54df323b27924bc4b8d72d5637d"
+      },
+      "placeholder": true,
+      "role": "building material ingot",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_building_log.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for building material log; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_log.png",
+        "sha256": "a7f270f29f05a39c15fff4c13a2338fbe5747f6911e94049bf480c97db941850"
+      },
+      "placeholder": true,
+      "role": "building material log",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_building_ore.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for building material ore; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_iron_ore.png",
+        "sha256": "5d44a8e8ea2603f1fb462ace89b646f0403b0086f4587e35505f965767dc6414"
+      },
+      "placeholder": true,
+      "role": "building material ore",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_clothing_cloth.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for clothing cloth; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_cloth.png",
+        "sha256": "c6ca312d990d866b1f351167440f0f1ccee3b90cd7c7b9cb9d52a2ec3ddc8df2"
+      },
+      "placeholder": true,
+      "role": "clothing cloth",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_clothing_silk.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for clothing silk; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_silk.png",
+        "sha256": "242619f2af5ad9d0908815c68c41adb7f79d6014d03cb7527f2127ebb8b49d90"
+      },
+      "placeholder": true,
+      "role": "clothing silk",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_consumable_apple.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for consumable food; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_apple.png",
+        "sha256": "64931dd4a8d0fd35e8552f41197716e41ffb923f619b0589573b4fd881467af9"
+      },
+      "placeholder": true,
+      "role": "consumable food",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_consumable_bread.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for consumable food; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_bread.png",
+        "sha256": "1f700dc41ad793a464b8b7fd2c29a92c1782fce4c6789b149ac0adc9a317ad32"
+      },
+      "placeholder": true,
+      "role": "consumable food",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_cultivation_book.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for cultivation manual item; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/arcanum_grimoire_open.png",
+        "sha256": "5fae254b25f48785d53ef4bb94b62ce10576d6758d2ba348fdd92a74e13a4fbe"
+      },
+      "placeholder": true,
+      "role": "cultivation manual item",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_elixir.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for elixir item; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/arcanum_potion_full_1.png",
+        "sha256": "55647982258711c93c763129274e4e5b3bef9fabe7ad657398cdd18e91ffbb41"
+      },
+      "placeholder": true,
+      "role": "elixir item",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_ember_breath_manual.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_ember_breath_manual.png",
+        "sha256": "ade2e4a043fb56a791e418c5038967797eb69c7bd2654303dd68d5d54fd01d14"
+      },
+      "role": "item_ember_breath_manual"
+    },
+    {
+      "path": "icons/item_external_arts_book.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for external-arts book item; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/arcanum_scroll_bound_1.png",
+        "sha256": "e9b9383557931d59c472eb70adc2bcc12bbe7b33164f829e18ad794b31075ae8"
+      },
+      "placeholder": true,
+      "role": "external-arts book item",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_healing_pill.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_healing_pill.png",
+        "sha256": "a2f88ccbe5487487fbab7d323a8d117f5d7eb7a59ae8eb41f7fac9e40ffdae7e"
+      },
+      "role": "item_healing_pill"
+    },
+    {
+      "path": "icons/item_herb.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_herb.png",
+        "sha256": "a725d2fe7e04602d295bc3734f67085b1be3bed654780e69e529946cb1bb8907"
+      },
+      "role": "item_herb"
+    },
+    {
+      "path": "icons/item_iron_staff.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_iron_staff.png",
+        "sha256": "4c9a03ed5f2a711f7296e70a4f3b917bb570bfd315e6ca5ec8c041ae77add4e8"
+      },
+      "role": "item_iron_staff"
+    },
+    {
+      "path": "icons/item_iron_staff_manual.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_iron_staff_manual.png",
+        "sha256": "2dc642268a770afa27cb9e4f6130e8dbb95fbd50d53f54a7a864fded6ce021e6"
+      },
+      "role": "item_iron_staff_manual"
+    },
+    {
+      "path": "icons/item_ore.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_ore.png",
+        "sha256": "12fe4b6ed828bc6282b9d6a023b8d40ff660ea6391d3b0562fdc595de9d63f21"
+      },
+      "role": "item_ore"
+    },
+    {
+      "path": "icons/item_potion.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for potion item; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/arcanum_potion_bottle_2.png",
+        "sha256": "aada473490547d8efcfe141e2b5624327a55be59b88170ca8296034d7d7bd69a"
+      },
+      "placeholder": true,
+      "role": "potion item",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_qi_pill.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_qi_pill.png",
+        "sha256": "5c5f5d0e1fbfedb3826dbcbd4b5ea84f120684f2f70734fc8be7a1ffa50d148b"
+      },
+      "role": "item_qi_pill"
+    },
+    {
+      "path": "icons/item_quest_key.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for quest item key; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_gold_key.png",
+        "sha256": "7e162d38db0cd4582d70342187de5f53780618213647751ce121efe0ecf7417f"
+      },
+      "placeholder": true,
+      "role": "quest item key",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_quest_note.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for quest item note; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_parchment.png",
+        "sha256": "781682096d52bda730fc8aaa8f1ec16e4f720016878e875049a4ed30c289fdc9"
+      },
+      "placeholder": true,
+      "role": "quest item note",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_skill_book.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for skill book item; not final art",
+      "provenance": {
+        "source": "assets/third_party/idylwild/inventory_book.png",
+        "sha256": "285dbd71efa1d9d2be15ca3fd57c931a2062d1e62a14983ec5b55b1119db0206"
+      },
+      "placeholder": true,
+      "role": "skill book item",
+      "author": "Idylwild",
+      "source_url": "https://opengameart.org/content/idylwilds-inventory"
+    },
+    {
+      "path": "icons/item_venom_palm_manual.png",
+      "kind": "icon",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_item_venom_palm_manual.png",
+        "sha256": "f66c3bd6376056df69531d20ea18c6bac8b8e0a0545b5d2aedd0c63703951991"
+      },
+      "role": "item_venom_palm_manual"
+    },
+    {
+      "path": "icons/status_bleed.png",
+      "kind": "icon",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for bleed status effect; not final art",
+      "provenance": {
+        "source": "assets/third_party/chequered_ink/bleed.png",
+        "sha256": "985d65ea697fa279895d5300b144a2fc8ce474dce3483dec651dd3a5e3016fad"
+      },
+      "placeholder": true,
+      "role": "bleed status effect",
+      "author": "Daniel / Chequered Ink",
+      "source_url": "https://chequered.ink/16px-inventory-icons"
+    },
+    {
+      "path": "icons/status_guard.png",
+      "kind": "icon",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for guard status effect; not final art",
+      "provenance": {
+        "source": "assets/third_party/chequered_ink/guard.png",
+        "sha256": "98e790ccecf34854b2d80ed0221dcea78f6bb1cc402c727884043e4436cc5911"
+      },
+      "placeholder": true,
+      "role": "guard status effect",
+      "author": "Daniel / Chequered Ink",
+      "source_url": "https://chequered.ink/16px-inventory-icons"
+    },
+    {
+      "path": "icons/status_poison.png",
+      "kind": "icon",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for poison status effect; not final art",
+      "provenance": {
+        "source": "assets/third_party/chequered_ink/poison.png",
+        "sha256": "084f886c69aff50f22fe3a0ff9125c9770f820c0e874a0bc82b4e41a0c79ccb8"
+      },
+      "placeholder": true,
+      "role": "poison status effect",
+      "author": "Daniel / Chequered Ink",
+      "source_url": "https://chequered.ink/16px-inventory-icons"
+    },
+    {
+      "path": "icons/status_stagger.png",
+      "kind": "icon",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for stagger status effect; not final art",
+      "provenance": {
+        "source": "assets/third_party/chequered_ink/stagger.png",
+        "sha256": "7541d72008e4110a2ee7062c9f76cd225feea37b3e0b183097ed5347bc7f64d6"
+      },
+      "placeholder": true,
+      "role": "stagger status effect",
+      "author": "Daniel / Chequered Ink",
+      "source_url": "https://chequered.ink/16px-inventory-icons"
+    },
+    {
+      "path": "icons/symbol_alchemy.png",
+      "kind": "icon",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_symbol_alchemy.png",
+        "sha256": "c37c6721a2b172c9bfba9972fb9e3bf25c9be59e5fa1430bb68e18d82e57503b"
+      },
+      "role": "symbol_alchemy"
+    },
+    {
+      "path": "icons/symbol_blossom.png",
+      "kind": "icon",
+      "width": 18,
+      "height": 18,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for plum blossom symbol; not final art",
+      "provenance": {
+        "source": "assets/third_party/pixel_archer/chinese_icons.png",
+        "sha256": "9b4aad71fabd4f778c3c76a384bc32131724fbc5b64002cb1572bb9a2f387b6a"
+      },
+      "placeholder": true,
+      "role": "plum blossom symbol",
+      "author": "Pixel Archer",
+      "source_url": "https://opengameart.org/content/chinese-icons"
+    },
+    {
+      "path": "icons/symbol_coin.png",
+      "kind": "icon",
+      "width": 18,
+      "height": 18,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for cash coin symbol; not final art",
+      "provenance": {
+        "source": "assets/third_party/pixel_archer/chinese_icons.png",
+        "sha256": "9b4aad71fabd4f778c3c76a384bc32131724fbc5b64002cb1572bb9a2f387b6a"
+      },
+      "placeholder": true,
+      "role": "cash coin symbol",
+      "author": "Pixel Archer",
+      "source_url": "https://opengameart.org/content/chinese-icons"
+    },
+    {
+      "path": "icons/symbol_forge.png",
+      "kind": "icon",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_symbol_forge.png",
+        "sha256": "8e77323524766f44a8402e3e0a5a0b16ae1fccd6f77046e95e22eca6ae35e3e5"
+      },
+      "role": "symbol_forge"
+    },
+    {
+      "path": "icons/symbol_fusion.png",
+      "kind": "icon",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_symbol_fusion.png",
+        "sha256": "c5bc288d0085ff4e060ecb66f0d682cba6fbd6032f93761fa307a1853354437a"
+      },
+      "role": "symbol_fusion"
+    },
+    {
+      "path": "icons/symbol_gem.png",
+      "kind": "icon",
+      "width": 18,
+      "height": 18,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for gem symbol; not final art",
+      "provenance": {
+        "source": "assets/third_party/pixel_archer/chinese_icons.png",
+        "sha256": "9b4aad71fabd4f778c3c76a384bc32131724fbc5b64002cb1572bb9a2f387b6a"
+      },
+      "placeholder": true,
+      "role": "gem symbol",
+      "author": "Pixel Archer",
+      "source_url": "https://opengameart.org/content/chinese-icons"
+    },
+    {
+      "path": "icons/symbol_meridian.png",
+      "kind": "icon",
+      "width": 24,
+      "height": 24,
+      "frames": 1,
+      "generator": "icons.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "icon cut from an AI-drawn reference and palette snapped",
+      "provenance": {
+        "source": "assets/reference/icon_symbol_meridian.png",
+        "sha256": "4a80547f1af17f02922876a79dbd1b1c69b1490c3d3d16afed18a11e513cbb35"
+      },
+      "role": "symbol_meridian"
+    },
+    {
+      "path": "icons/symbol_scroll.png",
+      "kind": "icon",
+      "width": 18,
+      "height": 18,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for scroll symbol; not final art",
+      "provenance": {
+        "source": "assets/third_party/pixel_archer/chinese_icons.png",
+        "sha256": "9b4aad71fabd4f778c3c76a384bc32131724fbc5b64002cb1572bb9a2f387b6a"
+      },
+      "placeholder": true,
+      "role": "scroll symbol",
+      "author": "Pixel Archer",
+      "source_url": "https://opengameart.org/content/chinese-icons"
+    },
+    {
+      "path": "icons/symbol_sycee.png",
+      "kind": "icon",
+      "width": 18,
+      "height": 18,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for silver ingot symbol; not final art",
+      "provenance": {
+        "source": "assets/third_party/pixel_archer/chinese_icons.png",
+        "sha256": "9b4aad71fabd4f778c3c76a384bc32131724fbc5b64002cb1572bb9a2f387b6a"
+      },
+      "placeholder": true,
+      "role": "silver ingot symbol",
+      "author": "Pixel Archer",
+      "source_url": "https://opengameart.org/content/chinese-icons"
+    },
+    {
+      "path": "icons/symbol_yin_yang.png",
+      "kind": "icon",
+      "width": 18,
+      "height": 18,
+      "frames": 1,
+      "generator": "placeholders.py",
+      "palette_version": 4,
+      "source": "third_party",
+      "licence": "CC0 1.0",
+      "note": "CC0 placeholder for yin-yang symbol; not final art",
+      "provenance": {
+        "source": "assets/third_party/pixel_archer/chinese_icons.png",
+        "sha256": "9b4aad71fabd4f778c3c76a384bc32131724fbc5b64002cb1572bb9a2f387b6a"
+      },
+      "placeholder": true,
+      "role": "yin-yang symbol",
+      "author": "Pixel Archer",
+      "source_url": "https://opengameart.org/content/chinese-icons"
+    },
+    {
+      "path": "normals/backdrops/battle.png",
+      "kind": "normal",
+      "width": 640,
+      "height": 360,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from backdrops/battle.png"
+    },
+    {
+      "path": "normals/backdrops/battle_ground.png",
+      "kind": "normal",
+      "width": 1280,
+      "height": 360,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from backdrops/battle_ground.png"
+    },
+    {
+      "path": "normals/backdrops/village_ground.png",
+      "kind": "normal",
+      "width": 1792,
+      "height": 1312,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from backdrops/village_ground.png"
+    },
+    {
+      "path": "normals/backdrops/wilds_ground.png",
+      "kind": "normal",
+      "width": 1792,
+      "height": 1408,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from backdrops/wilds_ground.png"
+    },
+    {
+      "path": "normals/characters/apothecary.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/apothecary.png"
+    },
+    {
+      "path": "normals/characters/apothecary_arm.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/apothecary_arm.png"
+    },
+    {
+      "path": "normals/characters/apothecary_body.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/apothecary_body.png"
+    },
+    {
+      "path": "normals/characters/apothecary_head.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/apothecary_head.png"
+    },
+    {
+      "path": "normals/characters/apothecary_sleeve.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/apothecary_sleeve.png"
+    },
+    {
+      "path": "normals/characters/apothecary_weapon.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/apothecary_weapon.png"
+    },
+    {
+      "path": "normals/characters/bandit.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/bandit.png"
+    },
+    {
+      "path": "normals/characters/bandit_arm.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/bandit_arm.png"
+    },
+    {
+      "path": "normals/characters/bandit_battle.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 192,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/bandit_battle.png"
+    },
+    {
+      "path": "normals/characters/bandit_body.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/bandit_body.png"
+    },
+    {
+      "path": "normals/characters/bandit_head.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/bandit_head.png"
+    },
+    {
+      "path": "normals/characters/bandit_sleeve.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/bandit_sleeve.png"
+    },
+    {
+      "path": "normals/characters/bandit_weapon.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/bandit_weapon.png"
+    },
+    {
+      "path": "normals/characters/innkeeper.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/innkeeper.png"
+    },
+    {
+      "path": "normals/characters/innkeeper_arm.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/innkeeper_arm.png"
+    },
+    {
+      "path": "normals/characters/innkeeper_body.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/innkeeper_body.png"
+    },
+    {
+      "path": "normals/characters/innkeeper_head.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/innkeeper_head.png"
+    },
+    {
+      "path": "normals/characters/innkeeper_sleeve.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/innkeeper_sleeve.png"
+    },
+    {
+      "path": "normals/characters/innkeeper_weapon.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/innkeeper_weapon.png"
+    },
+    {
+      "path": "normals/characters/merchant.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/merchant.png"
+    },
+    {
+      "path": "normals/characters/merchant_arm.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/merchant_arm.png"
+    },
+    {
+      "path": "normals/characters/merchant_body.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/merchant_body.png"
+    },
+    {
+      "path": "normals/characters/merchant_head.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/merchant_head.png"
+    },
+    {
+      "path": "normals/characters/merchant_sleeve.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/merchant_sleeve.png"
+    },
+    {
+      "path": "normals/characters/merchant_weapon.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/merchant_weapon.png"
+    },
+    {
+      "path": "normals/characters/player.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/player.png"
+    },
+    {
+      "path": "normals/characters/player_arm.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/player_arm.png"
+    },
+    {
+      "path": "normals/characters/player_battle.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 192,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/player_battle.png"
+    },
+    {
+      "path": "normals/characters/player_body.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/player_body.png"
+    },
+    {
+      "path": "normals/characters/player_head.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/player_head.png"
+    },
+    {
+      "path": "normals/characters/player_sleeve.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/player_sleeve.png"
+    },
+    {
+      "path": "normals/characters/player_weapon.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/player_weapon.png"
+    },
+    {
+      "path": "normals/characters/seo.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/seo.png"
+    },
+    {
+      "path": "normals/characters/seo_arm.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/seo_arm.png"
+    },
+    {
+      "path": "normals/characters/seo_body.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/seo_body.png"
+    },
+    {
+      "path": "normals/characters/seo_head.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/seo_head.png"
+    },
+    {
+      "path": "normals/characters/seo_sleeve.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/seo_sleeve.png"
+    },
+    {
+      "path": "normals/characters/seo_weapon.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/seo_weapon.png"
+    },
+    {
+      "path": "normals/characters/smith.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/smith.png"
+    },
+    {
+      "path": "normals/characters/smith_arm.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/smith_arm.png"
+    },
+    {
+      "path": "normals/characters/smith_body.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/smith_body.png"
+    },
+    {
+      "path": "normals/characters/smith_head.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/smith_head.png"
+    },
+    {
+      "path": "normals/characters/smith_sleeve.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/smith_sleeve.png"
+    },
+    {
+      "path": "normals/characters/smith_weapon.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/smith_weapon.png"
+    },
+    {
+      "path": "normals/characters/wild_boar_battle.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 192,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/wild_boar_battle.png"
+    },
+    {
+      "path": "normals/characters/wild_serpent_battle.png",
+      "kind": "normal",
+      "width": 5120,
+      "height": 192,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from characters/wild_serpent_battle.png"
+    },
+    {
+      "path": "normals/props/alchemy_table.png",
+      "kind": "normal",
+      "width": 56,
+      "height": 52,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/alchemy_table.png"
+    },
+    {
+      "path": "normals/props/banner.png",
+      "kind": "normal",
+      "width": 44,
+      "height": 56,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/banner.png"
+    },
+    {
+      "path": "normals/props/barrel.png",
+      "kind": "normal",
+      "width": 42,
+      "height": 48,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/barrel.png"
+    },
+    {
+      "path": "normals/props/bench.png",
+      "kind": "normal",
+      "width": 56,
+      "height": 34,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/bench.png"
+    },
+    {
+      "path": "normals/props/bucket.png",
+      "kind": "normal",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/bucket.png"
+    },
+    {
+      "path": "normals/props/counter.png",
+      "kind": "normal",
+      "width": 160,
+      "height": 48,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/counter.png"
+    },
+    {
+      "path": "normals/props/crate.png",
+      "kind": "normal",
+      "width": 40,
+      "height": 40,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/crate.png"
+    },
+    {
+      "path": "normals/props/decal_flowers.png",
+      "kind": "normal",
+      "width": 64,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/decal_flowers.png"
+    },
+    {
+      "path": "normals/props/decal_petals.png",
+      "kind": "normal",
+      "width": 64,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/decal_petals.png"
+    },
+    {
+      "path": "normals/props/decal_stones.png",
+      "kind": "normal",
+      "width": 64,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/decal_stones.png"
+    },
+    {
+      "path": "normals/props/dummy.png",
+      "kind": "normal",
+      "width": 44,
+      "height": 62,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/dummy.png"
+    },
+    {
+      "path": "normals/props/firewood.png",
+      "kind": "normal",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/firewood.png"
+    },
+    {
+      "path": "normals/props/floor_rug.png",
+      "kind": "normal",
+      "width": 112,
+      "height": 48,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/floor_rug.png"
+    },
+    {
+      "path": "normals/props/flowers.png",
+      "kind": "normal",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/flowers.png"
+    },
+    {
+      "path": "normals/props/forge.png",
+      "kind": "normal",
+      "width": 68,
+      "height": 64,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/forge.png"
+    },
+    {
+      "path": "normals/props/hay.png",
+      "kind": "normal",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/hay.png"
+    },
+    {
+      "path": "normals/props/herb_patch.png",
+      "kind": "normal",
+      "width": 44,
+      "height": 36,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/herb_patch.png"
+    },
+    {
+      "path": "normals/props/house.png",
+      "kind": "normal",
+      "width": 192,
+      "height": 128,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/house.png"
+    },
+    {
+      "path": "normals/props/lantern_post.png",
+      "kind": "normal",
+      "width": 40,
+      "height": 58,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/lantern_post.png"
+    },
+    {
+      "path": "normals/props/lantern_post_2.png",
+      "kind": "normal",
+      "width": 40,
+      "height": 58,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/lantern_post_2.png"
+    },
+    {
+      "path": "normals/props/ore_rock.png",
+      "kind": "normal",
+      "width": 44,
+      "height": 36,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/ore_rock.png"
+    },
+    {
+      "path": "normals/props/pot.png",
+      "kind": "normal",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/pot.png"
+    },
+    {
+      "path": "normals/props/sack.png",
+      "kind": "normal",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/sack.png"
+    },
+    {
+      "path": "normals/props/scroll.png",
+      "kind": "normal",
+      "width": 32,
+      "height": 56,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/scroll.png"
+    },
+    {
+      "path": "normals/props/signpost.png",
+      "kind": "normal",
+      "width": 44,
+      "height": 54,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/signpost.png"
+    },
+    {
+      "path": "normals/props/signpost_2.png",
+      "kind": "normal",
+      "width": 44,
+      "height": 54,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/signpost_2.png"
+    },
+    {
+      "path": "normals/props/stall.png",
+      "kind": "normal",
+      "width": 64,
+      "height": 54,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/stall.png"
+    },
+    {
+      "path": "normals/props/stone_lantern.png",
+      "kind": "normal",
+      "width": 40,
+      "height": 54,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/stone_lantern.png"
+    },
+    {
+      "path": "normals/props/stool.png",
+      "kind": "normal",
+      "width": 36,
+      "height": 34,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/stool.png"
+    },
+    {
+      "path": "normals/props/table.png",
+      "kind": "normal",
+      "width": 52,
+      "height": 42,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/table.png"
+    },
+    {
+      "path": "normals/props/target.png",
+      "kind": "normal",
+      "width": 44,
+      "height": 54,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/target.png"
+    },
+    {
+      "path": "normals/props/well.png",
+      "kind": "normal",
+      "width": 56,
+      "height": 56,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from props/well.png"
+    },
+    {
+      "path": "normals/scenery/grass.png",
+      "kind": "normal",
+      "width": 384,
+      "height": 48,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from scenery/grass.png"
+    },
+    {
+      "path": "normals/scenery/grass_2.png",
+      "kind": "normal",
+      "width": 384,
+      "height": 48,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from scenery/grass_2.png"
+    },
+    {
+      "path": "normals/scenery/grass_3.png",
+      "kind": "normal",
+      "width": 384,
+      "height": 48,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from scenery/grass_3.png"
+    },
+    {
+      "path": "normals/scenery/tree.png",
+      "kind": "normal",
+      "width": 288,
+      "height": 128,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from scenery/tree.png"
+    },
+    {
+      "path": "normals/scenery/tree_2.png",
+      "kind": "normal",
+      "width": 288,
+      "height": 128,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from scenery/tree_2.png"
+    },
+    {
+      "path": "normals/scenery/tree_3.png",
+      "kind": "normal",
+      "width": 288,
+      "height": 128,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from scenery/tree_3.png"
+    },
+    {
+      "path": "normals/scenery/water.png",
+      "kind": "normal",
+      "width": 256,
+      "height": 32,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from scenery/water.png"
+    },
+    {
+      "path": "normals/scenery/wind.png",
+      "kind": "normal",
+      "width": 1536,
+      "height": 64,
+      "frames": 1,
+      "generator": "normals.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "normal map derived from scenery/wind.png"
+    },
+    {
+      "path": "portraits/apothecary.png",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "generator": "portraits.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "bust cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/portrait_apothecary.png",
+        "sha256": "5ebd2e2fafe8ac7ac24d954bcd4c524af5880b260e2d891ce01945f9344d183a"
+      }
+    },
+    {
+      "path": "portraits/bandit.png",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "generator": "portraits.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "bust cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/portrait_bandit.png",
+        "sha256": "0e3c2a6bd490b260aa4d707b6aa8f1df779c1e7229d735b68036535bafbcc233"
+      }
     },
     {
       "path": "portraits/innkeeper.png",
       "kind": "portrait",
-      "width": 96,
-      "height": 96,
+      "width": 128,
+      "height": 128,
       "frames": 1,
-      "generator": "backdrops.py",
+      "generator": "portraits.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "note": "bust cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/portrait_innkeeper.png",
+        "sha256": "23e820e2205409a504209f0f13a83e4a54dbb542be9081914933fe7635dd30ea"
+      }
+    },
+    {
+      "path": "portraits/merchant.png",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "generator": "portraits.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "bust cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/portrait_merchant.png",
+        "sha256": "0fa4643a47471484d4aa042a4be9737ac329ab8de9a27b874ee1b0e543ac6c3a"
+      }
     },
     {
       "path": "portraits/player.png",
       "kind": "portrait",
-      "width": 96,
-      "height": 96,
+      "width": 128,
+      "height": 128,
       "frames": 1,
-      "generator": "backdrops.py",
+      "generator": "portraits.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "note": "bust cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/portrait_player.png",
+        "sha256": "6746af1df7180a8289faaecc60f23ecb0ffdf3226227511e78e78ac32b97f239"
+      }
     },
     {
       "path": "portraits/seo.png",
       "kind": "portrait",
-      "width": 96,
-      "height": 96,
+      "width": 128,
+      "height": 128,
       "frames": 1,
-      "generator": "backdrops.py",
+      "generator": "portraits.py",
       "palette_version": 4,
       "source": "generated",
-      "licence": "project-owned"
+      "licence": "project-owned",
+      "note": "bust cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/portrait_seo.png",
+        "sha256": "8765e89553452fb31327a529d505afab15b8c49a44f0f50d2584f2ef4c4dd3da"
+      }
+    },
+    {
+      "path": "portraits/smith.png",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "generator": "portraits.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "bust cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/portrait_smith.png",
+        "sha256": "662a50f3be54987d4bcca5650e27410e07aa38745b5e058e06362bcecdc2c4d9"
+      }
+    },
+    {
+      "path": "props/alchemy_table.png",
+      "kind": "prop",
+      "width": 56,
+      "height": 52,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_alchemy_table.png",
+        "sha256": "fee534db296902ae9455b55962e5686058164f659a458fb1fee2a06164cc65f5"
+      }
     },
     {
       "path": "props/banner.png",
@@ -1000,6 +3723,22 @@
       }
     },
     {
+      "path": "props/forge.png",
+      "kind": "prop",
+      "width": 68,
+      "height": 64,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_forge.png",
+        "sha256": "ac05384a149e45fa5a29d6376223b651b3abf8c0efe12ae9d3a68ead4d7b9afb"
+      }
+    },
+    {
       "path": "props/hay.png",
       "kind": "prop",
       "width": 32,
@@ -1013,6 +3752,22 @@
       "provenance": {
         "source": "assets/reference/prop_hay.png",
         "sha256": "44cc6fc8279a76f32e6e01a3925ec79c21d5bb0b3f48f54e39b22055cabd9cdf"
+      }
+    },
+    {
+      "path": "props/herb_patch.png",
+      "kind": "prop",
+      "width": 44,
+      "height": 36,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_herb_patch.png",
+        "sha256": "5b52f9e52ec4648916a6ceaf0eb80424843eaa812bd60b5f4324d3932339a59d"
       }
     },
     {
@@ -1045,6 +3800,38 @@
       "provenance": {
         "source": "assets/reference/prop_lantern_post.png",
         "sha256": "b559464712fb7568467d2e95298d3c4141a61afd0be6ab0da2906c2d76b9e3ec"
+      }
+    },
+    {
+      "path": "props/lantern_post_2.png",
+      "kind": "prop",
+      "width": 40,
+      "height": 58,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_lantern_post_2.png",
+        "sha256": "e0f18928dd1000f27e0047363d49609816a03353ddd70af11e98723114096c34"
+      }
+    },
+    {
+      "path": "props/ore_rock.png",
+      "kind": "prop",
+      "width": 44,
+      "height": 36,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_ore_rock.png",
+        "sha256": "72ffd36ad3abae2837f3b6dbe4c88f023dbe35c514bcd1f325399d8b52842fb3"
       }
     },
     {
@@ -1104,6 +3891,22 @@
       "provenance": {
         "source": "assets/reference/prop_signpost.png",
         "sha256": "8cbafe4df37f8f5e1cd8a71e5abed16823f267a40b0129acf8907bfe8551b5ed"
+      }
+    },
+    {
+      "path": "props/signpost_2.png",
+      "kind": "prop",
+      "width": 44,
+      "height": 54,
+      "frames": 1,
+      "generator": "props.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "prop cut from an AI reference",
+      "provenance": {
+        "source": "assets/reference/prop_signpost_2.png",
+        "sha256": "943c4c4795e564874e29ac86834177d34f3869a0f9e883abcd47060905c6d5b5"
       }
     },
     {
@@ -1212,27 +4015,67 @@
       "palette_version": 4,
       "source": "generated",
       "licence": "project-owned",
-      "note": "grass sway frames cut from an AI strip",
+      "note": "grass sway keyframes cut from an AI strip by strips.slice_cells",
       "provenance": {
         "source": "assets/reference/scenery_grass.png",
-        "sha256": "29e5b11ff028e3fe8983abec7f70195bdcec716e83f01a8416e551075773c832"
-      }
+        "sha256": "4121087c10948f4c850cbe5cd9a61f292d03f259302a6e3d018218fd7eee8d6c"
+      },
+      "pipeline": "strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_grass.png"
+    },
+    {
+      "path": "scenery/grass_2.png",
+      "kind": "scenery",
+      "width": 384,
+      "height": 48,
+      "frames": 4,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "reed grass sway keyframes cut from an AI strip by strips.slice_cells",
+      "provenance": {
+        "source": "assets/reference/scenery_grass_2.png",
+        "sha256": "6ca594e297afbca9a96a4121c3c43cf43f05c54d25a4f3ccf5d3e2e563aca506"
+      },
+      "pipeline": "strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_grass_2.png"
+    },
+    {
+      "path": "scenery/grass_3.png",
+      "kind": "scenery",
+      "width": 384,
+      "height": 48,
+      "frames": 4,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "flowering grass sway keyframes cut from an AI strip by strips.slice_cells",
+      "provenance": {
+        "source": "assets/reference/scenery_grass_3.png",
+        "sha256": "0dfe9c4bec9afb6d988e93bcbe3093fa06915a0519bc6afcbaf3b92d5b2c2cfb"
+      },
+      "pipeline": "strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_grass_3.png"
     },
     {
       "path": "scenery/ground.png",
       "kind": "scenery",
-      "width": 128,
-      "height": 128,
+      "width": 256,
+      "height": 256,
       "frames": 1,
       "generator": "scenery.py",
       "palette_version": 4,
       "source": "generated",
       "licence": "project-owned",
-      "note": "tileable grass ground tile cut from an AI strip",
+      "note": "tileable drawn grass ground tile cut by strips.slice_cells",
       "provenance": {
         "source": "assets/reference/scenery_ground.png",
-        "sha256": "e602161dc3df542b930c34a7a5524f3ef0acfff46fc15584b8c591a3a70d9677"
-      }
+        "sha256": "fb5ecfa081e4bad58f49539d96f21a4a1a0a6ee94e26d3ce1f2a9bb439c6120b"
+      },
+      "pipeline": "strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_ground.png"
     },
     {
       "path": "scenery/tree.png",
@@ -1244,11 +4087,49 @@
       "palette_version": 4,
       "source": "generated",
       "licence": "project-owned",
-      "note": "blossom tree sway frames cut from an AI strip",
+      "note": "blossom tree sway keyframes cut from an AI strip by strips.slice_cells",
       "provenance": {
         "source": "assets/reference/scenery_tree.png",
-        "sha256": "528c3079431da4dae750b3ca0ddd43312783d307d8f3aeb672489d182f9fcada"
-      }
+        "sha256": "bcdbefaed29fc4c10fdf7613886512b93d40a9a0d68b95c0080cf02384c6d287"
+      },
+      "pipeline": "strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_tree.png"
+    },
+    {
+      "path": "scenery/tree_2.png",
+      "kind": "scenery",
+      "width": 288,
+      "height": 128,
+      "frames": 3,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "pine tree sway keyframes cut from an AI strip by strips.slice_cells",
+      "provenance": {
+        "source": "assets/reference/scenery_tree_2.png",
+        "sha256": "5f027aa6bd3eacd915958d20ddc81f29dd04af7f692941a4121f8a55e13b65eb"
+      },
+      "pipeline": "strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_tree_2.png"
+    },
+    {
+      "path": "scenery/tree_3.png",
+      "kind": "scenery",
+      "width": 288,
+      "height": 128,
+      "frames": 3,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "ginkgo tree sway keyframes cut from an AI strip by strips.slice_cells",
+      "provenance": {
+        "source": "assets/reference/scenery_tree_3.png",
+        "sha256": "9cfd553a27bc5b8da642540a49a67981d54637264b49a49f70f598d143308cf5"
+      },
+      "pipeline": "strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_tree_3.png"
     },
     {
       "path": "scenery/water.png",
@@ -1260,11 +4141,1123 @@
       "palette_version": 4,
       "source": "generated",
       "licence": "project-owned",
-      "note": "water ripple frames cut from an AI strip",
+      "note": "water ripple keyframes cut from an AI strip by strips.slice_cells",
       "provenance": {
         "source": "assets/reference/scenery_water.png",
-        "sha256": "74f7747929181b2297a2a737a361446e3c1670a7f700727cfe5373c700b6dd57"
-      }
+        "sha256": "aa5f53af0a3be9b81694d202bb5d339afb26f59d01d27ca15719dc133fbebd61"
+      },
+      "pipeline": "strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_water.png"
+    },
+    {
+      "path": "scenery/wind.png",
+      "kind": "scenery",
+      "width": 1536,
+      "height": 64,
+      "frames": 12,
+      "generator": "scenery.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "wind gust keyframes cut from an AI strip by strips.slice_cells",
+      "provenance": {
+        "source": "assets/reference/scenery_wind.png",
+        "sha256": "8075b624c5bed406cdb53b9246261c23685df38e7a7cdc5dbe89f546834df150"
+      },
+      "pipeline": "strips.slice_cells",
+      "keyframe_source": "assets/reference/scenery_wind.png"
+    },
+    {
+      "path": "specular/backdrops/battle.png",
+      "kind": "specular",
+      "width": 640,
+      "height": 360,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from backdrops/battle.png"
+    },
+    {
+      "path": "specular/backdrops/battle_ground.png",
+      "kind": "specular",
+      "width": 1280,
+      "height": 360,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from backdrops/battle_ground.png"
+    },
+    {
+      "path": "specular/backdrops/village_ground.png",
+      "kind": "specular",
+      "width": 1792,
+      "height": 1312,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from backdrops/village_ground.png"
+    },
+    {
+      "path": "specular/backdrops/wilds_ground.png",
+      "kind": "specular",
+      "width": 1792,
+      "height": 1408,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from backdrops/wilds_ground.png"
+    },
+    {
+      "path": "specular/characters/apothecary.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/apothecary.png"
+    },
+    {
+      "path": "specular/characters/apothecary_arm.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/apothecary_arm.png"
+    },
+    {
+      "path": "specular/characters/apothecary_body.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/apothecary_body.png"
+    },
+    {
+      "path": "specular/characters/apothecary_head.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/apothecary_head.png"
+    },
+    {
+      "path": "specular/characters/apothecary_sleeve.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/apothecary_sleeve.png"
+    },
+    {
+      "path": "specular/characters/apothecary_weapon.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/apothecary_weapon.png"
+    },
+    {
+      "path": "specular/characters/bandit.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/bandit.png"
+    },
+    {
+      "path": "specular/characters/bandit_arm.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/bandit_arm.png"
+    },
+    {
+      "path": "specular/characters/bandit_battle.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 192,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/bandit_battle.png"
+    },
+    {
+      "path": "specular/characters/bandit_body.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/bandit_body.png"
+    },
+    {
+      "path": "specular/characters/bandit_head.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/bandit_head.png"
+    },
+    {
+      "path": "specular/characters/bandit_sleeve.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/bandit_sleeve.png"
+    },
+    {
+      "path": "specular/characters/bandit_weapon.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/bandit_weapon.png"
+    },
+    {
+      "path": "specular/characters/innkeeper.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/innkeeper.png"
+    },
+    {
+      "path": "specular/characters/innkeeper_arm.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/innkeeper_arm.png"
+    },
+    {
+      "path": "specular/characters/innkeeper_body.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/innkeeper_body.png"
+    },
+    {
+      "path": "specular/characters/innkeeper_head.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/innkeeper_head.png"
+    },
+    {
+      "path": "specular/characters/innkeeper_sleeve.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/innkeeper_sleeve.png"
+    },
+    {
+      "path": "specular/characters/innkeeper_weapon.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/innkeeper_weapon.png"
+    },
+    {
+      "path": "specular/characters/merchant.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/merchant.png"
+    },
+    {
+      "path": "specular/characters/merchant_arm.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/merchant_arm.png"
+    },
+    {
+      "path": "specular/characters/merchant_body.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/merchant_body.png"
+    },
+    {
+      "path": "specular/characters/merchant_head.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/merchant_head.png"
+    },
+    {
+      "path": "specular/characters/merchant_sleeve.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/merchant_sleeve.png"
+    },
+    {
+      "path": "specular/characters/merchant_weapon.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/merchant_weapon.png"
+    },
+    {
+      "path": "specular/characters/player.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/player.png"
+    },
+    {
+      "path": "specular/characters/player_arm.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/player_arm.png"
+    },
+    {
+      "path": "specular/characters/player_battle.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 192,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/player_battle.png"
+    },
+    {
+      "path": "specular/characters/player_body.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/player_body.png"
+    },
+    {
+      "path": "specular/characters/player_head.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/player_head.png"
+    },
+    {
+      "path": "specular/characters/player_sleeve.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/player_sleeve.png"
+    },
+    {
+      "path": "specular/characters/player_weapon.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/player_weapon.png"
+    },
+    {
+      "path": "specular/characters/seo.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/seo.png"
+    },
+    {
+      "path": "specular/characters/seo_arm.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/seo_arm.png"
+    },
+    {
+      "path": "specular/characters/seo_body.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/seo_body.png"
+    },
+    {
+      "path": "specular/characters/seo_head.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/seo_head.png"
+    },
+    {
+      "path": "specular/characters/seo_sleeve.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/seo_sleeve.png"
+    },
+    {
+      "path": "specular/characters/seo_weapon.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/seo_weapon.png"
+    },
+    {
+      "path": "specular/characters/smith.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/smith.png"
+    },
+    {
+      "path": "specular/characters/smith_arm.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/smith_arm.png"
+    },
+    {
+      "path": "specular/characters/smith_body.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/smith_body.png"
+    },
+    {
+      "path": "specular/characters/smith_head.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/smith_head.png"
+    },
+    {
+      "path": "specular/characters/smith_sleeve.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/smith_sleeve.png"
+    },
+    {
+      "path": "specular/characters/smith_weapon.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 768,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/smith_weapon.png"
+    },
+    {
+      "path": "specular/characters/wild_boar_battle.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 192,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/wild_boar_battle.png"
+    },
+    {
+      "path": "specular/characters/wild_serpent_battle.png",
+      "kind": "specular",
+      "width": 5120,
+      "height": 192,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from characters/wild_serpent_battle.png"
+    },
+    {
+      "path": "specular/profiles.json",
+      "kind": "index",
+      "width": 0,
+      "height": 0,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular shininess profiles derived from generated art"
+    },
+    {
+      "path": "specular/props/alchemy_table.png",
+      "kind": "specular",
+      "width": 56,
+      "height": 52,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/alchemy_table.png"
+    },
+    {
+      "path": "specular/props/banner.png",
+      "kind": "specular",
+      "width": 44,
+      "height": 56,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/banner.png"
+    },
+    {
+      "path": "specular/props/barrel.png",
+      "kind": "specular",
+      "width": 42,
+      "height": 48,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/barrel.png"
+    },
+    {
+      "path": "specular/props/bench.png",
+      "kind": "specular",
+      "width": 56,
+      "height": 34,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/bench.png"
+    },
+    {
+      "path": "specular/props/bucket.png",
+      "kind": "specular",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/bucket.png"
+    },
+    {
+      "path": "specular/props/counter.png",
+      "kind": "specular",
+      "width": 160,
+      "height": 48,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/counter.png"
+    },
+    {
+      "path": "specular/props/crate.png",
+      "kind": "specular",
+      "width": 40,
+      "height": 40,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/crate.png"
+    },
+    {
+      "path": "specular/props/decal_flowers.png",
+      "kind": "specular",
+      "width": 64,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/decal_flowers.png"
+    },
+    {
+      "path": "specular/props/decal_petals.png",
+      "kind": "specular",
+      "width": 64,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/decal_petals.png"
+    },
+    {
+      "path": "specular/props/decal_stones.png",
+      "kind": "specular",
+      "width": 64,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/decal_stones.png"
+    },
+    {
+      "path": "specular/props/dummy.png",
+      "kind": "specular",
+      "width": 44,
+      "height": 62,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/dummy.png"
+    },
+    {
+      "path": "specular/props/firewood.png",
+      "kind": "specular",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/firewood.png"
+    },
+    {
+      "path": "specular/props/floor_rug.png",
+      "kind": "specular",
+      "width": 112,
+      "height": 48,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/floor_rug.png"
+    },
+    {
+      "path": "specular/props/flowers.png",
+      "kind": "specular",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/flowers.png"
+    },
+    {
+      "path": "specular/props/forge.png",
+      "kind": "specular",
+      "width": 68,
+      "height": 64,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/forge.png"
+    },
+    {
+      "path": "specular/props/hay.png",
+      "kind": "specular",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/hay.png"
+    },
+    {
+      "path": "specular/props/herb_patch.png",
+      "kind": "specular",
+      "width": 44,
+      "height": 36,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/herb_patch.png"
+    },
+    {
+      "path": "specular/props/house.png",
+      "kind": "specular",
+      "width": 192,
+      "height": 128,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/house.png"
+    },
+    {
+      "path": "specular/props/lantern_post.png",
+      "kind": "specular",
+      "width": 40,
+      "height": 58,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/lantern_post.png"
+    },
+    {
+      "path": "specular/props/lantern_post_2.png",
+      "kind": "specular",
+      "width": 40,
+      "height": 58,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/lantern_post_2.png"
+    },
+    {
+      "path": "specular/props/ore_rock.png",
+      "kind": "specular",
+      "width": 44,
+      "height": 36,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/ore_rock.png"
+    },
+    {
+      "path": "specular/props/pot.png",
+      "kind": "specular",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/pot.png"
+    },
+    {
+      "path": "specular/props/sack.png",
+      "kind": "specular",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/sack.png"
+    },
+    {
+      "path": "specular/props/scroll.png",
+      "kind": "specular",
+      "width": 32,
+      "height": 56,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/scroll.png"
+    },
+    {
+      "path": "specular/props/signpost.png",
+      "kind": "specular",
+      "width": 44,
+      "height": 54,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/signpost.png"
+    },
+    {
+      "path": "specular/props/signpost_2.png",
+      "kind": "specular",
+      "width": 44,
+      "height": 54,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/signpost_2.png"
+    },
+    {
+      "path": "specular/props/stall.png",
+      "kind": "specular",
+      "width": 64,
+      "height": 54,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/stall.png"
+    },
+    {
+      "path": "specular/props/stone_lantern.png",
+      "kind": "specular",
+      "width": 40,
+      "height": 54,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/stone_lantern.png"
+    },
+    {
+      "path": "specular/props/stool.png",
+      "kind": "specular",
+      "width": 36,
+      "height": 34,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/stool.png"
+    },
+    {
+      "path": "specular/props/table.png",
+      "kind": "specular",
+      "width": 52,
+      "height": 42,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/table.png"
+    },
+    {
+      "path": "specular/props/target.png",
+      "kind": "specular",
+      "width": 44,
+      "height": 54,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/target.png"
+    },
+    {
+      "path": "specular/props/well.png",
+      "kind": "specular",
+      "width": 56,
+      "height": 56,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from props/well.png"
+    },
+    {
+      "path": "specular/scenery/grass.png",
+      "kind": "specular",
+      "width": 384,
+      "height": 48,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from scenery/grass.png"
+    },
+    {
+      "path": "specular/scenery/grass_2.png",
+      "kind": "specular",
+      "width": 384,
+      "height": 48,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from scenery/grass_2.png"
+    },
+    {
+      "path": "specular/scenery/grass_3.png",
+      "kind": "specular",
+      "width": 384,
+      "height": 48,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from scenery/grass_3.png"
+    },
+    {
+      "path": "specular/scenery/tree.png",
+      "kind": "specular",
+      "width": 288,
+      "height": 128,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from scenery/tree.png"
+    },
+    {
+      "path": "specular/scenery/tree_2.png",
+      "kind": "specular",
+      "width": 288,
+      "height": 128,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from scenery/tree_2.png"
+    },
+    {
+      "path": "specular/scenery/tree_3.png",
+      "kind": "specular",
+      "width": 288,
+      "height": 128,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from scenery/tree_3.png"
+    },
+    {
+      "path": "specular/scenery/water.png",
+      "kind": "specular",
+      "width": 256,
+      "height": 32,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from scenery/water.png"
+    },
+    {
+      "path": "specular/scenery/wind.png",
+      "kind": "specular",
+      "width": 1536,
+      "height": 64,
+      "frames": 1,
+      "generator": "materials.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned",
+      "note": "specular map derived from scenery/wind.png"
     },
     {
       "path": "ui/bar_energy.png",
@@ -1313,8 +5306,19 @@
     {
       "path": "ui/button_disabled.png",
       "kind": "ui",
-      "width": 24,
-      "height": 24,
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "generator": "ui.py",
+      "palette_version": 4,
+      "source": "generated",
+      "licence": "project-owned"
+    },
+    {
+      "path": "ui/button_focus.png",
+      "kind": "ui",
+      "width": 32,
+      "height": 32,
       "frames": 1,
       "generator": "ui.py",
       "palette_version": 4,
@@ -1324,8 +5328,8 @@
     {
       "path": "ui/button_hover.png",
       "kind": "ui",
-      "width": 24,
-      "height": 24,
+      "width": 32,
+      "height": 32,
       "frames": 1,
       "generator": "ui.py",
       "palette_version": 4,
@@ -1335,8 +5339,8 @@
     {
       "path": "ui/button_normal.png",
       "kind": "ui",
-      "width": 24,
-      "height": 24,
+      "width": 32,
+      "height": 32,
       "frames": 1,
       "generator": "ui.py",
       "palette_version": 4,
@@ -1346,8 +5350,8 @@
     {
       "path": "ui/button_pressed.png",
       "kind": "ui",
-      "width": 24,
-      "height": 24,
+      "width": 32,
+      "height": 32,
       "frames": 1,
       "generator": "ui.py",
       "palette_version": 4,
@@ -1355,10 +5359,10 @@
       "licence": "project-owned"
     },
     {
-      "path": "ui/damage_plate.png",
+      "path": "ui/console_panel.png",
       "kind": "ui",
-      "width": 40,
-      "height": 14,
+      "width": 24,
+      "height": 64,
       "frames": 1,
       "generator": "ui.py",
       "palette_version": 4,
@@ -1522,8 +5526,8 @@
     {
       "path": "ui/window.png",
       "kind": "ui",
-      "width": 48,
-      "height": 48,
+      "width": 64,
+      "height": 64,
       "frames": 1,
       "generator": "ui.py",
       "palette_version": 4,

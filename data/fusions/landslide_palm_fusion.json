@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "landslide_palm_fusion",
+  "name": "Landslide Palm Fusion",
+  "description": "Combine Straight Palm and Bandit Slash into the heavier Landslide Palm.",
+  "parent_technique_ids": [
+    "straight_palm",
+    "bandit_slash"
+  ],
+  "result_technique_id": "landslide_palm",
+  "silver_cost": 15,
+  "insight_cost": 1,
+  "time_days": 1,
+  "icon": "icons/symbol_fusion.png"
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "id": "iron_ore",
+  "name": "Iron Ore",
+  "description": "A chunk of raw iron ore. Used by alchemists and smiths.",
+  "category": "crafting_material",
+  "stackable": true,
+  "icon": "icons/item_ore.png"
+}

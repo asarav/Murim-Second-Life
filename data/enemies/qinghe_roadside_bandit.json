@@ -5,5 +5,15 @@
   "max_hp": 25,
   "attack": 6,
   "defense": 2,
-  "speed": 5
+  "speed": 5,
+  "attack_status_effects": [
+    {
+      "status_id": "bleed",
+      "target": "player",
+      "duration": 2
+    }
+  ],
+  "glean_technique_ids": [
+    "bandit_slash"
+  ]
 }

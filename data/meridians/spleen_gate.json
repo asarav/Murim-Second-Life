@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "spleen_gate",
+  "name": "Earth Granary Gate",
+  "description": "Fifth meridian. Deepens the body's reservoir of internal energy.",
+  "order": 5,
+  "qi_bonus": 4,
+  "insight_cost": 3,
+  "time_days": 1,
+  "realm_id": "second_rate",
+  "icon": "icons/symbol_meridian.png"
+}

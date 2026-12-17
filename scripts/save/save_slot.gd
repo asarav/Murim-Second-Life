@@ -1,7 +1,7 @@
 class_name SaveSlot
 extends RefCounted
 
-const SCHEMA_VERSION: int = 1
+const SCHEMA_VERSION: int = 4
 const SLOT_KEYS: Array[String] = [
 	"schema_version",
 	"current_character",
@@ -12,6 +12,7 @@ const SLOT_KEYS: Array[String] = [
 ]
 const CharacterStateModel = preload("res://scripts/character/character_state.gd")
 const TimelineStateModel = preload("res://scripts/timeline/timeline_state.gd")
+const LegacyStateModel = preload("res://scripts/legacy/legacy_state.gd")
 
 var current_character: Dictionary = {}
 var current_timeline: Dictionary = {}
@@ -33,7 +34,7 @@ static func from_record(record: Dictionary) -> SaveSlot:
 		push_error("Invalid save slot: %s" % error_message)
 		return null
 
-	var slot_record := _migrate_character_only_record(record)
+	var slot_record := _migrate_record(record)
 	var slot := SaveSlot.new()
 	slot.current_character = slot_record["current_character"].duplicate(true)
 	slot.current_timeline = slot_record["current_timeline"].duplicate(true)
@@ -43,13 +44,13 @@ static func from_record(record: Dictionary) -> SaveSlot:
 	return slot
 
 static func validate_record(record: Dictionary) -> String:
-	var candidate: Dictionary = record
 	if _is_character_only_record(record):
-		var character_error := CharacterStateModel.validate_save_record(record)
+		var migrated_character := CharacterStateModel.migrate_record(record)
+		var character_error := CharacterStateModel.validate_save_record(migrated_character)
 		if not character_error.is_empty():
 			return "legacy character record cannot be migrated: %s" % character_error
-		candidate = _migrate_character_only_record(record)
-	return _validate_slot_record(candidate)
+		return _validate_slot_record(_migrate_character_only_record(record))
+	return _validate_slot_record(_migrate_record(record))
 
 func to_save_record() -> Dictionary:
 	return {
@@ -78,17 +79,44 @@ static func _validate_slot_record(record: Dictionary) -> String:
 	var timeline_error := TimelineStateModel.validate_record(record["current_timeline"])
 	if not timeline_error.is_empty():
 		return "current_timeline is invalid: %s" % timeline_error
+	var legacy_error := LegacyStateModel.validate_record(record["persistent_legacy"])
+	if not legacy_error.is_empty():
+		return "persistent_legacy is invalid: %s" % legacy_error
 	return ""
 
 static func _is_character_only_record(record: Dictionary) -> bool:
 	return record.has("id") and record.has("attributes") and not record.has("current_character")
+
+static func _migrate_record(record: Dictionary) -> Dictionary:
+	if _is_character_only_record(record):
+		return _migrate_character_only_record(record)
+	if _is_integral_number(record.get("schema_version")) \
+	and _has_exact_keys(record, SLOT_KEYS):
+		var version := int(record["schema_version"])
+		if version in [1, 2, 3]:
+			var migrated := record.duplicate(true)
+			migrated["schema_version"] = SCHEMA_VERSION
+			if record["current_character"] is Dictionary:
+				migrated["current_character"] = CharacterStateModel.migrate_record(
+					record["current_character"]
+				)
+			if record["current_timeline"] is Dictionary:
+				migrated["current_timeline"] = TimelineStateModel.migrate_record(
+					record["current_timeline"]
+				)
+			if record["persistent_legacy"] is Dictionary:
+				migrated["persistent_legacy"] = LegacyStateModel.migrate_record(
+					record["persistent_legacy"]
+				)
+			return migrated
+	return record.duplicate(true)
 
 static func _migrate_character_only_record(record: Dictionary) -> Dictionary:
 	if not _is_character_only_record(record):
 		return record.duplicate(true)
 	return {
 		"schema_version": SCHEMA_VERSION,
-		"current_character": record.duplicate(true),
+		"current_character": CharacterStateModel.migrate_record(record),
 		"current_timeline": {},
 		"persistent_legacy": {},
 		"settings": {},

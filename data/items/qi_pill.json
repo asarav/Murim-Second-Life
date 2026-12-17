@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "id": "qi_pill",
+  "name": "Qi Gathering Pill",
+  "description": "A cool blue pill that restores 4 Qi.",
+  "category": "elixir",
+  "stackable": true,
+  "icon": "icons/item_qi_pill.png",
+  "effect": {
+    "kind": "restore_qi",
+    "amount": 4,
+    "contexts": [
+      "battle",
+      "field"
+    ]
+  }
+}

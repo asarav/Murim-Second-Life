@@ -1,9 +1,10 @@
 """128x192 overworld sprites for the Jianghu slice, drawn at screen density.
 
-Sheet layout is four rows (down, left, right, up) by sixteen columns:
-idle 0-3, walk 4-9, life 10-12, turn 13, settle 14-15. The life column is a
-character action: the disciple draws and cuts, Seo opens a palm strike, the
-bandit flicks his scarf, the innkeeper wipes the counter.
+Sheet layout is four rows (down, left, right, up) by forty columns:
+idle 0-7, walk 8-19, life 20-27, turn 28-29, hurt 30-33, settle 34-39. Each
+state carries drawn keys plus in-between cells; the life strip is a character
+action: the disciple practices a stance, Seo runs her palm strikes, the bandit
+scans left and right, the innkeeper wipes the counter.
 
 The figure is six heads tall in a 128x192 cell, so one art pixel is one screen
 pixel at 1280x720. Every material uses a ten-value ramp with hue-shifted
@@ -21,7 +22,7 @@ from .palette import ramp, rgba
 
 CELL_W = 128
 CELL_H = 192
-IDLE, WALK, LIFE, TURN, HURT, SETTLE = 4, 8, 4, 2, 2, 2
+IDLE, WALK, LIFE, TURN, HURT, SETTLE = 8, 12, 8, 2, 4, 6
 COLUMNS = IDLE + WALK + LIFE + TURN + HURT + SETTLE
 DIRECTIONS = ("down", "left", "right", "up")
 
@@ -536,29 +537,31 @@ def _pose(look, cid: str, direction: str, frame: int, mode: str) -> dict:
     pose = {"step": 0.0, "bob": 0, "arm": 0.0, "attack": -1,
             "blink": False, "lean": 0}
     if mode == "idle":
-        pose["bob"] = (0, 1, 0, -1)[frame % 4]
-        pose["blink"] = frame == 2
-        pose["arm"] = (0.0, 0.3, 0.0, -0.2)[frame % 4]
+        pose["bob"] = (0, 0, 1, 1, 0, 0, -1, -1)[frame % 8]
+        pose["blink"] = frame == 3
+        pose["arm"] = (0.0, 0.15, 0.3, 0.2, 0.0, -0.1, -0.2, -0.1)[frame % 8]
     elif mode == "walk":
-        pose["step"] = (-1.0, -0.8, -0.4, 0.0, 0.6, 1.0, 0.7, 0.3)[frame % 8]
-        pose["bob"] = (0, 1, 2, 2, 1, 0, 1, 1)[frame % 8]
-        pose["arm"] = (-0.8, -0.6, -0.2, 0.2, 0.8, 0.6, 0.2, -0.3)[frame % 8]
+        pose["step"] = (-1.0, -0.9, -0.6, -0.2, 0.2, 0.6, 0.95, 1.0,
+                        0.7, 0.3, -0.2, -0.6)[frame % 12]
+        pose["bob"] = (0, 1, 2, 2, 1, 0, 0, 1, 2, 2, 1, 0)[frame % 12]
+        pose["arm"] = (-0.8, -0.7, -0.4, 0.0, 0.4, 0.7, 0.9, 0.8,
+                        0.4, 0.0, -0.4, -0.7)[frame % 12]
     elif mode == "life":
         pose["attack"] = frame
-        pose["lean"] = (-2, 3, 1, 0)[frame]
-        pose["bob"] = (0, 1, 0, 0)[frame]
-        pose["arm"] = (-0.8, 1.0, 0.4, 0.1)[frame]
+        pose["lean"] = (-2, 0, 2, 3, 2, 1, 0, -1)[frame % 8]
+        pose["bob"] = (0, 1, 1, 0, 1, 0, 0, 0)[frame % 8]
+        pose["arm"] = (-0.8, -0.2, 0.6, 1.0, 0.7, 0.3, 0.0, -0.3)[frame % 8]
     elif mode == "turn":
         pose["lean"] = 1 + frame
         pose["step"] = 0.4
         pose["arm"] = 0.4
     elif mode == "hurt":
-        pose["lean"] = -3
-        pose["bob"] = 1
-        pose["arm"] = -0.6
+        pose["lean"] = (-4, -3, -1, 0)[frame % 4]
+        pose["bob"] = (1, 1, 0, 0)[frame % 4]
+        pose["arm"] = (-0.8, -0.6, -0.2, 0.0)[frame % 4]
     else:
-        pose["bob"] = (2, 0)[frame % 2]
-        pose["step"] = (0.3, 0.0)[frame % 2]
+        pose["bob"] = (2, 2, 1, 0, 0, 1)[frame % 6]
+        pose["step"] = (0.4, 0.3, 0.15, 0.0, 0.0, 0.1)[frame % 6]
     return pose
 
 
@@ -647,8 +650,15 @@ def build_character(character_id: str) -> Canvas:
     return sheet
 
 
+def battle_frame_count(character_id: str) -> int:
+    """Columns in the battle sheet: 32 frames or the 6-pose fallback."""
+    from . import battle
+
+    return battle.TOTAL if battle.has_ref(character_id) else len(battle.LEGACY_POSES)
+
+
 def build_battle(character_id: str) -> Canvas:
-    """Six poses in one row, drawn from a full-size AI battle reference."""
+    """Battle poses in one row, drawn from a full-size AI battle reference."""
     from . import battle
 
     if battle.has_ref(character_id):
@@ -679,7 +689,7 @@ def build_shadow() -> Canvas:
 
 
 def build_parts(character_id: str) -> dict[str, Canvas]:
-    """One sheet per part, in the same 16-column layout as the full sheet."""
+    """One sheet per part, in the same forty-column layout as the full sheet."""
     from . import chibi
 
     if chibi.has_refs(character_id):

@@ -1,0 +1,163 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/professions/crafting_panel.gd" id="1_crafting"]
+
+[node name="CraftingPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_crafting")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.0431373, 0.0588235, 0.0784314, 0.45)
+
+[node name="Window" type="Panel" parent="."]
+offset_left = 44.0
+offset_top = 18.0
+offset_right = 596.0
+offset_bottom = 342.0
+
+[node name="Title" type="Label" parent="Window"]
+offset_left = 18.0
+offset_top = 8.0
+offset_right = 360.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.839216, 0.560784, 1)
+theme_override_font_sizes/font_size = 20
+text = "Crafting"
+
+[node name="Silver" type="Label" parent="Window"]
+offset_left = 360.0
+offset_top = 12.0
+offset_right = 534.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.952941, 0.901961, 0.796078, 1)
+theme_override_font_sizes/font_size = 12
+text = "Silver 0"
+horizontal_alignment = 2
+
+[node name="KeyHint" type="Label" parent="Window"]
+offset_left = 18.0
+offset_top = 286.0
+offset_right = 420.0
+offset_bottom = 302.0
+theme_override_colors/font_color = Color(0.552941, 0.541176, 0.494118, 1)
+theme_override_font_sizes/font_size = 10
+text = "Arrows / W S: move  ·  Enter: confirm  ·  Esc: close"
+
+[node name="Close" type="Button" parent="Window"]
+offset_left = 438.0
+offset_top = 282.0
+offset_right = 534.0
+offset_bottom = 310.0
+text = "Close"
+
+[node name="RecipeScroll" type="ScrollContainer" parent="Window"]
+offset_left = 18.0
+offset_top = 46.0
+offset_right = 300.0
+offset_bottom = 232.0
+horizontal_scroll_mode = 0
+
+[node name="RecipeList" type="VBoxContainer" parent="Window/RecipeScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Feedback" type="Label" parent="Window"]
+offset_left = 18.0
+offset_top = 236.0
+offset_right = 300.0
+offset_bottom = 276.0
+theme_override_colors/font_color = Color(1, 0.839216, 0.560784, 1)
+theme_override_font_sizes/font_size = 11
+text = ""
+autowrap_mode = 3
+
+[node name="DetailPanel" type="Panel" parent="Window"]
+offset_left = 312.0
+offset_top = 46.0
+offset_right = 534.0
+offset_bottom = 276.0
+
+[node name="OutputIcon" type="TextureRect" parent="Window/DetailPanel"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 42.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OutputName" type="Label" parent="Window/DetailPanel"]
+offset_left = 50.0
+offset_top = 8.0
+offset_right = 210.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(1, 0.839216, 0.560784, 1)
+theme_override_font_sizes/font_size = 14
+text = "Item"
+
+[node name="StationLabel" type="Label" parent="Window/DetailPanel"]
+offset_left = 50.0
+offset_top = 26.0
+offset_right = 210.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.952941, 0.901961, 0.796078, 1)
+theme_override_font_sizes/font_size = 10
+text = "Station"
+
+[node name="Description" type="Label" parent="Window/DetailPanel"]
+offset_left = 12.0
+offset_top = 48.0
+offset_right = 210.0
+offset_bottom = 92.0
+theme_override_colors/font_color = Color(0.952941, 0.901961, 0.796078, 1)
+theme_override_font_sizes/font_size = 11
+text = "Description"
+autowrap_mode = 3
+
+[node name="Ingredients" type="Label" parent="Window/DetailPanel"]
+offset_left = 12.0
+offset_top = 96.0
+offset_right = 210.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.952941, 0.901961, 0.796078, 1)
+theme_override_font_sizes/font_size = 11
+text = "Ingredients"
+autowrap_mode = 3
+
+[node name="Costs" type="Label" parent="Window/DetailPanel"]
+offset_left = 12.0
+offset_top = 142.0
+offset_right = 210.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 0.839216, 0.560784, 1)
+theme_override_font_sizes/font_size = 11
+text = "Costs"
+
+[node name="Status" type="Label" parent="Window/DetailPanel"]
+offset_left = 12.0
+offset_top = 162.0
+offset_right = 210.0
+offset_bottom = 192.0
+theme_override_colors/font_color = Color(1, 0.839216, 0.560784, 1)
+theme_override_font_sizes/font_size = 11
+text = ""
+autowrap_mode = 3
+
+[node name="Action" type="Button" parent="Window/DetailPanel"]
+offset_left = 12.0
+offset_top = 196.0
+offset_right = 210.0
+offset_bottom = 226.0
+text = "Craft"

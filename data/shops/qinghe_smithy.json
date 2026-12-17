@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_smithy",
+  "name": "Qinghe Smithy",
+  "description": "Ore, steel and staff forms from the village forge.",
+  "sell_rate_percent": 50,
+  "stock": [
+    {
+      "item_id": "iron_ore",
+      "price": 5,
+      "stock": 6
+    },
+    {
+      "item_id": "iron_staff",
+      "price": 35,
+      "stock": 2
+    },
+    {
+      "item_id": "iron_staff_manual",
+      "price": 25,
+      "stock": 1
+    }
+  ]
+}

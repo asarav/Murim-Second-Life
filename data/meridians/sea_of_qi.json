@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "sea_of_qi",
+  "name": "Sea of Qi",
+  "description": "Final meridian. Joins the opened gates into one broad inner sea.",
+  "order": 6,
+  "qi_bonus": 4,
+  "insight_cost": 3,
+  "time_days": 2,
+  "realm_id": "second_rate",
+  "icon": "icons/symbol_meridian.png"
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "id": "travel_ration",
+  "name": "Travel Ration",
+  "description": "Plain bread and dried fruit for the road. Restores 5 HP outside battle.",
+  "category": "consumable",
+  "stackable": true,
+  "icon": "icons/item_consumable_bread.png",
+  "effect": {
+    "kind": "heal_hp",
+    "amount": 5,
+    "contexts": [
+      "field"
+    ]
+  }
+}

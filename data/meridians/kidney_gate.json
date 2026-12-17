@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "kidney_gate",
+  "name": "Deep Spring Gate",
+  "description": "Third meridian. Stores Qi through long nights and hard roads.",
+  "order": 3,
+  "qi_bonus": 3,
+  "insight_cost": 2,
+  "time_days": 1,
+  "realm_id": "third_rate",
+  "icon": "icons/symbol_meridian.png"
+}

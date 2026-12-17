@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "iron_staff_recipe",
+  "name": "Iron Staff",
+  "description": "Forge three iron ore into a balanced iron staff.",
+  "station": "forge",
+  "output_item_id": "iron_staff",
+  "output_quantity": 1,
+  "ingredients": {
+    "iron_ore": 3
+  },
+  "silver_cost": 10,
+  "time_days": 1,
+  "icon": "icons/symbol_forge.png",
+  "learn_sources": [
+    "start"
+  ]
+}

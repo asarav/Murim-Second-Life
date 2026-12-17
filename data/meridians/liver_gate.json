@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "liver_gate",
+  "name": "Green Wood Gate",
+  "description": "Fourth meridian. Speeds the flow of Qi through the limbs.",
+  "order": 4,
+  "qi_bonus": 3,
+  "insight_cost": 2,
+  "time_days": 2,
+  "realm_id": "third_rate",
+  "icon": "icons/symbol_meridian.png"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "antidote_pill_recipe",
+  "name": "Antidote Pill",
+  "description": "Bind moonleaf herb with iron dust into an antidote pill.",
+  "station": "alchemy",
+  "output_item_id": "antidote_pill",
+  "output_quantity": 1,
+  "ingredients": {
+    "moonleaf_herb": 1,
+    "iron_ore": 1
+  },
+  "silver_cost": 3,
+  "time_days": 1,
+  "icon": "icons/symbol_alchemy.png",
+  "learn_sources": [
+    "start"
+  ]
+}

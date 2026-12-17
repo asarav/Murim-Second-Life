@@ -21,15 +21,15 @@ color = Color(0.0431373, 0.0588235, 0.0784314, 0.28)
 
 [node name="Window" type="Panel" parent="."]
 offset_left = 24.0
-offset_top = 132.0
+offset_top = 100.0
 offset_right = 616.0
 offset_bottom = 352.0
 
 [node name="PortraitFrame" type="TextureRect" parent="Window"]
 offset_left = 8.0
 offset_top = 8.0
-offset_right = 112.0
-offset_bottom = 112.0
+offset_right = 144.0
+offset_bottom = 144.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 0
@@ -37,25 +37,25 @@ stretch_mode = 0
 [node name="Portrait" type="TextureRect" parent="Window"]
 offset_left = 12.0
 offset_top = 12.0
-offset_right = 108.0
-offset_bottom = 108.0
+offset_right = 140.0
+offset_bottom = 140.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 0
 
 [node name="Nameplate" type="TextureRect" parent="Window"]
-offset_left = 122.0
+offset_left = 154.0
 offset_top = 8.0
-offset_right = 422.0
+offset_right = 454.0
 offset_bottom = 36.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 0
 
 [node name="Speaker" type="Label" parent="Window"]
-offset_left = 134.0
+offset_left = 166.0
 offset_top = 10.0
-offset_right = 416.0
+offset_right = 448.0
 offset_bottom = 34.0
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.839216, 1)
 theme_override_font_sizes/font_size = 17
@@ -69,18 +69,27 @@ offset_bottom = 36.0
 text = "Close"
 
 [node name="Text" type="Label" parent="Window"]
-offset_left = 124.0
-offset_top = 44.0
+offset_left = 156.0
+offset_top = 42.0
 offset_right = 574.0
-offset_bottom = 120.0
+offset_bottom = 102.0
 theme_override_font_sizes/font_size = 15
 text = "Dialogue"
-theme_override_colors/font_color = Color(0.133333, 0.172549, 0.219608, 1)
+theme_override_colors/font_color = Color(0.952941, 0.901961, 0.796078, 1)
 autowrap_mode = 3
 
 [node name="Options" type="VBoxContainer" parent="Window"]
-offset_left = 124.0
-offset_top = 128.0
+offset_left = 156.0
+offset_top = 106.0
 offset_right = 574.0
-offset_bottom = 212.0
+offset_bottom = 218.0
 theme_override_constants/separation = 4
+
+[node name="KeyHint" type="Label" parent="Window"]
+offset_left = 156.0
+offset_top = 224.0
+offset_right = 574.0
+offset_bottom = 242.0
+theme_override_font_sizes/font_size = 10
+text = "W / S or arrows: select  ·  Enter: confirm  ·  Esc: close"
+theme_override_colors/font_color = Color(0.552941, 0.541176, 0.494118, 1)

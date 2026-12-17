@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "iron_staff_form",
+  "name": "Iron Staff Form",
+  "description": "Heavy staff sweeps that trade a little speed for power.",
+  "discipline": "staff",
+  "power_modifier": 2,
+  "accuracy": 95,
+  "speed_modifier": -1,
+  "weapon_families": [
+    "staff"
+  ],
+  "minimum_attributes": {
+    "strength": 5
+  },
+  "icon": "icons/icon_style_staff.png",
+  "learn_cost": {
+    "days": 1,
+    "insight": 1
+  },
+  "learn_sources": [
+    "teacher:instructor_seo",
+    "item:iron_staff_manual"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "wild_serpent",
+  "name": "Green Ring Serpent",
+  "max_hp": 26,
+  "attack": 7,
+  "defense": 1,
+  "speed": 8,
+  "attack_status_effects": [
+    {
+      "status_id": "poison",
+      "target": "player",
+      "duration": 2
+    }
+  ]
+}

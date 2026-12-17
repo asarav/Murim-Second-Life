@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_wilds_serpent",
+  "player_id": "young_disciple",
+  "enemy_id": "wild_serpent",
+  "technique_id": "venom_palm",
+  "item_id": "healing_pill",
+  "reward": {
+    "silver": 12,
+    "training_insight": 14
+  }
+}

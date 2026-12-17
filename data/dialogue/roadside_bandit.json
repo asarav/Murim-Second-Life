@@ -13,7 +13,7 @@
       "options": [
         {
           "id": "fight",
-          "text": "Refuse and draw your staff.",
+          "text": "Refuse and draw your sword.",
           "requires": {
             "quest_id": "qinghe_road_toll",
             "quest_state": "unsettled"

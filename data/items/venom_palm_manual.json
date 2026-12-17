@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "id": "venom_palm_manual",
+  "name": "Venom Palm Manual",
+  "description": "A forbidden manual. Reading it burns Venom Palm into the body.",
+  "category": "skill_book",
+  "stackable": false,
+  "icon": "icons/item_venom_palm_manual.png",
+  "teaches": {
+    "technique_id": "venom_palm",
+    "comprehension": 25,
+    "unlock_execution": true
+  }
+}

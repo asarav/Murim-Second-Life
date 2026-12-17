@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_general_store",
+  "name": "Qinghe Market Stall",
+  "description": "Everyday goods for the road and the training yard.",
+  "sell_rate_percent": 50,
+  "stock": [
+    {
+      "item_id": "travel_ration",
+      "price": 4,
+      "stock": 6
+    },
+    {
+      "item_id": "healing_pill",
+      "price": 12,
+      "stock": 3
+    },
+    {
+      "item_id": "moonleaf_herb",
+      "price": 3,
+      "stock": 5
+    },
+    {
+      "item_id": "alchemy_notes",
+      "price": 18,
+      "stock": 1
+    }
+  ]
+}

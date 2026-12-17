@@ -9,14 +9,16 @@ extends Node2D
 ## Frames land in captures/ under the user temp folder by default. Pass a folder
 ## with `--capture-dir=<path>` to change it.
 
+const CaptureUtil = preload("res://tools/capture_util.gd")
 const IDS := ["player", "seo", "bandit", "innkeeper"]
 const STATES := [
 	"idle_down", "idle_left", "idle_right", "idle_up",
-	"walk_down", "walk_left", "walk_up",
+	"walk_down", "walk_left", "walk_right", "walk_up",
 	"turn_down", "turn_left", "turn_up",
-	"settle_left",
+	"life_down", "life_left", "life_right", "life_up",
+	"settle_down", "settle_left", "settle_right", "settle_up",
 ]
-const FRAMES := 8
+const FRAMES := 12
 const SPACING := 0.07
 
 var _out: String = ""
@@ -24,8 +26,7 @@ var _actors: Array[AnimatedSprite2D] = []
 
 
 func _ready() -> void:
-	_out = _capture_dir()
-	DirAccess.make_dir_recursive_absolute(_out)
+	_out = CaptureUtil.capture_dir("captures")
 	var background := ColorRect.new()
 	background.color = Color(0.16, 0.19, 0.14)
 	background.size = Vector2(640, 360)
@@ -45,18 +46,8 @@ func _ready() -> void:
 		for actor in _actors:
 			actor.play(state)
 		for frame in FRAMES:
-			for wait in 3:
-				await RenderingServer.frame_post_draw
-			get_viewport().get_texture().get_image().save_png(
-				"%s/%s_%d.png" % [_out, state, frame])
+			await CaptureUtil.save_frame(get_tree(), "%s/%s_%d.png" % [_out, state, frame])
 			await get_tree().create_timer(SPACING).timeout
 	print("CAPTURE_DIR %s" % _out)
 	print("CAPTURE_STATES %s" % ", ".join(STATES))
 	get_tree().quit()
-
-
-func _capture_dir() -> String:
-	for argument in OS.get_cmdline_user_args() + OS.get_cmdline_args():
-		if argument.begins_with("--capture-dir="):
-			return argument.trim_prefix("--capture-dir=")
-	return OS.get_user_data_dir().path_join("captures")

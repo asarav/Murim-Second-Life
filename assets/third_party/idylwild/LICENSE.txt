@@ -1,0 +1,23 @@
+Idylwild's Inventory and Idylwild's Arcanum
+Author: Idylwild
+Licence: Creative Commons Zero 1.0 (CC0 1.0)
+
+Source pages:
+- https://opengameart.org/content/idylwilds-inventory
+- https://opengameart.org/content/idylwilds-arcanum
+
+Source downloads:
+- https://opengameart.org/sites/default/files/idylwilds_inventory.zip
+  SHA-256: ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de
+- https://opengameart.org/sites/default/files/idylwilds_arcanum.zip
+  SHA-256: f2e325d88b2018d916c756c2c220fb67a935822ac592f43ac93e1ad745e1567d
+
+Licence statement from both pages:
+"You are free to share, copy, redistribute, remix, transform, and build upon
+this material for any purpose, including commercial use. Attribution is
+appreciated but not required." Both packs are listed as CC0 and hand-pixeled
+with no AI tools.
+
+Selected source files in this folder retain their original pixels and are kept
+only as provenance for the palette-snapped placeholder icons in assets/icons/.
+Retrieved: 2026-12-15.

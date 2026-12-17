@@ -1,4 +1,4 @@
-"""Slice an AI-drawn sprite strip into aligned 128x192 palette cells.
+"""Slice an AI-drawn sprite or scenery strip into aligned palette cells.
 
 Usage: python -m tools.art.strips <src.jpg> <prefix> <count> [height]
 Writes assets/reference/<prefix>_1..n.png at the given figure height.
@@ -18,18 +18,24 @@ CELL = (128, 192)
 REF = Path("assets/reference")
 
 
-def _remove_background(image: Image.Image) -> Image.Image:
-    width, height = image.size
-    raw = image.load()
+def _remove_background(image: Image.Image | str | Path) -> Image.Image:
+    if isinstance(image, Image.Image):
+        source = image.convert("RGBA")
+    else:
+        source = Image.open(image).convert("RGBA")
+    width, height = source.size
+    raw = source.load()
     corners = [raw[2, 2], raw[width - 3, 2], raw[2, height - 3], raw[width - 3, height - 3]]
     bg = tuple(sorted(c[i] for c in corners)[2] for i in range(3))
+    rgba = source.copy()
+    pixels = rgba.load()
 
     def is_bg(color):
         return (abs(color[0] - bg[0]) < 26 and abs(color[1] - bg[1]) < 26
-                and abs(color[2] - bg[2]) < 26 and max(color) - min(color) < 16)
+                and abs(color[2] - bg[2]) < 26
+                and max(color[0], color[1], color[2])
+                - min(color[0], color[1], color[2]) < 16)
 
-    rgba = image.convert("RGBA")
-    pixels = rgba.load()
     seen = bytearray(width * height)
     queue = deque()
     for x in range(width):
@@ -53,14 +59,18 @@ def _remove_background(image: Image.Image) -> Image.Image:
     return rgba
 
 
-def _palette() -> np.ndarray:
+def palette_colors() -> list[tuple[int, int, int]]:
     colors = []
     for c in allowed_colors():
         if isinstance(c, str):
             colors.append((int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)))
         else:
             colors.append(tuple(c[:3]))
-    return np.array(colors, dtype=np.int32)
+    return colors
+
+
+def _palette() -> np.ndarray:
+    return np.array(palette_colors(), dtype=np.int32)
 
 
 def snap(part: Image.Image, palette: np.ndarray) -> Image.Image:
@@ -73,11 +83,24 @@ def snap(part: Image.Image, palette: np.ndarray) -> Image.Image:
     return snapped
 
 
-def slice_cells(src: str | Path, count: int, cell_size: tuple[int, int],
+def snap_keep_alpha(image: Image.Image, palette: np.ndarray) -> Image.Image:
+    """Snap RGB to the palette and keep the drawn alpha edge unchanged."""
+    arr = np.array(image.convert("RGBA"), dtype=np.int32)
+    rgb = arr[..., :3].reshape(-1, 3)
+    dist = ((rgb[:, None, :] - palette[None, :, :]) ** 2).sum(axis=2)
+    nearest = palette[dist.argmin(axis=1)].reshape(arr.shape[0], arr.shape[1], 3)
+    out = np.dstack([nearest, arr[..., 3]]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
+def slice_cells(src: str | Path | Image.Image, count: int, cell_size: tuple[int, int],
                 height: int, ground: int | None = None,
-                columns: int | None = None) -> list[Image.Image]:
-    """Cut a strip into `count` cells of `cell_size`, one shared scale."""
-    image = _remove_background(Image.open(src))
+                columns: int | None = None, center_vertical: bool = False) -> list[Image.Image]:
+    """Cut a drawn strip into `count` cells of `cell_size`, one shared scale.
+
+    `src` may be a file path or a PIL image already keyed by `refs.py`.
+    """
+    image = _remove_background(src)
     img_w, img_h = image.size
     if columns is None:
         columns = count
@@ -103,10 +126,12 @@ def slice_cells(src: str | Path, count: int, cell_size: tuple[int, int],
         scaled = part.resize(size, Image.LANCZOS)
         snapped = snap(scaled, palette)
         cell = Image.new("RGBA", cell_size, (0, 0, 0, 0))
-        bottom = ground if ground is not None else cell_size[1]
-        cell.paste(snapped, ((cell_size[0] - snapped.width) // 2,
-                             max(0, min(cell_size[1] - snapped.height, bottom - snapped.height))),
-                   snapped)
+        if center_vertical:
+            y = (cell_size[1] - snapped.height) // 2
+        else:
+            bottom = ground if ground is not None else cell_size[1]
+            y = max(0, min(cell_size[1] - snapped.height, bottom - snapped.height))
+        cell.paste(snapped, ((cell_size[0] - snapped.width) // 2, y), snapped)
         cells.append(cell)
     return cells
 

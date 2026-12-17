@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "id": "iron_staff",
+  "name": "Iron Staff",
+  "description": "A balanced iron staff forged in Qinghe. +3 attack.",
+  "category": "weapon",
+  "stackable": false,
+  "icon": "icons/item_iron_staff.png",
+  "equipment_id": "iron_staff"
+}

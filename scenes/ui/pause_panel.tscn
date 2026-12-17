@@ -1,0 +1,72 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/presentation/pause_panel.gd" id="1_pause"]
+
+[node name="PausePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.0431373, 0.0588235, 0.0784314, 0.45)
+
+[node name="Window" type="Panel" parent="."]
+offset_left = 220.0
+offset_top = 54.0
+offset_right = 420.0
+offset_bottom = 310.0
+
+[node name="Title" type="Label" parent="Window"]
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 180.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 18
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Window"]
+offset_left = 20.0
+offset_top = 42.0
+offset_right = 180.0
+offset_bottom = 216.0
+theme_override_constants/separation = 6
+
+[node name="Resume" type="Button" parent="Window/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+text = "Resume"
+
+[node name="Meditate" type="Button" parent="Window/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+text = "Meditate (1 day)"
+
+[node name="Status" type="Button" parent="Window/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+text = "Status"
+
+[node name="Save" type="Button" parent="Window/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+text = "Save"
+
+[node name="Load" type="Button" parent="Window/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+text = "Load"
+
+[node name="KeyHint" type="Label" parent="Window"]
+offset_left = 12.0
+offset_top = 222.0
+offset_right = 188.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 10
+text = "W / S  ·  Enter  ·  Esc"
+theme_override_colors/font_color = Color(0.552941, 0.541176, 0.494118, 1)
+horizontal_alignment = 1

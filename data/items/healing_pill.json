@@ -1,6 +1,17 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "id": "healing_pill",
   "name": "Healing Pill",
-  "healing": 12
+  "description": "A bitter pill of crushed herbs. Restores 12 HP.",
+  "category": "potion",
+  "stackable": true,
+  "icon": "icons/item_healing_pill.png",
+  "effect": {
+    "kind": "heal_hp",
+    "amount": 12,
+    "contexts": [
+      "battle",
+      "field"
+    ]
+  }
 }

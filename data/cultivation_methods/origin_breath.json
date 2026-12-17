@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "origin_breath",
+  "name": "Primordial Origin Breath",
+  "description": "A rare method that refines body and Qi together. Slow to cycle but rich in insight.",
+  "family": "origin_qi",
+  "tags": [
+    "origin_qi",
+    "body"
+  ],
+  "technique_tags": [
+    "unarmed",
+    "palm",
+    "blade"
+  ],
+  "icon": "icons/icon_method_origin.png",
+  "training_action": {
+    "time_days": 1,
+    "progress_gain": 20,
+    "insight_on_complete": 2,
+    "qi_on_complete": 2,
+    "hp_cost": 0
+  },
+  "meridian_ids": [
+    "lung_gate",
+    "heart_gate",
+    "kidney_gate",
+    "liver_gate",
+    "spleen_gate",
+    "sea_of_qi"
+  ],
+  "realm_ids": [
+    "third_rate",
+    "second_rate"
+  ],
+  "active_change_cost": {
+    "days": 2,
+    "insight": 2
+  },
+  "learn_sources": [
+    "item:origin_breath_manual"
+  ]
+}

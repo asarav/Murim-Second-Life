@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "id": "alchemy_notes",
+  "name": "Alchemy Notes",
+  "description": "Scrawled notes on distilling Qi. Reading it teaches the Qi Gathering Pill recipe.",
+  "category": "skill_book",
+  "stackable": false,
+  "icon": "icons/item_alchemy_notes.png",
+  "teaches": {
+    "recipe_id": "qi_pill_recipe",
+    "comprehension": 100
+  }
+}

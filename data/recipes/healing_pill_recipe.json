@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "healing_pill_recipe",
+  "name": "Healing Pill",
+  "description": "Crush moonleaf herb into a bitter healing pill.",
+  "station": "alchemy",
+  "output_item_id": "healing_pill",
+  "output_quantity": 1,
+  "ingredients": {
+    "moonleaf_herb": 2
+  },
+  "silver_cost": 2,
+  "time_days": 1,
+  "icon": "icons/symbol_alchemy.png",
+  "learn_sources": [
+    "start"
+  ]
+}

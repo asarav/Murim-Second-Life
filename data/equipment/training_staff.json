@@ -2,5 +2,6 @@
   "schema_version": 1,
   "id": "training_staff",
   "kind": "weapon",
-  "attack_bonus": 1
+  "attack_bonus": 1,
+  "family": "staff"
 }

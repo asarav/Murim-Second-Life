@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_inner_art",
+  "name": "Qinghe Inner Art",
+  "description": "The steady breathing method taught at Qinghe. Builds Qi safely through daily meditation.",
+  "family": "normal",
+  "tags": [
+    "normal",
+    "qi"
+  ],
+  "technique_tags": [
+    "unarmed",
+    "palm",
+    "blade"
+  ],
+  "icon": "icons/icon_method_normal.png",
+  "training_action": {
+    "time_days": 1,
+    "progress_gain": 25,
+    "insight_on_complete": 1,
+    "qi_on_complete": 1,
+    "hp_cost": 0
+  },
+  "meridian_ids": [
+    "lung_gate",
+    "heart_gate",
+    "kidney_gate",
+    "liver_gate",
+    "spleen_gate",
+    "sea_of_qi"
+  ],
+  "realm_ids": [
+    "third_rate",
+    "second_rate"
+  ],
+  "active_change_cost": {
+    "days": 1,
+    "insight": 1
+  },
+  "learn_sources": [
+    "start",
+    "teacher:instructor_seo"
+  ]
+}

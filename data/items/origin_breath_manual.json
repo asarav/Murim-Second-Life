@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "id": "origin_breath_manual",
+  "name": "Origin Breath Manual",
+  "description": "A rare jade-covered text. Reading it teaches the Primordial Origin Breath.",
+  "category": "cultivation_book",
+  "stackable": false,
+  "icon": "icons/icon_method_origin.png",
+  "teaches": {
+    "method_id": "origin_breath",
+    "comprehension": 100
+  }
+}

@@ -16,6 +16,13 @@ func play(sound: String, volume_db: float = -8.0, pitch: float = 1.0) -> void:
 	player.finished.connect(player.queue_free)
 	player.play()
 
+func stop_all() -> void:
+	for child in get_children():
+		if child is AudioStreamPlayer:
+			var player := child as AudioStreamPlayer
+			player.stop()
+			player.stream = null
+
 func _stream(sound: String) -> AudioStream:
 	var path := FOLDER % sound
 	if not ResourceLoader.exists(path):

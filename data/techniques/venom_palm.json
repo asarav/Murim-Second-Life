@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "id": "venom_palm",
+  "name": "Venom Palm",
+  "description": "A forbidden palm that feeds on the user's blood and poisons the foe.",
+  "brush_name": "毒砂掌",
+  "qi_cost": 2,
+  "hp_cost": 1,
+  "power": 8,
+  "discipline": "unarmed",
+  "method_tags": [
+    "demonic",
+    "unarmed"
+  ],
+  "weapon_requirements": [],
+  "accuracy": 100,
+  "speed": 0,
+  "status_effects": [
+    {
+      "status_id": "poison",
+      "target": "enemy",
+      "duration": 2
+    }
+  ],
+  "mastery_scaling": {
+    "power_per_10_mastery": 1
+  },
+  "fusion_tags": [
+    "palm"
+  ],
+  "fusion_role": "component",
+  "learn_sources": [
+    "item:venom_palm_manual"
+  ],
+  "can_glean": false
+}

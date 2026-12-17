@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_catastrophe",
+  "title": "The Night of Embers",
+  "trigger_date": {
+    "year": 1,
+    "month": 1,
+    "day": 8
+  },
+  "requires_legacy_journal": [],
+  "forbids_legacy_journal": [
+    "qinghe_catastrophe"
+  ],
+  "message": "Flames swallow Qinghe. You wake again at the start of the year, remembering the night of embers.",
+  "journal": {
+    "id": "qinghe_catastrophe",
+    "text": "On the eighth day of the first year, fire swept through Qinghe. I woke again on the first day."
+  },
+  "regression": {
+    "target_date": {
+      "year": 1,
+      "month": 1,
+      "day": 1
+    },
+    "summary": "Qinghe burned on the eighth day."
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "generator": "materials.py",
+  "profiles": {
+    "backdrops/battle.png": {
+      "profile": "satin",
+      "shininess": 20.0
+    },
+    "backdrops/battle_ground.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "backdrops/village_ground.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "backdrops/wilds_ground.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "characters/apothecary.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/apothecary_arm.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/apothecary_body.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/apothecary_head.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/apothecary_sleeve.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/apothecary_weapon.png": {
+      "profile": "metal",
+      "shininess": 56.0
+    },
+    "characters/bandit.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/bandit_arm.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/bandit_battle.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/bandit_body.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/bandit_head.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/bandit_sleeve.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/bandit_weapon.png": {
+      "profile": "metal",
+      "shininess": 56.0
+    },
+    "characters/innkeeper.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/innkeeper_arm.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/innkeeper_body.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/innkeeper_head.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/innkeeper_sleeve.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/innkeeper_weapon.png": {
+      "profile": "metal",
+      "shininess": 56.0
+    },
+    "characters/merchant.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/merchant_arm.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/merchant_body.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/merchant_head.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/merchant_sleeve.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/merchant_weapon.png": {
+      "profile": "metal",
+      "shininess": 56.0
+    },
+    "characters/player.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/player_arm.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/player_battle.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/player_body.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/player_head.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/player_sleeve.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/player_weapon.png": {
+      "profile": "metal",
+      "shininess": 56.0
+    },
+    "characters/seo.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/seo_arm.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/seo_body.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/seo_head.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/seo_sleeve.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/seo_weapon.png": {
+      "profile": "metal",
+      "shininess": 56.0
+    },
+    "characters/smith.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/smith_arm.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/smith_body.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/smith_head.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/smith_sleeve.png": {
+      "profile": "cloth_skin",
+      "shininess": 12.0
+    },
+    "characters/smith_weapon.png": {
+      "profile": "metal",
+      "shininess": 56.0
+    },
+    "characters/wild_boar_battle.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "characters/wild_serpent_battle.png": {
+      "profile": "mixed",
+      "shininess": 32.0
+    },
+    "props/alchemy_table.png": {
+      "profile": "polished",
+      "shininess": 40.0
+    },
+    "props/banner.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/barrel.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/bench.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/bucket.png": {
+      "profile": "polished",
+      "shininess": 40.0
+    },
+    "props/counter.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/crate.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/decal_flowers.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/decal_petals.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/decal_stones.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/dummy.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/firewood.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/floor_rug.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/flowers.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/forge.png": {
+      "profile": "polished",
+      "shininess": 40.0
+    },
+    "props/hay.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/herb_patch.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/house.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/lantern_post.png": {
+      "profile": "polished",
+      "shininess": 40.0
+    },
+    "props/lantern_post_2.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/ore_rock.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/pot.png": {
+      "profile": "polished",
+      "shininess": 40.0
+    },
+    "props/sack.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/scroll.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/signpost.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/signpost_2.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/stall.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/stone_lantern.png": {
+      "profile": "polished",
+      "shininess": 40.0
+    },
+    "props/stool.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/table.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/target.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "props/well.png": {
+      "profile": "polished",
+      "shininess": 40.0
+    },
+    "scenery/grass.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "scenery/grass_2.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "scenery/grass_3.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "scenery/tree.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "scenery/tree_2.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "scenery/tree_3.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    },
+    "scenery/water.png": {
+      "profile": "water",
+      "shininess": 64.0
+    },
+    "scenery/wind.png": {
+      "profile": "matte",
+      "shininess": 8.0
+    }
+  }
+}

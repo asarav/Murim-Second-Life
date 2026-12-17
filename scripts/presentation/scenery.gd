@@ -12,7 +12,7 @@ static func frame_size(path: String, frames: int) -> Vector2:
 
 
 static func sprite_frames(path: String, frames: int, fps: float) -> SpriteFrames:
-	var texture := load(path) as Texture2D
+	var texture := LitTexture.wrap(path)
 	if texture == null or frames < 1:
 		push_error("Missing scenery sheet %s" % path)
 		return null

@@ -1,0 +1,30 @@
+{
+  "schema_version": 3,
+  "id": "bandit_slash",
+  "name": "Bandit Slash",
+  "description": "A rough roadside saber cut, quick and mean.",
+  "brush_name": "寇刀",
+  "qi_cost": 2,
+  "hp_cost": 0,
+  "power": 8,
+  "discipline": "saber",
+  "method_tags": [
+    "normal",
+    "saber"
+  ],
+  "weapon_requirements": [],
+  "accuracy": 95,
+  "speed": 1,
+  "status_effects": [],
+  "mastery_scaling": {
+    "power_per_10_mastery": 1
+  },
+  "fusion_tags": [
+    "blade"
+  ],
+  "fusion_role": "component",
+  "learn_sources": [
+    "glean:qinghe_roadside_bandit"
+  ],
+  "can_glean": true
+}

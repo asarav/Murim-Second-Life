@@ -5,7 +5,7 @@
   "tile_size": 16,
   "width": 40,
   "height": 23,
-  "ambient": "#f0d2a6",
+  "ambient": "#fff4e4",
   "legend": {
     "e": "empty"
   },
@@ -37,42 +37,48 @@
   "spawns": {
     "entry": [
       320,
-      300
+      282
     ],
     "village_exit": [
       320,
-      310
+      286
     ]
   },
   "collision": [
     {
       "x": 320,
-      "y": 128,
-      "w": 608,
-      "h": 80
+      "y": 65,
+      "w": 640,
+      "h": 130
     },
     {
-      "x": 8,
-      "y": 200,
-      "w": 16,
-      "h": 320
+      "x": 140,
+      "y": 190,
+      "w": 280,
+      "h": 120
     },
     {
-      "x": 632,
-      "y": 200,
-      "w": 16,
-      "h": 320
+      "x": 500,
+      "y": 190,
+      "w": 280,
+      "h": 120
     },
     {
-      "x": 150,
-      "y": 352,
-      "w": 300,
-      "h": 16
+      "x": 4,
+      "y": 250,
+      "w": 8,
+      "h": 236
     },
     {
-      "x": 490,
-      "y": 352,
-      "w": 300,
+      "x": 636,
+      "y": 250,
+      "w": 8,
+      "h": 236
+    },
+    {
+      "x": 320,
+      "y": 360,
+      "w": 640,
       "h": 16
     }
   ],
@@ -80,82 +86,72 @@
     {
       "kind": "table",
       "x": 170,
-      "y": 270
+      "y": 300
     },
     {
       "kind": "stool",
       "x": 154,
-      "y": 278
+      "y": 308
     },
     {
       "kind": "stool",
       "x": 190,
-      "y": 278
+      "y": 308
     },
     {
       "kind": "table",
       "x": 520,
-      "y": 286
+      "y": 316
     },
     {
       "kind": "stool",
       "x": 506,
-      "y": 294
+      "y": 324
     },
     {
       "kind": "stool",
       "x": 536,
-      "y": 294
+      "y": 324
     },
     {
       "kind": "scroll",
       "x": 300,
-      "y": 236
+      "y": 250
     },
     {
       "kind": "pot",
       "x": 60,
-      "y": 300
+      "y": 310
     },
     {
       "kind": "barrel",
       "x": 580,
-      "y": 306
+      "y": 316
     },
     {
       "kind": "crate",
       "x": 556,
-      "y": 300
-    },
-    {
-      "kind": "lantern_post",
-      "x": 96,
-      "y": 252
-    },
-    {
-      "kind": "lantern_post",
-      "x": 544,
-      "y": 252
+      "y": 310
     },
     {
       "kind": "bench",
-      "x": 300,
-      "y": 286
+      "x": 232,
+      "y": 314
     },
     {
       "kind": "flowers",
       "x": 360,
-      "y": 240
+      "y": 250
     },
     {
       "kind": "bucket",
       "x": 500,
-      "y": 296
+      "y": 306
     },
     {
       "kind": "counter",
       "x": 432,
-      "y": 256
+      "y": 272
     },
     {
       "kind": "floor_rug",
@@ -165,31 +161,31 @@
   ],
   "lights": [
     {
-      "x": 96,
-      "y": 246,
-      "radius": 96,
-      "energy": 1.2,
+      "x": 24,
+      "y": 60,
+      "radius": 84,
+      "energy": 0.55,
       "color": "#f2b45c"
     },
     {
-      "x": 544,
-      "y": 246,
-      "radius": 96,
-      "energy": 1.2,
+      "x": 160,
+      "y": 120,
+      "radius": 84,
+      "energy": 0.55,
       "color": "#f2b45c"
     },
     {
-      "x": 320,
-      "y": 220,
-      "radius": 80,
-      "energy": 0.8,
-      "color": "#ffd68f"
+      "x": 480,
+      "y": 120,
+      "radius": 84,
+      "energy": 0.55,
+      "color": "#f2b45c"
     },
     {
-      "x": 430,
-      "y": 270,
-      "radius": 88,
-      "energy": 1.2,
+      "x": 616,
+      "y": 60,
+      "radius": 84,
+      "energy": 0.55,
       "color": "#f2b45c"
     }
   ],
@@ -198,20 +194,29 @@
       "id": "Innkeeper",
       "sprite": "innkeeper",
       "x": 430,
-      "y": 262,
-      "facing": "down",
+      "y": 252,
+      "facing": "left",
       "idle": "wipe",
-      "message": "Innkeeper: Welcome. The road is quiet tonight."
+      "message": "Innkeeper: Welcome. The road is quiet tonight.",
+      "prompt": "E · Talk to Innkeeper",
+      "dialogue": "innkeeper"
     }
   ],
   "portals": [
     {
       "id": "VillageDoor",
       "x": 320,
-      "y": 310,
+      "y": 258,
       "message": "You step back out into Qinghe County.",
+      "prompt": "",
       "destination_map": "village",
-      "destination_spawn": "inn_exit"
+      "destination_spawn": "inn_exit",
+      "walk_in": true,
+      "visual": "inn_exit_sign",
+      "area": [
+        44.0,
+        24.0
+      ]
     }
   ],
   "effects": [
@@ -220,7 +225,7 @@
       "x": 320,
       "y": 220,
       "scale": 0.8,
-      "alpha": 0.28
+      "alpha": 0.18
     }
   ]
 }

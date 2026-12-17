@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "qinghe_fist",
+  "name": "Qinghe Fist",
+  "description": "The plain open-hand stance of Qinghe. Reliable and quick.",
+  "discipline": "unarmed",
+  "power_modifier": 0,
+  "accuracy": 100,
+  "speed_modifier": 0,
+  "weapon_families": [],
+  "minimum_attributes": {},
+  "icon": "icons/icon_style_fist.png",
+  "learn_cost": {
+    "days": 0,
+    "insight": 0
+  },
+  "learn_sources": [
+    "start",
+    "teacher:instructor_seo"
+  ]
+}
